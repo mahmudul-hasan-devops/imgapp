@@ -1,0 +1,1420 @@
+{% extends "base1.html" %}
+{% load static %}
+
+{% block title %}Free Image Tools - Edit Photos Online Without Login | ImageToolsPro{% endblock %}
+
+{% block meta_description %}Free online image tools for compression, resizing, background removal, and more. No login required, privacy-focused, and fast processing. Optimize your images in seconds.{% endblock %}
+
+{% block keywords %}free image editor, online photo tools, compress images, resize photos, remove background, image converter, no registration, privacy focused{% endblock %}
+
+{% block og_title %}Free Image Tools - Edit Photos Online Without Login | ImageToolsPro{% endblock %}
+{% block og_description %}Process your images online for free without creating an account. Compress, resize, remove backgrounds and more with our privacy-focused tools.{% endblock %}
+
+{% block twitter_title %}Free Image Tools - Edit Photos Online Without Login | ImageToolsPro{% endblock %}
+{% block twitter_description %}Process your images online for free without creating an account. Compress, resize, remove backgrounds and more with our privacy-focused tools.{% endblock %}
+
+{% block extra_css %}
+    <style>
+        /* Modern Home Page Styles - Full Wide & Mobile First */
+        .hero-section {
+            background: linear-gradient(135deg,
+            rgba(99, 102, 241, 0.08) 0%,
+            rgba(139, 92, 246, 0.08) 50%,
+            rgba(14, 165, 233, 0.08) 100%);
+            padding: 7rem 0 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 5rem 0 3rem;
+            }
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                    radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                    radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                    radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (max-width: 480px) {
+            .hero-badge {
+                font-size: 0.75rem;
+                padding: 0.6rem 1rem;
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(2.25rem, 6vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-color) 0%, var(--primary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 0 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+            padding: 0 1.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+            padding: 0 1rem;
+        }
+
+        @media (max-width: 480px) {
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 480px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .stat-card {
+                padding: 1.5rem;
+            }
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        @media (min-width: 768px) {
+            .stat-value {
+                font-size: 2rem;
+            }
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Section Styles - Full Width */
+        .section {
+            padding: 4rem 0;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .section {
+                padding: 5rem 0;
+            }
+        }
+
+        .section-alt {
+            background: var(--bg-color);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .section-header {
+                margin-bottom: 4rem;
+            }
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 480px) {
+            .section-subtitle {
+                font-size: 1rem;
+            }
+        }
+
+        /* Tools Grid - Mobile Optimized */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            width: 100%;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 480px) {
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.25rem;
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .tools-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.5rem;
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .tool-card {
+                padding: 2rem;
+            }
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-color);
+        }
+
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tool-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-size: 1.25rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (min-width: 768px) {
+            .tool-icon {
+                width: 64px;
+                height: 64px;
+                font-size: 1.5rem;
+            }
+        }
+
+        .tool-card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-color);
+            line-height: 1.3;
+        }
+
+        @media (min-width: 768px) {
+            .tool-card h3 {
+                font-size: 1.25rem;
+            }
+        }
+
+        .tool-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .tool-card p {
+                font-size: 1rem;
+            }
+        }
+
+        .tool-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .tool-link:hover {
+            gap: 0.75rem;
+            color: var(--primary-dark);
+        }
+
+        /* How It Works - Mobile Optimized */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            width: 100%;
+            padding: 0 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .steps-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+                padding: 0 1.5rem;
+            }
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .step-card {
+                padding: 2rem 1rem;
+            }
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-weight: 800;
+            font-size: 1.25rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .step-number {
+                width: 80px;
+                height: 80px;
+                font-size: 1.5rem;
+            }
+        }
+
+        .step-number::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .step-card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        @media (min-width: 768px) {
+            .step-card h3 {
+                font-size: 1.25rem;
+            }
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .step-card p {
+                font-size: 1rem;
+            }
+        }
+
+        /* All Tools Section - Mobile Optimized */
+        .all-tools-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 480px) {
+            .all-tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .all-tools-grid {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .all-tools-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .all-tool-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .all-tool-card {
+                padding: 1.5rem;
+            }
+        }
+
+        .all-tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .all-tool-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 768px) {
+            .all-tool-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 1.25rem;
+            }
+        }
+
+        .all-tool-content {
+            flex: 1;
+            min-width: 0; /* Prevents text overflow */
+        }
+
+        .all-tool-content h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--text-color);
+            line-height: 1.3;
+        }
+
+        @media (min-width: 768px) {
+            .all-tool-content h3 {
+                font-size: 1rem;
+            }
+        }
+
+        .all-tool-content p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        @media (min-width: 768px) {
+            .all-tool-content p {
+                font-size: 0.875rem;
+            }
+        }
+
+        /* Benefits Grid - Mobile Optimized */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            width: 100%;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 480px) {
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .benefits-grid {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .benefit-card {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .benefit-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (min-width: 768px) {
+            .benefit-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 1.75rem;
+            }
+        }
+
+        .benefit-card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        @media (min-width: 768px) {
+            .benefit-card h3 {
+                font-size: 1.25rem;
+            }
+        }
+
+        .benefit-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .benefit-card p {
+                font-size: 1rem;
+            }
+        }
+
+        /* FAQ Styles - Mobile Optimized */
+        .faq-grid {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .faq-grid {
+                padding: 0 1.5rem;
+            }
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary-color);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--card-bg);
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .faq-question {
+                padding: 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        .faq-question:hover {
+            background: var(--bg-color);
+        }
+
+        .faq-answer {
+            padding: 0 1.25rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .faq-answer {
+                padding: 0 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        .faq-answer.active {
+            padding: 0 1.25rem 1.25rem;
+            max-height: 500px;
+        }
+
+        @media (min-width: 768px) {
+            .faq-answer.active {
+                padding: 0 1.5rem 1.5rem;
+            }
+        }
+
+        /* CTA Section - Mobile Optimized */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .cta-section {
+                padding: 5rem 0;
+            }
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 1.5rem;
+        }
+
+        .cta-title {
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .cta-subtitle {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 480px) {
+            .cta-subtitle {
+                font-size: 1rem;
+            }
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            min-height: 56px;
+        }
+
+        @media (max-width: 480px) {
+            .cta-button {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Utility Classes for Full Width */
+        .full-width {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .container-fluid {
+            width: 100%;
+            padding: 0;
+        }
+
+        /* Mobile Touch Improvements */
+        @media (max-width: 768px) {
+            button, .btn, .tool-card, .all-tool-card, .benefit-card {
+                min-height: 44px; /* Better touch targets */
+            }
+
+            .tool-link, .faq-question {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+        }
+
+        /* Performance Optimizations */
+        .tool-card, .all-tool-card, .benefit-card {
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <!-- Hero Section - Full Width -->
+    <section class="hero-section full-width">
+        <div class="container-fluid">
+            <div class="hero-badge">
+                <i class="fas fa-bolt"></i>
+                NO REGISTRATION • 100% FREE
+            </div>
+
+            <h1 class="hero-title">
+                Professional Image Tools
+                <br>
+                <span style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    Made Simple
+                </span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Transform, optimize, and enhance your images with our powerful online tools.
+                No watermarks, no data storage, no compromises.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#popular-tools" class="btn btn-primary">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    Start Editing Now
+                </a>
+                <a href="#all-tools" class="btn btn-secondary">
+                    <i class="fas fa-th-large"></i>
+                    Explore All Tools
+                </a>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">50K+</div>
+                    <div class="stat-label">Images Processed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Free Forever</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Data Stored</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Tools Section - Full Width -->
+    <section id="popular-tools" class="section full-width">
+        <div class="container-fluid">
+            <div class="section-header">
+                <h2 class="section-title">Most Popular Tools</h2>
+                <p class="section-subtitle">
+                    Start with our most-used tools to quickly edit and optimize your images
+                </p>
+            </div>
+
+            <div class="tools-grid">
+                <!-- Image Compressor -->
+                <a href="/compress/" class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-compress-alt"></i>
+                    </div>
+                    <h3>Image Compressor</h3>
+                    <p>Reduce image file size without losing quality. Perfect for websites and faster loading.</p>
+                    <span class="tool-link">
+                        Try Now
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+
+                <!-- Image Resizer -->
+                <a href="/resize/" class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </div>
+                    <h3>Image Resizer</h3>
+                    <p>Resize images to any dimension while maintaining quality and aspect ratio.</p>
+                    <span class="tool-link">
+                        Try Now
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+
+                <!-- Background Remover -->
+                <a href="/remove-background/" class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-eraser"></i>
+                    </div>
+                    <h3>Background Remover</h3>
+                    <p>Remove image backgrounds automatically with AI-powered precision.</p>
+                    <span class="tool-link">
+                        Try Now
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+
+                <!-- Image Converter -->
+                <a href="/convert/" class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Image Converter</h3>
+                    <p>Convert between JPG, PNG, WebP, GIF and other popular image formats.</p>
+                    <span class="tool-link">
+                        Try Now
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works - Full Width -->
+    <section class="section section-alt full-width">
+        <div class="container-fluid">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">
+                    Process your images in three simple steps - no technical skills required
+                </p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Upload Your Image</h3>
+                    <p>Drag & drop or select your image file. We support all major formats including JPG, PNG, WebP, and GIF.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Customize Settings</h3>
+                    <p>Adjust quality, dimensions, or use our smart defaults. Real-time preview available.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Download Instantly</h3>
+                    <p>Get your processed image immediately. No waiting, no watermarks, no restrictions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Tools Section - Full Width -->
+    <section id="all-tools" class="section full-width">
+        <div class="container-fluid">
+            <div class="section-header">
+                <h2 class="section-title">Complete Tool Collection</h2>
+                <p class="section-subtitle">
+                    Everything you need for image editing and optimization in one place
+                </p>
+            </div>
+
+            <div class="all-tools-grid">
+                <!-- Image Optimization Tools -->
+                <a href="/compress/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-compress-alt"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Image Compressor</h3>
+                        <p>Reduce file size without quality loss</p>
+                    </div>
+                </a>
+
+                <a href="/resize/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Image Resizer</h3>
+                        <p>Change dimensions and aspect ratio</p>
+                    </div>
+                </a>
+
+                <a href="/crop/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-crop-alt"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Image Cropper</h3>
+                        <p>Crop images to focus on important areas</p>
+                    </div>
+                </a>
+
+                <!-- Format Conversion Tools -->
+                <a href="/convert/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Image Converter</h3>
+                        <p>Convert between different formats</p>
+                    </div>
+                </a>
+
+                <a href="/to-svg/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-bezier-curve"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Image to SVG</h3>
+                        <p>Convert raster images to vector format</p>
+                    </div>
+                </a>
+
+                <a href="/to-gif/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Image to GIF</h3>
+                        <p>Create animated GIFs from images</p>
+                    </div>
+                </a>
+
+                <!-- Image Editing Tools -->
+                <a href="/remove-background/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-eraser"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Background Remover</h3>
+                        <p>Remove backgrounds automatically</p>
+                    </div>
+                </a>
+
+                <a href="/watermark/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-copyright"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Add Watermark</h3>
+                        <p>Protect your images with watermarks</p>
+                    </div>
+                </a>
+
+                <a href="/color-picker/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Color Picker</h3>
+                        <p>Extract colors from your images</p>
+                    </div>
+                </a>
+
+                <!-- Social Media Tools -->
+                <a href="/universal-resizer/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-th"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Universal Resizer</h3>
+                        <p>Optimize for all social platforms</p>
+                    </div>
+                </a>
+
+                <a href="/instagram/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Instagram Creator</h3>
+                        <p>Perfect images for Instagram</p>
+                    </div>
+                </a>
+
+                <a href="/carousel/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Carousel Creator</h3>
+                        <p>Create social media carousels</p>
+                    </div>
+                </a>
+
+                <!-- Creative Tools -->
+                <a href="/to-meme/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-laugh-squint"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Meme Generator</h3>
+                        <p>Create funny memes easily</p>
+                    </div>
+                </a>
+
+                <a href="/passport-photo/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Passport Photo</h3>
+                        <p>Create official passport photos</p>
+                    </div>
+                </a>
+
+                <a href="/remove-metadata/" class="all-tool-card">
+                    <div class="all-tool-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <div class="all-tool-content">
+                        <h3>Remove Metadata</h3>
+                        <p>Protect your privacy</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section - Full Width -->
+    <section class="section section-alt full-width">
+        <div class="container-fluid">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose ImageToolsPro</h2>
+                <p class="section-subtitle">
+                    Built with privacy, performance, and simplicity in mind
+                </p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Privacy First</h3>
+                    <p>Your images are never stored on our servers. All processing happens securely in real-time.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Lightning Fast</h3>
+                    <p>Optimized algorithms process your images in seconds, not minutes.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3>No Limits</h3>
+                    <p>No watermarks, no restrictions, no hidden fees. Truly free forever.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Works perfectly on all devices - desktop, tablet, and mobile.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section - Full Width -->
+    <section class="section full-width">
+        <div class="container-fluid">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">
+                    Everything you need to know about our image tools
+                </p>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Are these tools really completely free?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! All our image tools are 100% free with no hidden costs, watermarks, or limitations. We believe in providing professional tools accessible to everyone.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do you store or have access to my images?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No. Your privacy is our top priority. Images are processed in real-time and automatically deleted immediately after processing. We never store, share, or access your files.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What file formats do you support?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We support all major image formats: JPG, PNG, WebP, GIF, SVG, and more. Each tool page specifies the exact formats supported for that particular tool.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is there a file size limit?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Most tools support files up to 25MB. For specialized tools, specific limits are clearly indicated. We're constantly working to increase these limits.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I use these tools for commercial projects?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely! You can use our tools for any personal, professional, or commercial projects without any restrictions or attribution requirements.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do I need to create an account?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No registration required! Start using any tool immediately without creating an account or providing any personal information.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section - Full Width -->
+    <section class="cta-section full-width">
+        <div class="container-fluid">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Transform Your Images?</h2>
+                <p class="cta-subtitle">
+                    Join thousands of users who trust ImageToolsPro for their image editing needs.
+                    No registration, no limits, just powerful tools.
+                </p>
+                <a href="#popular-tools" class="cta-button">
+                    <i class="fas fa-play"></i>
+                    Start Editing Now
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        // Enhanced Mobile UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // FAQ functionality
+            document.querySelectorAll('.faq-question').forEach(button => {
+                button.addEventListener('click', () => {
+                    const answer = button.nextElementSibling;
+                    const icon = button.querySelector('i');
+
+                    // Toggle current answer
+                    answer.classList.toggle('active');
+                    icon.classList.toggle('fa-chevron-down');
+                    icon.classList.toggle('fa-chevron-up');
+
+                    // Close other FAQs
+                    document.querySelectorAll('.faq-question').forEach(otherButton => {
+                        if (otherButton !== button) {
+                            const otherAnswer = otherButton.nextElementSibling;
+                            const otherIcon = otherButton.querySelector('i');
+                            otherAnswer.classList.remove('active');
+                            otherIcon.classList.remove('fa-chevron-up');
+                            otherIcon.classList.add('fa-chevron-down');
+                        }
+                    });
+                });
+            });
+
+            // Enhanced smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const headerHeight = document.querySelector('.navbar').offsetHeight;
+                        const targetPosition = target.offsetTop - headerHeight - 20;
+
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+
+                        // Update URL without page reload
+                        history.pushState(null, null, this.getAttribute('href'));
+                    }
+                });
+            });
+
+            // Touch device optimizations
+            if ('ontouchstart' in window) {
+                // Add touch feedback
+                document.querySelectorAll('.tool-card, .all-tool-card, .benefit-card').forEach(card => {
+                    card.addEventListener('touchstart', function() {
+                        this.style.transform = 'translateY(-2px)';
+                    });
+
+                    card.addEventListener('touchend', function() {
+                        this.style.transform = '';
+                    });
+                });
+            }
+
+            // Performance: Lazy load images if any
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.remove('lazy');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+
+            // Add structured data for SEO
+            const structuredData = {
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                "name": "ImageToolsPro - Free Online Image Editor",
+                "url": window.location.href,
+                "description": "Free online image tools for compression, resizing, background removal, and more. No login required, privacy-focused, and fast processing.",
+                "applicationCategory": "MultimediaApplication",
+                "operatingSystem": "Any",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "author": {
+                    "@type": "Organization",
+                    "name": "ImageToolsPro"
+                },
+                "featureList": [
+                    "Image compression",
+                    "Background removal",
+                    "Format conversion",
+                    "Photo resizing",
+                    "No registration required",
+                    "Privacy focused"
+                ]
+            };
+
+            const script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.textContent = JSON.stringify(structuredData);
+            document.head.appendChild(script);
+        });
+
+        // Mobile performance optimizations
+        if (window.innerWidth <= 768) {
+            // Reduce animations on low-powered devices
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (reducedMotion.matches) {
+                document.documentElement.style.setProperty('--transition-speed', '0.1s');
+            }
+        }
+    </script>
+{% endblock %}

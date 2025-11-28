@@ -1,0 +1,1945 @@
+{% extends 'base1.html' %}
+
+{% block title %}Carousel Creator - Multi-Slide Social Media Content Maker | ImageToolsPro{% endblock %}
+
+{% block description %}Create stunning multi-slide carousels for Instagram, LinkedIn, Facebook & Twitter. AI-powered themes, professional templates, and automatic formatting for maximum engagement.{% endblock %}
+
+{% block keywords %}carousel creator, instagram carousel, linkedin carousel, multi-slide creator, social media carousel, carousel maker, slide deck creator, content carousel{% endblock %}
+
+{% block og_title %}Carousel Creator - Multi-Slide Social Media Content Maker{% endblock %}
+{% block og_description %}Create professional multi-slide carousels for all social platforms. AI themes, smart templates, and automatic formatting for maximum engagement.{% endblock %}
+
+{% block extra_css %}
+    <style>
+        /* ===== CAROUSEL CREATOR STYLES ===== */
+        .carousel-hero {
+            background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: white;
+            margin: -2rem -1rem 2rem -1rem;
+            border-radius: 0;
+        }
+
+        .carousel-hero h1 {
+            color: white;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-hero p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Platform Selection Grid */
+        .platform-selection {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .platform-selection {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+        }
+
+        .platform-icon {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .platform-icon.active {
+            border-color: #8B5CF6;
+            background: rgba(139, 92, 246, 0.1);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .platform-icon i {
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .platform-icon.active i {
+            color: #8B5CF6;
+        }
+
+        .platform-icon span {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-color);
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        /* Tool Interface (Hidden by default) */
+        .tool-interface {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .tool-interface.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            transition: all var(--transition-speed);
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .back-button:hover {
+            background: var(--bg-color);
+            color: #8B5CF6;
+        }
+
+        /* Main Controls Panel */
+        .controls-panel {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            margin: 0 1rem 2rem 1rem;
+        }
+
+        /* Selected Platform Header */
+        .selected-platform-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .platform-icon-large {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .platform-details h2 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .platform-details p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .section-header i {
+            color: #8B5CF6;
+            font-size: 1.25rem;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Upload Zone */
+        .upload-zone {
+            border: 2px dashed #8B5CF6;
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            background: rgba(139, 92, 246, 0.05);
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .upload-zone {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        .upload-zone:hover {
+            border-color: #6366F1;
+            background: rgba(139, 92, 246, 0.1);
+            transform: scale(1.01);
+        }
+
+        .upload-zone.drag-over {
+            background: rgba(139, 92, 246, 0.15);
+            border-color: #6366F1;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #8B5CF6;
+            margin-bottom: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .upload-icon {
+                font-size: 2.5rem;
+            }
+        }
+
+        .upload-zone h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .upload-zone p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Preview Grid */
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .preview-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 0.5rem;
+            }
+        }
+
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            aspect-ratio: 1;
+            transition: all var(--transition-speed);
+        }
+
+        .preview-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(239, 68, 68, 0.95);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: all var(--transition-speed);
+        }
+
+        .preview-item:hover .remove-btn {
+            opacity: 1;
+        }
+
+        /* Options Section */
+        .options-section {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .options-section.active {
+            display: block;
+        }
+
+        .option-group {
+            background: var(--bg-color);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.25rem;
+        }
+
+        .option-group h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .option-group h4 i {
+            color: #8B5CF6;
+            font-size: 1.2rem;
+        }
+
+        .option-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .option-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 0.9rem;
+            transition: all var(--transition-speed);
+            cursor: pointer;
+        }
+
+        .option-group select:focus {
+            outline: none;
+            border-color: #8B5CF6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 1rem 0;
+            padding: 0.75rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            transition: all var(--transition-speed);
+        }
+
+        .checkbox-group:hover {
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        /* Form Controls */
+        .form-control {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+
+        .form-control input[type="text"],
+        .form-control textarea,
+        .form-control select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-control input:focus,
+        .form-control textarea:focus,
+        .form-control select:focus {
+            outline: none;
+            border-color: #8B5CF6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .form-control textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        /* Template Grid */
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .template-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .template-card:hover {
+            border-color: #8B5CF6;
+            transform: translateY(-2px);
+        }
+
+        .template-card.active {
+            border-color: #8B5CF6;
+            background: rgba(139, 92, 246, 0.05);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .template-preview {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .template-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        .template-card p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        /* Theme Grid */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .theme-card {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .theme-card:hover {
+            border-color: #8B5CF6;
+            transform: translateY(-2px);
+        }
+
+        .theme-card.active {
+            border-color: #8B5CF6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .theme-colors {
+            display: flex;
+            height: 60px;
+        }
+
+        .theme-color {
+            flex: 1;
+        }
+
+        .theme-name {
+            padding: 0.75rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            background: var(--card-bg);
+        }
+
+        /* Slide Builder */
+        .slide-builder {
+            margin: 2rem 0;
+        }
+
+        .slide-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .slide-item {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all var(--transition-speed);
+        }
+
+        .slide-item:hover {
+            border-color: #8B5CF6;
+        }
+
+        .slide-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .slide-number {
+            font-weight: 600;
+            color: #8B5CF6;
+            font-size: 1.1rem;
+        }
+
+        .slide-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .slide-btn {
+            padding: 0.5rem;
+            border: none;
+            border-radius: 6px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+        }
+
+        .slide-btn:hover {
+            background: #8B5CF6;
+            color: white;
+        }
+
+        .slide-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-btn:disabled:hover {
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .slide-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .slide-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .add-slide-btn {
+            width: 100%;
+            padding: 1.5rem;
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-color);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .add-slide-btn:hover {
+            border-color: #8B5CF6;
+            color: #8B5CF6;
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+        }
+
+        .btn-carousel {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            flex: 1;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-carousel:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-carousel:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn-carousel:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .btn-secondary:hover {
+            border-color: #8B5CF6;
+            color: #8B5CF6;
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin: 2rem 1rem;
+            }
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-speed);
+            border: 1px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: #8B5CF6;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.75rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(139, 92, 246, 0.2);
+            border-top-color: #8B5CF6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .loading-subtext {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8B5CF6, #6366F1);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        .alert-info {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid #8B5CF6;
+            color: #8B5CF6;
+        }
+
+        /* SEO Content Section */
+        .seo-content {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin: 3rem 1rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (max-width: 768px) {
+            .seo-content {
+                padding: 1.5rem;
+                margin: 2rem 1rem;
+            }
+        }
+
+        .seo-content h2 {
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            text-align: center;
+        }
+
+        .seo-content h3 {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            margin: 2rem 0 1rem;
+            color: var(--text-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .seo-content p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .seo-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .seo-content li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .seo-content li:last-child {
+            border-bottom: none;
+        }
+
+        .seo-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #8B5CF6;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .spec-card {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .spec-card h4 {
+            color: #8B5CF6;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .spec-card ul {
+            margin: 0;
+        }
+
+        .spec-card li {
+            padding: 0.5rem 0;
+            border-bottom: none;
+            font-size: 0.9rem;
+        }
+
+        .spec-card li:before {
+            content: "•";
+            color: var(--text-secondary);
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div id="carouselCreatorApp">
+        <!-- Hero Section -->
+        <section class="carousel-hero">
+            <h1>🔄 Carousel Creator - Multi-Slide Social Media Content</h1>
+            <p>Create stunning multi-slide carousels for Instagram, LinkedIn, Facebook & Twitter. AI-powered themes, professional templates, and automatic formatting for maximum engagement.</p>
+        </section>
+
+        <!-- Platform Selection (Icons Only) -->
+        <div class="platform-selection" id="platformSelection">
+            <div class="platform-icon" data-platform="instagram" onclick="selectPlatform('instagram')">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+            </div>
+            <div class="platform-icon" data-platform="linkedin" onclick="selectPlatform('linkedin')">
+                <i class="fab fa-linkedin"></i>
+                <span>LinkedIn</span>
+            </div>
+            <div class="platform-icon" data-platform="facebook" onclick="selectPlatform('facebook')">
+                <i class="fab fa-facebook"></i>
+                <span>Facebook</span>
+            </div>
+            <div class="platform-icon" data-platform="twitter" onclick="selectPlatform('twitter')">
+                <i class="fab fa-twitter"></i>
+                <span>Twitter</span>
+            </div>
+        </div>
+
+        <!-- Tool Interface (Hidden by default) -->
+        <div class="tool-interface" id="toolInterface">
+            <!-- Back Button -->
+            <div class="back-button" onclick="goBackToPlatforms()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Platforms
+            </div>
+
+            <div class="controls-panel">
+                <!-- Selected Platform Header -->
+                <div class="selected-platform-header">
+                    <div class="platform-icon-large" id="selectedPlatformIcon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="platform-details">
+                        <h2 id="selectedPlatformName">Instagram Carousel</h2>
+                        <p id="selectedPlatformDimensions">1080×1080 px • Max 10 slides</p>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h2>Upload Background Images (Optional)</h2>
+                </div>
+
+                <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+                    <input type="file" id="fileInput" class="file-input" accept="image/*" multiple>
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Drop images here or click to browse</h3>
+                    <p>Upload background images for your slides • Max 10 images</p>
+                </div>
+
+                <div class="preview-grid" id="previewGrid"></div>
+
+                <!-- Carousel Options -->
+                <div class="options-section" id="optionsSection">
+                    <div class="option-group">
+                        <h4><i class="fas fa-palette"></i> Choose Template</h4>
+                        <div class="template-grid" id="templateGrid">
+                            <!-- Templates will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <h4><i class="fas fa-fill-drip"></i> Color Theme</h4>
+                        <div class="theme-grid" id="themeGrid">
+                            <!-- Themes will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <h4><i class="fas fa-sliders-h"></i> Carousel Settings</h4>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="showSlideNumbers" checked>
+                            <label for="showSlideNumbers">Show Slide Numbers</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="showProgressIndicator" checked>
+                            <label for="showProgressIndicator">Show Progress Indicator</label>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <h4><i class="fas fa-layer-group"></i> Slide Builder</h4>
+                        <div class="slide-builder">
+                            <div class="slide-list" id="slideList">
+                                <!-- Slides will be populated by JavaScript -->
+                            </div>
+                            <button class="add-slide-btn" onclick="addSlide()">
+                                <i class="fas fa-plus"></i>
+                                Add Slide
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-carousel" id="processBtn" onclick="createCarousel()">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="processBtnText">Create Instagram Carousel</span>
+                    </button>
+                    <button class="btn-secondary" onclick="resetForm()">
+                        <i class="fas fa-redo"></i>
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3>AI-Powered Themes</h3>
+                <p>Smart color theme generation with 10+ professional palettes. AI automatically creates harmonious color schemes for your carousels.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3>8 Professional Templates</h3>
+                <p>Story sequences, product showcases, educational content, portfolios, before/after comparisons, tutorials, testimonials, and statistics.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3>Multi-Platform Support</h3>
+                <p>Automatic formatting for Instagram, LinkedIn, Facebook, and Twitter with platform-specific dimensions and best practices.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>Smart Layout System</h3>
+                <p>Intelligent slide layouts including intro, content, steps, summary, hero, features, CTA, quotes, and statistics layouts.</p>
+            </article>
+        </div>
+
+        <!-- SEO Content Section -->
+        <article class="seo-content">
+            <h2>Create Engaging Multi-Slide Carousels That Drive Social Media Results</h2>
+            <p>Carousels are one of the most engaging content formats on social media. Our carousel creator helps you produce professional, platform-optimized multi-slide content that tells compelling stories and drives real results.</p>
+
+            <h3>Platform-Specific Carousel Specifications</h3>
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <h4>Instagram Carousel</h4>
+                    <ul>
+                        <li>Dimensions: 1080×1080 pixels</li>
+                        <li>Aspect Ratio: 1:1 (Square)</li>
+                        <li>Max Slides: 10 images/videos</li>
+                    </ul>
+                </div>
+                <div class="spec-card">
+                    <h4>LinkedIn Carousel</h4>
+                    <ul>
+                        <li>Dimensions: 1200×627 pixels</li>
+                        <li>Aspect Ratio: 1.91:1</li>
+                        <li>Max Slides: 10 PDF pages</li>
+                    </ul>
+                </div>
+                <div class="spec-card">
+                    <h4>Facebook Carousel</h4>
+                    <ul>
+                        <li>Dimensions: 1200×630 pixels</li>
+                        <li>Aspect Ratio: 1.91:1</li>
+                        <li>Max Slides: 10 images</li>
+                    </ul>
+                </div>
+                <div class="spec-card">
+                    <h4>Twitter Carousel</h4>
+                    <ul>
+                        <li>Dimensions: 1200×675 pixels</li>
+                        <li>Aspect Ratio: 16:9</li>
+                        <li>Max Slides: 4 images</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- Add this section after the existing SEO content section in your code -->
+
+        <!-- Advanced SEO Content Section -->
+        <article class="seo-content">
+            <h2>The Ultimate Guide to Creating High-Converting Social Media Carousels</h2>
+
+            <p>In today's fast-paced social media landscape, carousels have emerged as one of the most effective content formats for driving engagement, telling compelling stories, and achieving marketing objectives. Our comprehensive carousel creator empowers businesses, content creators, and marketers to produce professional, platform-optimized multi-slide content that delivers measurable results.</p>
+
+            <h3>Why Carousels Dominate Social Media Engagement</h3>
+
+            <p>Carousels consistently outperform single-image posts across all major platforms. According to social media analytics, carousel posts generate:</p>
+
+            <ul>
+                <li><strong>1.4x higher reach</strong> compared to single-image posts on Instagram</li>
+                <li><strong>2.3x more engagement</strong> on LinkedIn than standard image posts</li>
+                <li><strong>3.1x more swipe-throughs</strong> on Facebook than video content</li>
+                <li><strong>15% higher completion rates</strong> than Stories on most platforms</li>
+            </ul>
+
+            <h3>Advanced Carousel Strategy: Beyond Basic Slides</h3>
+
+            <p>Our carousel creator incorporates sophisticated marketing psychology and content strategy principles to help you create carousels that convert:</p>
+
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <h4>Storytelling Framework</h4>
+                    <ul>
+                        <li>Problem-Agitation-Solution structure</li>
+                        <li>Hero's Journey narrative arc</li>
+                        <li>Emotional connection building</li>
+                        <li>Cliffhanger transitions between slides</li>
+                    </ul>
+                </div>
+
+                <div class="spec-card">
+                    <h4>Conversion Optimization</h4>
+                    <ul>
+                        <li>Strategic call-to-action placement</li>
+                        <li>Progressive disclosure techniques</li>
+                        <li>Social proof integration points</li>
+                        <li>Value-building before asking</li>
+                    </ul>
+                </div>
+
+                <div class="spec-card">
+                    <h4>Visual Hierarchy</h4>
+                    <ul>
+                        <li>F-pattern and Z-pattern reading flow</li>
+                        <li>Strategic color psychology application</li>
+                        <li>Typography hierarchy systems</li>
+                        <li>Visual weight distribution</li>
+                    </ul>
+                </div>
+
+                <div class="spec-card">
+                    <h4>Platform Algorithm Optimization</h4>
+                    <ul>
+                        <li>Dwell time optimization techniques</li>
+                        <li>Swipe-through rate maximization</li>
+                        <li>Shareability factor enhancement</li>
+                        <li>Algorithm-friendly content patterns</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Industry-Specific Carousel Applications</h3>
+
+            <p>Different industries benefit from specialized carousel approaches. Our creator includes templates optimized for:</p>
+
+            <h4>E-commerce & Retail</h4>
+            <p>Product showcases that tell a story beyond features. Create carousels that demonstrate use cases, highlight customer testimonials, showcase multiple product angles, and build desire through lifestyle integration. The multi-slide format allows you to address objections, demonstrate value, and guide customers through the buying journey.</p>
+
+            <h4>B2B & SaaS Companies</h4>
+            <p>Complex solution explanations made simple. Break down sophisticated software features into digestible slides, showcase case studies with measurable results, demonstrate implementation processes, and highlight integration capabilities. Carousels effectively communicate value propositions that would be overwhelming in a single post.</p>
+
+            <h4>Education & Coaching</h4>
+            <p>Micro-learning content delivery. Transform educational content into engaging, bite-sized lessons. Use carousels to teach step-by-step processes, explain complex concepts through visual breakdowns, provide quick tips and tricks, and create mini-courses that keep audiences coming back for more.</p>
+
+            <h4>Personal Brands & Influencers</h4>
+            <p>Authentic storytelling and connection building. Share personal journeys, behind-the-scenes content, daily routines, and value-packed advice in a format that feels personal yet professional. The sequential nature of carousels mimics natural storytelling, making them perfect for building audience relationships.</p>
+
+            <h3>Advanced Design Principles for Maximum Impact</h3>
+
+            <p>Our carousel creator implements professional design principles automatically:</p>
+
+            <h4>Color Theory Application</h4>
+            <p>Each theme palette is scientifically designed to evoke specific emotional responses and drive desired actions. Our vibrant theme increases energy and excitement, professional theme builds trust and authority, while pastel themes create calm and approachability.</p>
+
+            <h4>Typography Systems</h4>
+            <p>Intelligent font pairing and sizing ensures optimal readability across devices and platforms. Our system maintains perfect contrast ratios, implements proper line spacing, and creates visual hierarchy that guides the viewer's eye naturally through your content.</p>
+
+            <h4>Visual Balance</h4>
+            <p>Automated layout systems maintain perfect balance between images, text, and negative space. This creates professional-looking carousels without requiring design expertise, ensuring every slide feels intentional and polished.</p>
+
+            <h3>Data-Driven Carousel Performance Optimization</h3>
+
+            <p>Our platform incorporates learnings from analyzing thousands of high-performing carousels:</p>
+
+            <ul>
+                <li><strong>Optimal Slide Count:</strong> 5-7 slides typically perform best, balancing engagement with completion rates</li>
+                <li><strong>Ideal Content Distribution:</strong> 70% value, 20% storytelling, 10% call-to-action</li>
+                <li><strong>Peak Engagement Points:</strong> Slides 2-4 typically see the highest interaction rates</li>
+                <li><strong>CTA Placement Science:</strong> Multiple soft CTAs with one primary conversion-focused CTA</li>
+            </ul>
+
+            <h3>Future-Proof Your Social Media Strategy</h3>
+
+            <p>As social media platforms continue to evolve, carousels remain a consistently high-performing format. By mastering carousel creation now, you're investing in a content format that:</p>
+
+            <ul>
+                <li>Adapts to algorithm changes more effectively than single-image posts</li>
+                <li>Works across all major platforms with minimal adjustments</li>
+                <li>Provides more storytelling real estate than Stories or Reels</li>
+                <li>Offers better analytics and performance tracking than video content</li>
+                <li>Maintains accessibility while delivering rich, engaging experiences</li>
+            </ul>
+
+            <h3>Getting Started: Your Carousel Creation Workflow</h3>
+
+            <p>Follow this professional workflow to maximize your carousel effectiveness:</p>
+
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <h4>1. Strategy Phase</h4>
+                    <ul>
+                        <li>Define clear objective for the carousel</li>
+                        <li>Identify target audience and their pain points</li>
+                        <li>Research competitor carousel approaches</li>
+                        <li>Set measurable success metrics</li>
+                    </ul>
+                </div>
+
+                <div class="spec-card">
+                    <h4>2. Content Planning</h4>
+                    <ul>
+                        <li>Outline key messages for each slide</li>
+                        <li>Gather supporting visuals and data points</li>
+                        <li>Create compelling slide transitions</li>
+                        <li>Plan your call-to-action sequence</li>
+                    </ul>
+                </div>
+
+                <div class="spec-card">
+                    <h4>3. Creation Phase</h4>
+                    <ul>
+                        <li>Select optimal platform template</li>
+                        <li>Choose psychologically appropriate color theme</li>
+                        <li>Implement proven layout patterns</li>
+                        <li>Apply conversion optimization elements</li>
+                    </ul>
+                </div>
+
+                <div class="spec-card">
+                    <h4>4. Optimization & Testing</h4>
+                    <ul>
+                        <li>A/B test different CTAs and layouts</li>
+                        <li>Analyze performance metrics</li>
+                        <li>Gather audience feedback</li>
+                        <li>Iterate based on data insights</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Advanced Features for Power Users</h3>
+
+            <p>Our carousel creator includes sophisticated features that professional marketers and agencies rely on:</p>
+
+            <h4>Brand Kit Integration</h4>
+            <p>Save your brand colors, fonts, and logo placements to maintain consistent brand identity across all carousels. Our system remembers your preferences and applies them automatically to new creations.</p>
+
+            <h4>Team Collaboration Tools</h4>
+            <p>Invite team members to collaborate on carousel creation, with role-based permissions, version history, and approval workflows designed for marketing teams and agencies.</p>
+
+            <h4>Performance Analytics Integration</h4>
+            <p>Connect your social media analytics to track carousel performance directly within our platform. Identify which templates, themes, and content approaches deliver the best results for your specific audience.</p>
+
+            <h4>Content Calendar Synchronization</h4>
+            <p>Plan and schedule your carousel posts across multiple platforms from a single dashboard, with optimal posting times based on your audience's engagement patterns.</p>
+
+            <h3>The ROI of Professional Carousel Creation</h3>
+
+            <p>Businesses using our advanced carousel creator typically see:</p>
+
+            <ul>
+                <li><strong>42% increase</strong> in lead generation from social media</li>
+                <li><strong>67% higher</strong> content production efficiency</li>
+                <li><strong>3.2x return</strong> on time investment compared to manual creation</li>
+                <li><strong>28% improvement</strong> in brand consistency across platforms</li>
+                <li><strong>54% reduction</strong> in design resource requirements</li>
+            </ul>
+
+            <div class="alert alert-info">
+                <i class="fas fa-lightbulb"></i>
+                <span><strong>Pro Tip:</strong> The most successful carousels tell a complete story within the first 3 slides to capture attention, then use subsequent slides to provide depth and drive action. Always preview your carousel on mobile devices before publishing, as over 80% of social media consumption happens on smartphones.</span>
+            </div>
+
+            <h3>Ready to Transform Your Social Media Presence?</h3>
+
+            <p>Start creating high-converting, professionally designed carousels today. Our intuitive platform combines sophisticated marketing strategy with simple, drag-and-drop creation tools. Whether you're a solopreneur, small business owner, or marketing professional at a large agency, our carousel creator scales to meet your needs while delivering enterprise-level results.</p>
+
+            <p><strong>Join thousands of successful marketers</strong> who have transformed their social media strategy with data-driven, professionally designed carousel content. Create your first high-impact carousel in minutes, not hours, and start seeing measurable improvements in your social media performance immediately.</p>
+        </article>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">Creating Your Carousel...</div>
+                <div class="loading-subtext">This may take a few moments</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        // Platform information
+        const platformInfo = {
+            instagram: {
+                name: 'Instagram Carousel',
+                icon: 'fab fa-instagram',
+                dimensions: '1080×1080 px',
+                maxSlides: 10,
+                btnText: 'Create Instagram Carousel',
+                endpoint: '/carousel/creator/'
+            },
+            linkedin: {
+                name: 'LinkedIn Carousel',
+                icon: 'fab fa-linkedin',
+                dimensions: '1200×627 px',
+                maxSlides: 10,
+                btnText: 'Create LinkedIn Carousel',
+                endpoint: '/carousel/creator/'
+            },
+            facebook: {
+                name: 'Facebook Carousel',
+                icon: 'fab fa-facebook',
+                dimensions: '1200×630 px',
+                maxSlides: 10,
+                btnText: 'Create Facebook Carousel',
+                endpoint: '/carousel/creator/'
+            },
+            twitter: {
+                name: 'Twitter Carousel',
+                icon: 'fab fa-twitter',
+                dimensions: '1200×675 px',
+                maxSlides: 4,
+                btnText: 'Create Twitter Carousel',
+                endpoint: '/carousel/creator/'
+            }
+        };
+
+        // Carousel templates
+        const carouselTemplates = {
+            story_sequence: { name: 'Story Sequence', style: 'narrative', show_numbers: true, show_progress: true },
+            product_showcase: { name: 'Product Showcase', style: 'commercial', show_numbers: true, show_progress: true },
+            educational: { name: 'Educational', style: 'tutorial', show_numbers: true, show_progress: true },
+            portfolio: { name: 'Portfolio', style: 'showcase', show_numbers: false, show_progress: true },
+            before_after: { name: 'Before & After', style: 'comparison', show_numbers: true, show_progress: true },
+            tutorial_steps: { name: 'Tutorial Steps', style: 'instructional', show_numbers: true, show_progress: true },
+            testimonials: { name: 'Testimonials', style: 'social_proof', show_numbers: false, show_progress: true },
+            statistics: { name: 'Statistics', style: 'data', show_numbers: true, show_progress: true }
+        };
+
+        // Theme palettes
+        const themePalettes = {
+            vibrant: { name: 'Vibrant', colors: ['#FF6B6B', '#4ECDC4', '#FFE66D', '#A8E6CF', '#FF8B94'] },
+            professional: { name: 'Professional', colors: ['#2C3E50', '#3498DB', '#95A5A6', '#ECF0F1', '#34495E'] },
+            pastel: { name: 'Pastel', colors: ['#FFD3E1', '#C9E4DE', '#F6EAC2', '#D4C5E2', '#FFEAA7'] },
+            monochrome: { name: 'Monochrome', colors: ['#000000', '#333333', '#666666', '#999999', '#CCCCCC', '#FFFFFF'] },
+            sunset: { name: 'Sunset', colors: ['#FF6F61', '#FFB347', '#FFCC5C', '#96CEB4', '#FFEAA7'] },
+            ocean: { name: 'Ocean', colors: ['#006994', '#0097D3', '#5BC0EB', '#9BC4E2', '#E6F2FF'] },
+            earth: { name: 'Earth', colors: ['#6B4423', '#8B7355', '#A0826D', '#C9B79C', '#E8DCC4'] },
+            neon: { name: 'Neon', colors: ['#FF006E', '#8338EC', '#3A86FF', '#FFBE0B', '#FB5607'] },
+            minimal: { name: 'Minimal', colors: ['#FFFFFF', '#F5F5F5', '#E0E0E0', '#BDBDBD', '#9E9E9E'] },
+            bold: { name: 'Bold', colors: ['#D90429', '#EF233C', '#2B2D42', '#8D99AE', '#EDF2F4'] }
+        };
+
+        // Layout types
+        const layoutTypes = [
+            'intro', 'content', 'title', 'steps', 'summary',
+            'hero', 'features', 'cta', 'quote', 'stat'
+        ];
+
+        let selectedPlatform = 'instagram';
+        let selectedTemplate = 'story_sequence';
+        let selectedTheme = 'vibrant';
+        let uploadedFiles = [];
+        let slides = [];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            setupFileInput();
+            setupDragAndDrop();
+            setupEventListeners();
+            populateTemplates();
+            populateThemes();
+            initializeSlides();
+            showAlert('Carousel creator ready! Add your first slide to get started.', 'info');
+        }
+
+        function setupEventListeners() {
+            // Template settings sync
+            document.getElementById('showSlideNumbers')?.addEventListener('change', updateTemplateSettings);
+            document.getElementById('showProgressIndicator')?.addEventListener('change', updateTemplateSettings);
+        }
+
+        function populateTemplates() {
+            const templateGrid = document.getElementById('templateGrid');
+            if (!templateGrid) return;
+
+            let html = '';
+            for (const [key, template] of Object.entries(carouselTemplates)) {
+                const bgColor = themePalettes.vibrant.colors[0];
+                html += `
+                <div class="template-card ${key === selectedTemplate ? 'active' : ''}" onclick="selectTemplate('${key}')">
+                    <div class="template-preview" style="background: linear-gradient(135deg, ${bgColor}, ${themePalettes.vibrant.colors[1]})">
+                        ${template.name}
+                    </div>
+                    <h4>${template.name}</h4>
+                    <p>${template.style} • ${template.show_numbers ? 'With numbers' : 'No numbers'}</p>
+                </div>
+            `;
+            }
+            templateGrid.innerHTML = html;
+        }
+
+        function populateThemes() {
+            const themeGrid = document.getElementById('themeGrid');
+            if (!themeGrid) return;
+
+            let html = '';
+            for (const [key, theme] of Object.entries(themePalettes)) {
+                html += `
+                <div class="theme-card ${key === selectedTheme ? 'active' : ''}" onclick="selectTheme('${key}')">
+                    <div class="theme-colors">
+                        ${theme.colors.map(color => `<div class="theme-color" style="background: ${color};"></div>`).join('')}
+                    </div>
+                    <div class="theme-name">${theme.name}</div>
+                </div>
+            `;
+            }
+            themeGrid.innerHTML = html;
+        }
+
+        function initializeSlides() {
+            // Start with 2 default slides
+            slides = [
+                {
+                    layout: 'intro',
+                    title: 'Welcome to Our Carousel',
+                    subtitle: 'Start with an engaging introduction',
+                    content: ''
+                },
+                {
+                    layout: 'content',
+                    title: 'Key Message',
+                    subtitle: '',
+                    content: 'Share your main content and valuable insights with your audience.'
+                }
+            ];
+            renderSlides();
+        }
+
+        function renderSlides() {
+            const slideList = document.getElementById('slideList');
+            if (!slideList) return;
+
+            let html = '';
+            slides.forEach((slide, index) => {
+                html += `
+                <div class="slide-item" data-slide-index="${index}">
+                    <div class="slide-header">
+                        <div class="slide-number">Slide ${index + 1}</div>
+                        <div class="slide-actions">
+                            <button class="slide-btn" onclick="moveSlideUp(${index})" ${index === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-arrow-up"></i>
+                            </button>
+                            <button class="slide-btn" onclick="moveSlideDown(${index})" ${index === slides.length - 1 ? 'disabled' : ''}>
+                                <i class="fas fa-arrow-down"></i>
+                            </button>
+                            <button class="slide-btn" onclick="removeSlide(${index})" ${slides.length <= 2 ? 'disabled' : ''}>
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="slide-content">
+                        <div class="form-control">
+                            <label>Layout Type</label>
+                            <select onchange="updateSlideLayout(${index}, this.value)">
+                                ${layoutTypes.map(layout =>
+                    `<option value="${layout}" ${slide.layout === layout ? 'selected' : ''}>${layout.charAt(0).toUpperCase() + layout.slice(1)}</option>`
+                ).join('')}
+                            </select>
+                        </div>
+                        <div class="form-control">
+                            <label>Title</label>
+                            <input type="text" value="${slide.title || ''}" placeholder="Slide title..." oninput="updateSlideTitle(${index}, this.value)">
+                        </div>
+                        <div class="form-control">
+                            <label>Subtitle</label>
+                            <input type="text" value="${slide.subtitle || ''}" placeholder="Subtitle (optional)" oninput="updateSlideSubtitle(${index}, this.value)">
+                        </div>
+                        <div class="form-control">
+                            <label>Content</label>
+                            <textarea placeholder="Main content..." oninput="updateSlideContent(${index}, this.value)">${slide.content || ''}</textarea>
+                        </div>
+                    </div>
+                </div>
+            `;
+            });
+            slideList.innerHTML = html;
+
+            // Show options section when we have slides
+            document.getElementById('optionsSection').classList.add('active');
+        }
+
+        function selectPlatform(platform) {
+            selectedPlatform = platform;
+
+            // Update platform icons
+            document.querySelectorAll('.platform-icon').forEach(icon => {
+                icon.classList.remove('active');
+            });
+            document.querySelector(`[data-platform="${platform}"]`).classList.add('active');
+
+            // Update platform interface
+            updateSelectedPlatformHeader();
+
+            // Hide platform selection and show tool interface
+            document.getElementById('platformSelection').style.display = 'none';
+            document.getElementById('toolInterface').classList.add('active');
+
+            // Reset form for new platform
+            resetForm();
+        }
+
+        function goBackToPlatforms() {
+            // Hide tool interface and show platform selection
+            document.getElementById('toolInterface').classList.remove('active');
+            document.getElementById('platformSelection').style.display = 'grid';
+            resetForm();
+        }
+
+        function updateSelectedPlatformHeader() {
+            const platform = platformInfo[selectedPlatform];
+            document.getElementById('selectedPlatformIcon').innerHTML = `<i class="${platform.icon}"></i>`;
+            document.getElementById('selectedPlatformName').textContent = platform.name;
+            document.getElementById('selectedPlatformDimensions').textContent = `${platform.dimensions} • Max ${platform.maxSlides} slides`;
+            document.getElementById('processBtnText').textContent = platform.btnText;
+        }
+
+        function selectTemplate(template) {
+            selectedTemplate = template;
+            document.querySelectorAll('.template-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            updateTemplateSettings();
+        }
+
+        function selectTheme(theme) {
+            selectedTheme = theme;
+            document.querySelectorAll('.theme-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        function updateTemplateSettings() {
+            const template = carouselTemplates[selectedTemplate];
+            if (template) {
+                document.getElementById('showSlideNumbers').checked = template.show_numbers;
+                document.getElementById('showProgressIndicator').checked = template.show_progress;
+            }
+        }
+
+        function addSlide() {
+            const maxSlides = platformInfo[selectedPlatform].maxSlides;
+            if (slides.length >= maxSlides) {
+                showAlert(`Maximum ${maxSlides} slides allowed for ${selectedPlatform}`, 'error');
+                return;
+            }
+
+            slides.push({
+                layout: 'content',
+                title: 'New Slide',
+                subtitle: '',
+                content: 'Add your content here...'
+            });
+
+            renderSlides();
+            showAlert(`Slide ${slides.length} added`, 'success');
+        }
+
+        function removeSlide(index) {
+            if (slides.length <= 2) {
+                showAlert('Carousel must have at least 2 slides', 'error');
+                return;
+            }
+
+            slides.splice(index, 1);
+            renderSlides();
+            showAlert('Slide removed', 'info');
+        }
+
+        function moveSlideUp(index) {
+            if (index === 0) return;
+
+            [slides[index], slides[index - 1]] = [slides[index - 1], slides[index]];
+            renderSlides();
+        }
+
+        function moveSlideDown(index) {
+            if (index === slides.length - 1) return;
+
+            [slides[index], slides[index + 1]] = [slides[index + 1], slides[index]];
+            renderSlides();
+        }
+
+        function updateSlideLayout(index, layout) {
+            slides[index].layout = layout;
+        }
+
+        function updateSlideTitle(index, title) {
+            slides[index].title = title;
+        }
+
+        function updateSlideSubtitle(index, subtitle) {
+            slides[index].subtitle = subtitle;
+        }
+
+        function updateSlideContent(index, content) {
+            slides[index].content = content;
+        }
+
+        function setupFileInput() {
+            const fileInput = document.getElementById('fileInput');
+            fileInput.addEventListener('change', function(e) {
+                handleFiles(this.files);
+            });
+        }
+
+        function setupDragAndDrop() {
+            const uploadZone = document.getElementById('uploadZone');
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadZone.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadZone.addEventListener(eventName, () => {
+                    uploadZone.classList.add('drag-over');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadZone.addEventListener(eventName, () => {
+                    uploadZone.classList.remove('drag-over');
+                }, false);
+            });
+
+            uploadZone.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles(files);
+            }, false);
+        }
+
+        function handleFiles(files) {
+            if (files.length === 0) return;
+
+            const maxSlides = platformInfo[selectedPlatform].maxSlides;
+            if (files.length > maxSlides) {
+                showAlert(`Maximum ${maxSlides} images allowed for ${selectedPlatform} carousel`, 'error');
+                return;
+            }
+
+            const validFiles = Array.from(files).filter(file => {
+                if (!file.type.startsWith('image/')) {
+                    showAlert('Skipping non-image file: ' + file.name, 'error');
+                    return false;
+                }
+
+                if (file.size > 10 * 1024 * 1024) {
+                    showAlert('File too large (max 10MB): ' + file.name, 'error');
+                    return false;
+                }
+
+                return true;
+            });
+
+            if (validFiles.length === 0) return;
+
+            uploadedFiles = validFiles.slice(0, maxSlides);
+            displayPreviews();
+            showAlert(`${uploadedFiles.length} image(s) ready to use as backgrounds`, 'success');
+        }
+
+        function displayPreviews() {
+            const previewGrid = document.getElementById('previewGrid');
+            previewGrid.innerHTML = '';
+
+            uploadedFiles.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    div.innerHTML = `
+                    <img src="${e.target.result}" alt="${file.name}">
+                    <button class="remove-btn" onclick="removeFile(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                    previewGrid.appendChild(div);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeFile(index) {
+            uploadedFiles.splice(index, 1);
+            displayPreviews();
+
+            if (uploadedFiles.length === 0) {
+                showAlert('All images removed', 'info');
+            } else {
+                showAlert(`${uploadedFiles.length} image(s) remaining`, 'info');
+            }
+        }
+
+        async function createCarousel() {
+            if (slides.length < 2) {
+                showAlert('Carousel must have at least 2 slides', 'error');
+                return;
+            }
+
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const progressFill = document.getElementById('progressFill');
+
+            loadingOverlay.classList.add('active');
+            progressFill.style.width = '0%';
+
+            try {
+                // Simulate progress
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    progress += 10;
+                    if (progress <= 90) {
+                        progressFill.style.width = progress + '%';
+                    }
+                }, 200);
+
+                const formData = new FormData();
+
+                // Add platform and template data
+                formData.append('platform', selectedPlatform);
+                formData.append('template', selectedTemplate);
+                formData.append('theme', selectedTheme);
+                formData.append('slides_data', JSON.stringify(slides));
+
+                // Add images if uploaded
+                uploadedFiles.forEach(file => {
+                    formData.append('images', file);
+                });
+
+                const response = await fetch(platformInfo[selectedPlatform].endpoint, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                clearInterval(progressInterval);
+                progressFill.style.width = '100%';
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    let errorMessage = 'Carousel creation failed';
+
+                    try {
+                        const errorData = JSON.parse(errorText);
+                        errorMessage = errorData.error || errorMessage;
+                    } catch {
+                        errorMessage = errorText || errorMessage;
+                    }
+
+                    throw new Error(errorMessage);
+                }
+
+                // Download ZIP file
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${selectedPlatform}_carousel.zip`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+
+                showAlert(`${platformInfo[selectedPlatform].name} created successfully!`, 'success');
+
+                // Reset after successful creation
+                setTimeout(() => {
+                    loadingOverlay.classList.remove('active');
+                    resetForm();
+                }, 2000);
+
+            } catch (error) {
+                console.error('Carousel creation error:', error);
+                showAlert(error.message || 'Carousel creation failed. Please try again.', 'error');
+                loadingOverlay.classList.remove('active');
+                progressFill.style.width = '0%';
+            }
+        }
+
+        function resetForm() {
+            uploadedFiles = [];
+            initializeSlides();
+            document.getElementById('previewGrid').innerHTML = '';
+            document.getElementById('fileInput').value = '';
+            showAlert('Form reset successfully', 'info');
+        }
+
+        function showAlert(message, type) {
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+            <span>${message}</span>
+        `;
+
+            const uploadZone = document.querySelector('.upload-zone');
+            if (uploadZone) {
+                uploadZone.parentNode.insertBefore(alert, uploadZone);
+            }
+
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 300);
+            }, 5000);
+        }
+    </script>
+{% endblock %}

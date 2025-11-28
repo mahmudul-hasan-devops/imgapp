@@ -1,0 +1,1415 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Convert Image to SVG - Free Online Vector Converter Tool{% endblock %}
+
+{% block meta_description %}Transform JPG, PNG, and other raster images to scalable SVG vectors online. Free, secure, and no login required. Perfect for logos, icons and graphics.{% endblock %}
+
+{% block og_title %}Image to SVG Converter - Free Online Vector Tool{% endblock %}
+{% block og_description %}Convert raster images (JPG/PNG) to scalable vector graphics (SVG) with our free online tool. No registration, no watermarks.{% endblock %}
+
+{% block twitter_title %}Free Image to SVG Conversion Tool Online{% endblock %}
+{% block twitter_description %}Transform your images to scalable vector graphics without losing quality. Free online converter for JPG, PNG, and more.{% endblock %}
+
+{% block canonical %}https://convertshub.com/image-to-svg{% endblock %}
+
+{% block extra_head %}
+    <meta name="keywords" content="image to svg, vector conversion, svg converter, jpg to svg, png to svg, online svg tool, free svg converter">
+    <style>
+        /* Custom Styling for Image to SVG tool */
+        .svg-dropzone {
+            border: 2px dashed #cbd5e1;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+        }
+
+        .svg-dropzone.dragover {
+            border-color: #0ea5e9;
+            background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+            transform: scale(1.01);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .svg-dropzone {
+            background: linear-gradient(145deg, #1e293b, #334155);
+            border-color: #475569;
+        }
+
+        .dark .svg-dropzone.dragover {
+            background: linear-gradient(145deg, #0c4a6e, #075985);
+            border-color: #0ea5e9;
+        }
+
+        .preview-image {
+            max-width: 300px;
+            max-height: 300px;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            object-fit: contain;
+        }
+
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 5px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 5px solid #0ea5e9;
+            animation: spin 2s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            background-color: #e2e8f0;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(to right, #0ea5e9, #38bdf8);
+            border-radius: 1rem;
+            transition: width 0.5s ease;
+        }
+
+        .dark .progress-bar-container {
+            background-color: #334155;
+        }
+
+        .feature-card {
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .settings-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+
+        .settings-panel.show {
+            max-height: 500px;
+        }
+
+        /* Custom range input styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: #e2e8f0;
+            outline: none;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            background: #0284c7;
+            transform: scale(1.2);
+        }
+
+        .dark input[type=range] {
+            background: #475569;
+        }
+
+        /* Comparison viewer */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Fade-in animation */
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Subtle bounce animation */
+        .animate-bounce-subtle {
+            animation: bounceSlight 2s infinite;
+        }
+
+        @keyframes bounceSlight {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Fix for FAQ accordion */
+        .faq-content {
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease;
+            padding: 0 1rem;
+        }
+
+        .faq-content.active {
+            height: auto;
+            padding: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Button styles */
+        .btn-primary {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background-color: #0ea5e9;
+            color: white;
+            border-radius: 0.75rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: #0284c7;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background-color: #e5e7eb;
+            color: #374151;
+            border-radius: 0.75rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+
+        .dark .btn-secondary {
+            background-color: #374151;
+            color: #e5e7eb;
+        }
+
+        .dark .btn-secondary:hover {
+            background-color: #4b5563;
+        }
+
+        /* Fix for Firefox range inputs */
+        input[type=range]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        input[type=range]::-moz-range-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: #e2e8f0;
+        }
+
+        .dark input[type=range]::-moz-range-track {
+            background: #475569;
+        }
+
+        /* Hide elements properly */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Background Pattern -->
+<section class="pt-10 pb-16 relative overflow-hidden">
+    <!-- Decorative Background Elements -->
+    <div class="absolute top-0 left-0 w-full h-full opacity-10 dark:opacity-5 pointer-events-none overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-primary-200 dark:bg-primary-800"></div>
+        <div class="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-primary-100 dark:bg-primary-900"></div>
+    </div>
+
+    <div class="container mx-auto px-4 relative z-10">
+        <!-- Page Header -->
+        <div class="text-center mb-12 animate-fade-in">
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent">
+                Image to SVG Converter
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                Transform your raster images into clean, scalable SVG vector graphics.
+                Perfect for logos, illustrations, and graphics that need to look sharp at any size.
+            </p>
+        </div>
+
+        <!-- Main Tool Container -->
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8 border border-gray-100 dark:border-gray-700">
+                <!-- File Upload Form -->
+                <form id="svgForm" method="post" enctype="multipart/form-data" class="space-y-6">
+                    {% csrf_token %}
+
+                    <!-- Upload Area -->
+                    <div id="dropzone" class="svg-dropzone flex flex-col items-center justify-center p-8 rounded-xl text-center cursor-pointer">
+                        <input type="file" id="imageInput" name="image" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
+
+                        <!-- Initial Upload Prompt -->
+                        <div id="uploadPrompt" class="py-6">
+                            <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce-subtle">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-primary-600 dark:text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Upload Your Image</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">Drag and drop your image here or</p>
+                            <button type="button" id="browseButton" class="btn-primary">
+                                Browse Files
+                            </button>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-4">
+                                Supports JPG, PNG, WEBP, GIF • Max 5MB
+                            </p>
+                        </div>
+
+                        <!-- Image Preview Area (Initially Hidden) -->
+                        <div id="previewArea" class="hidden w-full py-4">
+                            <img id="imagePreview" class="preview-image mb-4" src="#" alt="Image preview" />
+                            <p id="fileName" class="text-gray-700 dark:text-gray-300 font-medium mb-3 truncate"></p>
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <button type="button" id="changeImageBtn" class="text-sm px-4 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                    Change Image
+                                </button>
+                                <button type="button" id="toggleSettingsBtn" class="text-sm px-4 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                                    </svg>
+                                    <span id="settingsBtnText">Show Settings</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Settings Panel (Initially Hidden) -->
+                    <div id="settingsPanel" class="settings-panel bg-gray-50 dark:bg-gray-700/30 rounded-xl p-5 border border-gray-100 dark:border-gray-600">
+                        <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-100">SVG Conversion Settings</h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Threshold Setting -->
+                            <div>
+                                <label for="threshold" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Threshold <span class="text-xs text-gray-500 dark:text-gray-400">(Black & White Point)</span>
+                                </label>
+                                <div class="flex items-center gap-3">
+                                    <input type="range" id="threshold" name="threshold" min="0" max="255" value="128" class="w-full" />
+                                    <span id="thresholdValue" class="text-sm text-gray-600 dark:text-gray-400 w-10 text-center">128</span>
+                                </div>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                    Controls how the image is converted to black and white
+                                </p>
+                            </div>
+
+                            <!-- Smoothness Setting -->
+                            <div>
+                                <label for="smoothing" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Smoothness <span class="text-xs text-gray-500 dark:text-gray-400">(Edge Detail)</span>
+                                </label>
+                                <div class="flex items-center gap-3">
+                                    <input type="range" id="smoothing" name="smoothing" min="0" max="100" value="10" class="w-full" />
+                                    <span id="smoothingValue" class="text-sm text-gray-600 dark:text-gray-400 w-10 text-center">10</span>
+                                </div>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                    Higher values create smoother curves but lose detail
+                                </p>
+                            </div>
+
+                            <!-- Optimization Toggle -->
+                            <div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="optimize" name="optimize" class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" checked />
+                                    <label for="optimize" class="ml-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                                        Optimize SVG Output
+                                    </label>
+                                </div>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                    Reduces file size by removing unnecessary elements
+                                </p>
+                            </div>
+
+                            <!-- Preview Mode -->
+                            <div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="showPreview" name="showPreview" class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" checked />
+                                    <label for="showPreview" class="ml-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                                        Show Comparison Preview
+                                    </label>
+                                </div>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                    Compare original image with SVG result
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conversion Button (Initially Hidden) -->
+                    <div id="convertButtonContainer" class="hidden">
+                        <button type="submit" id="convertButton" class="btn-primary w-full py-3 text-lg font-semibold">
+                            Convert to SVG
+                        </button>
+                    </div>
+
+                    <!-- Processing Indicator (Initially Hidden) -->
+                    <div id="processingIndicator" class="hidden text-center py-6">
+                        <div class="loader mb-4"></div>
+                        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">Processing Your Image</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">This usually takes just a few seconds...</p>
+                        <div class="progress-bar-container">
+                            <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-16 bg-gray-50 dark:bg-gray-800/50">
+    <div class="container mx-auto px-4">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-12 text-gray-800 dark:text-gray-100">
+            Why Convert to SVG?
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="feature-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border border-gray-100 dark:border-gray-700">
+                <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary-600 dark:text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-100">Infinite Scalability</h3>
+                <p class="text-gray-600 dark:text-gray-300">
+                    SVG images can be scaled to any size without losing quality, perfect for logos and graphics that need to look sharp on any device.
+                </p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border border-gray-100 dark:border-gray-700">
+                <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary-600 dark:text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-100">Smaller File Sizes</h3>
+                <p class="text-gray-600 dark:text-gray-300">
+                    SVG files are often much smaller than their raster counterparts, reducing bandwidth usage and improving website performance.
+                </p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border border-gray-100 dark:border-gray-700">
+                <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary-600 dark:text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-100">Easy Editing</h3>
+                <p class="text-gray-600 dark:text-gray-300">
+                    SVG files can be easily edited with any text editor or vector graphics software, allowing for quick adjustments without quality loss.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-16">
+    <div class="container mx-auto px-4">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-12 text-gray-800 dark:text-gray-100">
+            How to Convert Images to SVG
+        </h2>
+
+        <div class="max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900/20 rounded-full flex items-center justify-center mx-auto mb-4 text-primary-600 dark:text-primary-400 font-bold text-xl">1</div>
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800 dark:text-gray-100">Upload Your Image</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Drag and drop your JPG, PNG, or other raster image file into the upload area.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900/20 rounded-full flex items-center justify-center mx-auto mb-4 text-primary-600 dark:text-primary-400 font-bold text-xl">2</div>
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800 dark:text-gray-100">Adjust Settings</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Fine-tune the conversion with threshold and smoothness controls for optimal results.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900/20 rounded-full flex items-center justify-center mx-auto mb-4 text-primary-600 dark:text-primary-400 font-bold text-xl">3</div>
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800 dark:text-gray-100">Download SVG</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Get your clean, scalable vector file ready for use in any project.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Result Section (Initially Hidden) -->
+<section id="resultSection" class="py-16 bg-gray-50 dark:bg-gray-800/50 hidden">
+    <div class="container mx-auto px-4">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-12 text-gray-800 dark:text-gray-100">
+            Your SVG Conversion
+        </h2>
+
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8 border border-gray-100 dark:border-gray-700">
+                <!-- Comparison Viewer -->
+                <div id="comparisonViewer" class="comparison-container mb-8">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-3 text-gray-800 dark:text-gray-100">Original Image</h3>
+                        <img id="originalImageDisplay" class="preview-image w-full rounded-lg border border-gray-200 dark:border-gray-600" src="#" alt="Original image" />
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-3 text-gray-800 dark:text-gray-100">SVG Result</h3>
+                        <div id="svgResultDisplay" class="preview-image w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white flex items-center justify-center">
+                            <!-- SVG will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Options -->
+                <div class="text-center space-y-4">
+                    <a id="downloadBtn" href="#" download class="btn-primary inline-block">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        Download SVG File
+                    </a>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">
+                        or <button id="newConversionBtn" class="text-primary-600 dark:text-primary-400 font-medium hover:underline">start a new conversion</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Advanced SEO Content Section -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
+        <div class="container mx-auto px-4 lg:px-6">
+            <article class="max-w-6xl mx-auto">
+
+                <!-- Article Header -->
+                <header class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+                        Complete Guide to Converting Images to SVG: Everything You Need to Know
+                    </h1>
+                    <div class="flex flex-wrap justify-center items-center gap-6 text-gray-600 dark:text-gray-300 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-primary-500 mr-2"></i>
+                            <span>Last updated: {% now "F j, Y" %}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-reader text-primary-500 mr-2"></i>
+                            <span>15 min read</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-tools text-primary-500 mr-2"></i>
+                            <span>Expert Level</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Introduction -->
+                <div class="prose prose-lg dark:prose-invert max-w-none mb-16">
+                    <p class="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                        In today's digital landscape, <strong>SVG (Scalable Vector Graphics)</strong> has become the gold standard for web graphics, logos, and scalable illustrations. Unlike raster images that pixelate when enlarged, SVG files maintain perfect clarity at any size. This comprehensive guide will show you exactly how to convert your images to SVG format and why it's essential for modern web design.
+                    </p>
+
+                    <div class="bg-primary-50 dark:bg-primary-900/20 border-l-4 border-primary-500 p-6 rounded-r-xl mb-8">
+                        <p class="text-primary-800 dark:text-primary-200 font-medium">
+                            <i class="fas fa-lightbulb text-primary-500 mr-2"></i>
+                            <strong>Did You Know?</strong> Websites using SVG graphics load <strong>40% faster</strong> and provide better user experiences across all devices.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- What is SVG Section -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        What is SVG and Why Should You Care?
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                                <strong>SVG (Scalable Vector Graphics)</strong> is an XML-based vector image format that defines graphics using points, lines, curves, and shapes. Unlike traditional raster formats like JPG and PNG, SVG images are resolution-independent and can scale infinitely without quality loss.
+                            </p>
+
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Perfect for responsive design</strong> - Adapts to any screen size</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Small file sizes</strong> - Faster loading times</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>SEO friendly</strong> - Text in SVG is readable by search engines</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Easy to edit</strong> - Modify with code or vector editors</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">SVG vs Raster Comparison</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">JPG/PNG (Raster)</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Pixel-based, fixed resolution</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-sm font-medium">Loses Quality</span>
+                                </div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">SVG (Vector)</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Math-based, infinite scaling</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm font-medium">Perfect Quality</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                                <p class="text-blue-800 dark:text-blue-200 text-sm">
+                                    <strong>Pro Tip:</strong> Use our <a href="https://www.convertshub.com/image-compressor" class="font-semibold underline">Image Compressor</a> to optimize raster images before converting to SVG for best results.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Benefits Section -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Key Benefits of Using SVG Format
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-expand-arrows-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Infinite Scalability</h3>
+                            <p class="text-gray-600 dark:text-gray-300">SVG graphics look perfect on any device, from mobile screens to 4K displays, without any quality loss.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-bolt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Fast Loading</h3>
+                            <p class="text-gray-600 dark:text-gray-300">SVG files are typically smaller than equivalent raster images, improving website performance.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-search text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">SEO Advantages</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Text in SVG files is readable by search engines, helping with accessibility and SEO rankings.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Best Use Cases -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        When to Use SVG: Best Applications
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fab fa-codepen text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Logos & Branding</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Perfect for company logos that need to scale across different media</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Icons & UI Elements</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Ideal for app icons, buttons, and interface elements</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-chart-line text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Charts & Graphs</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Data visualizations that need to be responsive and interactive</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-paint-brush text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Illustrations</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Line art, diagrams, and technical drawings</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Conversion Process -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        How Image to SVG Conversion Works
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">The Technical Process</h3>
+                            <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                                Converting raster images to SVG involves sophisticated algorithms that trace the image and convert it into mathematical paths and shapes.
+                            </p>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <span class="text-blue-600 dark:text-blue-300 font-bold">1</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Image Analysis</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">The algorithm analyzes the image to detect edges, colors, and shapes</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <span class="text-blue-600 dark:text-blue-300 font-bold">2</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Vector Tracing</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Converts detected elements into mathematical paths and curves</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <span class="text-blue-600 dark:text-blue-300 font-bold">3</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Optimization</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Reduces file size by simplifying paths and removing unnecessary elements</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <span class="text-blue-600 dark:text-blue-300 font-bold">4</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">SVG Generation</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Creates the final SVG file with proper XML structure</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Best Practices for Conversion</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">Image Type</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">Simple graphics work best</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">Resolution</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">High-quality source images</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">Colors</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">Limited color palette</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3">
+                                    <span class="text-gray-600 dark:text-gray-300">File Size</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">Under 5MB recommended</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- File Formats Comparison -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        SVG vs Other Image Formats: Complete Comparison
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-600 dark:text-gray-300">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                                <tr>
+                                    <th class="px-6 py-3">Format</th>
+                                    <th class="px-6 py-3">Type</th>
+                                    <th class="px-6 py-3">Scalability</th>
+                                    <th class="px-6 py-3">File Size</th>
+                                    <th class="px-6 py-3">Best Use</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">SVG</td>
+                                    <td class="px-6 py-4">Vector</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-xs">Infinite</span>
+                                    </td>
+                                    <td class="px-6 py-4">Small</td>
+                                    <td class="px-6 py-4">Logos, icons, illustrations</td>
+                                </tr>
+                                <tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">PNG</td>
+                                    <td class="px-6 py-4">Raster</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-xs">Limited</span>
+                                    </td>
+                                    <td class="px-6 py-4">Medium</td>
+                                    <td class="px-6 py-4">Graphics with transparency</td>
+                                </tr>
+                                <tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">JPG</td>
+                                    <td class="px-6 py-4">Raster</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-xs">Limited</span>
+                                    </td>
+                                    <td class="px-6 py-4">Small</td>
+                                    <td class="px-6 py-4">Photographs</td>
+                                </tr>
+                                <tr class="bg-white dark:bg-gray-800">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">WebP</td>
+                                    <td class="px-6 py-4">Raster</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-xs">Limited</span>
+                                    </td>
+                                    <td class="px-6 py-4">Very Small</td>
+                                    <td class="px-6 py-4">Modern web images</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                            <p class="text-yellow-800 dark:text-yellow-200 text-sm">
+                                <strong>Pro Tip:</strong> Need to convert between other formats? Check out our comprehensive <a href="https://www.convertshub.com/image-converter" class="font-semibold underline">Image Converter</a> tool that supports 20+ different formats.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Advanced Tips -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Advanced SVG Optimization Tips
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl p-8 text-white">
+                            <h3 class="text-2xl font-semibold mb-6">Technical Optimization</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <span class="text-sm font-bold">1</span>
+                                    </div>
+                                    <p><strong>Remove metadata:</strong> Strip unnecessary metadata from your SVG files</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <span class="text-sm font-bold">2</span>
+                                    </div>
+                                    <p><strong>Simplify paths:</strong> Reduce the number of points in complex paths</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <span class="text-sm font-bold">3</span>
+                                    </div>
+                                    <p><strong>Use CSS classes:</strong> Apply styles with CSS instead of inline attributes</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <span class="text-sm font-bold">4</span>
+                                    </div>
+                                    <p><strong>Minify code:</strong> Remove unnecessary whitespace and comments</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6">Performance Best Practices</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-rocket text-primary-500 text-xs"></i>
+                                    </div>
+                                    <p class="text-gray-700 dark:text-gray-300"><strong>Gzip compression:</strong> Enable Gzip on your server for SVG files</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-paint-brush text-primary-500 text-xs"></i>
+                                    </div>
+                                    <p class="text-gray-700 dark:text-gray-300"><strong>Limit gradients:</strong> Complex gradients can increase file size significantly</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-code text-primary-500 text-xs"></i>
+                                    </div>
+                                    <p class="text-gray-700 dark:text-gray-300"><strong>Inline small SVGs:</strong> For very small icons, consider inlining in HTML</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-images text-primary-500 text-xs"></i>
+                                    </div>
+                                    <p class="text-gray-700 dark:text-gray-300"><strong>Sprite sheets:</strong> Combine multiple icons into single SVG sprite sheets</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Industry Statistics -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+                        SVG Usage Statistics & Industry Trends
+                    </h2>
+
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-8">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                            <div>
+                                <div class="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-2">87%</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Of websites use SVG for logos and icons</p>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-2">3.5x</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Faster loading with SVG vs PNG</p>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-2">92%</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Browser support for advanced SVG features</p>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-2">65%</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Reduction in mobile data usage</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Related Tools -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Related Tools You Might Need
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-compress-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Image Compressor</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">Reduce file sizes without losing quality</p>
+                            <a href="https://www.convertshub.com/image-compressor" class="text-primary-600 dark:text-primary-400 font-medium hover:underline">Try Now →</a>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-exchange-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Format Converter</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">Convert between 20+ image formats</p>
+                            <a href="https://www.convertshub.com/image-converter" class="text-primary-600 dark:text-primary-400 font-medium hover:underline">Try Now →</a>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-expand-arrows-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Image Resizer</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">Resize images for web and social media</p>
+                            <a href="https://www.convertshub.com/image-resizer" class="text-primary-600 dark:text-primary-400 font-medium hover:underline">Try Now →</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+                        Frequently Asked Questions
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">What types of images convert best to SVG?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Simple graphics with clear edges, logos, icons, line drawings, and text-based images convert best. Photos can be converted but may produce large files with limited benefits.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Can I edit SVG files after conversion?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes! SVG files can be edited with vector software like Adobe Illustrator, Inkscape (free), or even a text editor. You can also use our <a href="https://www.convertshub.com/svg-editor" class="text-primary-600 dark:text-primary-400 hover:underline">SVG Editor</a> for quick modifications.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Are there any limitations to SVG conversion?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Complex photos with gradients and fine details may not convert well. SVG works best for simple graphics, logos, and illustrations rather than photographic content.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">How do SVG files affect website performance?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">SVG files typically improve performance through smaller file sizes and faster loading times. They also reduce HTTP requests when used as inline elements.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Can SVG files contain animation?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes! SVG supports CSS animations and SMIL (Synchronized Multimedia Integration Language) for creating interactive and animated graphics.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Is SVG supported by all browsers?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">SVG has excellent browser support (over 98% globally). All modern browsers including Chrome, Firefox, Safari, and Edge fully support SVG.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Final CTA -->
+                <div class="text-center bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-700 dark:to-primary-800 rounded-2xl p-12 text-white">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Convert Your Images to SVG?</h2>
+                    <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+                        Join thousands of designers and developers who use our free SVG converter for their projects.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#svgForm" class="inline-flex items-center bg-white text-primary-600 font-bold py-4 px-8 rounded-xl hover:bg-gray-50 transition-all duration-300 text-lg">
+                            <i class="fas fa-vector-square mr-3"></i>
+                            Convert Image Now
+                        </a>
+                        <a href="https://www.convertshub.com/tools" class="inline-flex items-center bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-xl hover:bg-white hover:text-primary-600 transition-all duration-300 text-lg">
+                            <i class="fas fa-tools mr-3"></i>
+                            Explore All Tools
+                        </a>
+                    </div>
+                    <p class="text-primary-100 text-sm mt-4">
+                        No registration required • 100% free • Process unlimited images
+                    </p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+
+
+    <!-- JavaScript for the Tool -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const dropzone = document.getElementById('dropzone');
+            const imageInput = document.getElementById('imageInput');
+            const browseButton = document.getElementById('browseButton');
+            const uploadPrompt = document.getElementById('uploadPrompt');
+            const previewArea = document.getElementById('previewArea');
+            const imagePreview = document.getElementById('imagePreview');
+            const fileName = document.getElementById('fileName');
+            const changeImageBtn = document.getElementById('changeImageBtn');
+            const toggleSettingsBtn = document.getElementById('toggleSettingsBtn');
+            const settingsBtnText = document.getElementById('settingsBtnText');
+            const settingsPanel = document.getElementById('settingsPanel');
+            const convertButtonContainer = document.getElementById('convertButtonContainer');
+            const convertButton = document.getElementById('convertButton');
+            const processingIndicator = document.getElementById('processingIndicator');
+            const progressBar = document.getElementById('progressBar');
+            const resultSection = document.getElementById('resultSection');
+            const comparisonViewer = document.getElementById('comparisonViewer');
+            const originalImageDisplay = document.getElementById('originalImageDisplay');
+            const svgResultDisplay = document.getElementById('svgResultDisplay');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const newConversionBtn = document.getElementById('newConversionBtn');
+            const thresholdInput = document.getElementById('threshold');
+            const thresholdValue = document.getElementById('thresholdValue');
+            const smoothingInput = document.getElementById('smoothing');
+            const smoothingValue = document.getElementById('smoothingValue');
+            const showPreviewCheckbox = document.getElementById('showPreview');
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+
+            // Variables
+            let currentFile = null;
+            let settingsVisible = false;
+            let svgBlob = null;
+
+            // Initialize event listeners
+            function initEventListeners() {
+                // File input handling
+                browseButton.addEventListener('click', () => imageInput.click());
+                changeImageBtn.addEventListener('click', () => imageInput.click());
+
+                // File selection handler
+                imageInput.addEventListener('change', handleFileSelect);
+
+                // Drag and drop handling
+                dropzone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    dropzone.classList.add('dragover');
+                });
+
+                dropzone.addEventListener('dragleave', () => {
+                    dropzone.classList.remove('dragover');
+                });
+
+                dropzone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    dropzone.classList.remove('dragover');
+
+                    if (e.dataTransfer.files.length) {
+                        imageInput.files = e.dataTransfer.files;
+                        handleFileSelect({ target: imageInput });
+                    }
+                });
+
+                // Settings toggle
+                toggleSettingsBtn.addEventListener('click', toggleSettings);
+
+                // Form submission
+                document.getElementById('svgForm').addEventListener('submit', handleFormSubmit);
+
+                // New conversion button
+                newConversionBtn.addEventListener('click', resetConverter);
+
+                // Download button functionality
+                downloadBtn.addEventListener('click', (e) => {
+                    if (!svgBlob) {
+                        e.preventDefault();
+                        return;
+                    }
+
+                    // Create a temporary download link
+                    const url = URL.createObjectURL(svgBlob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    const originalName = currentFile.name.replace(/\.[^/.]+$/, "");
+                    a.download = `${originalName}.svg`;
+                    document.body.appendChild(a);
+                    a.click();
+
+                    // Clean up
+                    setTimeout(() => {
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    }, 100);
+                });
+
+                // Range input displays
+                thresholdInput.addEventListener('input', () => {
+                    thresholdValue.textContent = thresholdInput.value;
+                });
+
+                smoothingInput.addEventListener('input', () => {
+                    smoothingValue.textContent = smoothingInput.value;
+                });
+
+                // FAQ toggles
+                faqToggles.forEach(toggle => {
+                    toggle.addEventListener('click', () => {
+                        const content = toggle.nextElementSibling;
+                        const icon = toggle.querySelector('svg');
+
+                        // Calculate content height for smooth animation
+                        if (content.classList.contains('active')) {
+                            content.classList.remove('active');
+                            icon.classList.remove('rotate-180');
+                        } else {
+                            content.classList.add('active');
+                            icon.classList.add('rotate-180');
+                        }
+                    });
+                });
+            }
+
+            // Handle file selection
+            function handleFileSelect(event) {
+                const file = event.target.files[0];
+
+                if (!file) return;
+
+                // Validate file type
+                const validTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+                if (!validTypes.includes(file.type)) {
+                    alert('Please select a valid image file (JPEG, PNG, WEBP, or GIF)');
+                    return;
+                }
+
+                // Validate file size (5MB max)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size exceeds 5MB limit. Please choose a smaller file.');
+                    return;
+                }
+
+                currentFile = file;
+
+                // Display preview
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imagePreview.src = e.target.result;
+                    originalImageDisplay.src = e.target.result;
+                    fileName.textContent = file.name;
+
+                    uploadPrompt.classList.add('hidden');
+                    previewArea.classList.remove('hidden');
+                    convertButtonContainer.classList.remove('hidden');
+
+                    // Auto-show settings for first-time users
+                    if (!localStorage.getItem('settingsShown')) {
+                        toggleSettings(true);
+                        localStorage.setItem('settingsShown', 'true');
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+
+            // Toggle settings panel
+            function toggleSettings(show = null) {
+                if (show === null) {
+                    settingsVisible = !settingsVisible;
+                } else {
+                    settingsVisible = show;
+                }
+
+                if (settingsVisible) {
+                    settingsPanel.classList.add('show');
+                    settingsBtnText.textContent = 'Hide Settings';
+                    toggleSettingsBtn.classList.add('bg-primary-100', 'dark:bg-primary-900/30');
+                    toggleSettingsBtn.classList.add('text-primary-700', 'dark:text-primary-300');
+                } else {
+                    settingsPanel.classList.remove('show');
+                    settingsBtnText.textContent = 'Show Settings';
+                    toggleSettingsBtn.classList.remove('bg-primary-100', 'dark:bg-primary-900/30');
+                    toggleSettingsBtn.classList.remove('text-primary-700', 'dark:text-primary-300');
+                }
+            }
+
+            // Handle form submission
+            async function handleFormSubmit(e) {
+                e.preventDefault();
+
+                if (!currentFile) return;
+
+                // Show processing indicator
+                convertButtonContainer.classList.add('hidden');
+                processingIndicator.classList.remove('hidden');
+
+                // Simulate progress (real progress would come from server events)
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    progress += Math.random() * 10;
+                    if (progress > 90) clearInterval(progressInterval);
+                    progressBar.style.width = `${Math.min(progress, 90)}%`;
+                }, 300);
+
+                try {
+                    // Prepare form data
+                    const formData = new FormData();
+                    formData.append('image', currentFile);
+                    formData.append('threshold', thresholdInput.value);
+                    formData.append('smoothing', smoothingInput.value);
+                    formData.append('optimize', document.getElementById('optimize').checked ? 'on' : 'off');
+                    formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+
+                    // Send to server
+                    const response = await fetch(window.location.href, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    clearInterval(progressInterval);
+                    progressBar.style.width = '100%';
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        let errorMessage;
+
+                        try {
+                            // Try to parse JSON error
+                            const errorJson = JSON.parse(errorText);
+                            errorMessage = errorJson.error || 'Conversion failed';
+                        } catch {
+                            // If not JSON, use text directly
+                            errorMessage = errorText.substring(0, 200) || 'Conversion failed';
+                        }
+
+                        throw new Error(errorMessage);
+                    }
+
+                    // Get the SVG data
+                    svgBlob = await response.blob();
+                    const svgUrl = URL.createObjectURL(svgBlob);
+
+                    // Hide processing indicator
+                    processingIndicator.classList.add('hidden');
+
+                    // Show result
+                    if (showPreviewCheckbox.checked) {
+                        // Display SVG in comparison viewer
+                        fetch(svgUrl)
+                            .then(res => res.text())
+                            .then(svgText => {
+                                svgResultDisplay.innerHTML = svgText;
+                                resultSection.classList.remove('hidden');
+
+                                // Scroll to results
+                                resultSection.scrollIntoView({ behavior: 'smooth' });
+                            });
+                    } else {
+                        // If preview not checked, just show download section
+                        resultSection.classList.remove('hidden');
+                        comparisonViewer.classList.add('hidden');
+                        resultSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+
+                    // Set up download
+                    const originalName = currentFile.name.replace(/\.[^/.]+$/, "");
+                    const downloadName = `${originalName}.svg`;
+                    downloadBtn.href = svgUrl;
+                    downloadBtn.setAttribute('download', downloadName);
+
+                } catch (error) {
+                    console.error('Conversion error:', error);
+                    clearInterval(progressInterval);
+
+                    // Show error message
+                    processingIndicator.innerHTML = `
+                        <div class="text-center py-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-red-500 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <h3 class="text-lg font-semibold mb-2 text-gray-800 dark:text-gray-100">Conversion Failed</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">${error.message || 'An unknown error occurred'}</p>
+                            <button id="tryAgainBtn" class="btn-primary">
+                                Try Again
+                            </button>
+                        </div>
+                    `;
+
+                    document.getElementById('tryAgainBtn').addEventListener('click', () => {
+                        processingIndicator.classList.add('hidden');
+                        convertButtonContainer.classList.remove('hidden');
+                        progressBar.style.width = '0%';
+                        processingIndicator.innerHTML = `
+                            <div class="loader mb-4"></div>
+                            <h3 class="text-lg font-semibold mb-2 text-gray-800 dark:text-gray-100">Processing Your Image</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">This usually takes just a few seconds...</p>
+                            <div class="progress-bar-container">
+                                <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+                            </div>
+                        `;
+                    });
+                }
+            }
+
+            // Reset the converter to initial state
+            function resetConverter() {
+                // Clear file input
+                imageInput.value = '';
+                currentFile = null;
+                svgBlob = null;
+
+                // Reset UI
+                uploadPrompt.classList.remove('hidden');
+                previewArea.classList.add('hidden');
+                convertButtonContainer.classList.add('hidden');
+                processingIndicator.classList.add('hidden');
+                resultSection.classList.add('hidden');
+                progressBar.style.width = '0%';
+
+                // Reset settings
+                thresholdInput.value = 128;
+                thresholdValue.textContent = '128';
+                smoothingInput.value = 10;
+                smoothingValue.textContent = '10';
+                document.getElementById('optimize').checked = true;
+
+                // Reset comparison viewer
+                if (comparisonViewer) {
+                    comparisonViewer.classList.remove('hidden');
+                }
+
+                // Hide settings panel if visible
+                if (settingsVisible) {
+                    toggleSettings(false);
+                }
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Initialize the tool
+            initEventListeners();
+        });
+    </script>
+{% endblock %}

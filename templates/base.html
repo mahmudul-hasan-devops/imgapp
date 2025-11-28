@@ -1,0 +1,1108 @@
+<!-- base.html -->
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="https://schema.org/WebSite">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>{% block title %}Free Image Tools - Online Photo Editing Without Login{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Free online image tools for compression, resizing, format conversion, and more. No login required, high-quality results, and secure processing.{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}free image tools, online photo editor, image compressor, resize image, convert image format, remove background, add watermark{% endblock %}">
+    <meta name="author" content="ImageTools">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{% block canonical %}https://convertshub.com{{ request.path }}{% endblock %}">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ImageTools">
+    <meta property="og:url" content="{% block og_url %}https://yourdomain.com{{ request.path }}{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}Free Image Tools - Process Images Online{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Free online image tools without login. Compress, resize, convert and edit images securely.{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}https://convertshub.com/static/images/site-preview.jpg{% endblock %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ImageTools">
+    <meta name="twitter:creator" content="@ImageTools">
+    <meta name="twitter:title" content="{% block twitter_title %}Free Image Tools - Online Photo Editing{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Free online image tools without login. Compress, resize, convert and edit images securely.{% endblock %}">
+    <meta name="twitter:image" content="{% block twitter_image %}https://convertshub.com/static/images/site-preview.jpg{% endblock %}">
+
+    <!-- Additional SEO Meta Tags -->
+    <meta name="theme-color" content="#0ea5e9">
+    <meta name="msapplication-TileColor" content="#0ea5e9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "ImageTools",
+            "url": "https://convertshub.com",
+            "description": "Free online image tools for compression, resizing, format conversion, background removal, and more. Fast, secure, and easy to use.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Web Browser",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.8",
+                "ratingCount": "15420",
+                "bestRating": "5",
+                "worstRating": "1"
+            },
+            "author": {
+                "@type": "Organization",
+                "name": "Databit IT Solutions"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "ImageTools",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://convertshub.com/static/images/logo.png"
+                }
+            },
+            "screenshot": "https://convertshub.com/static/images/og-image.jpg",
+            "browserRequirements": "Requires JavaScript. Requires HTML5.",
+            "featureList": [
+                "Image Compression",
+                "Image Resizing",
+                "Background Removal",
+                "Format Conversion",
+                "Watermark Addition",
+                "Metadata Removal"
+            ]
+        }
+    </script>
+
+    <!-- Additional Organization Schema -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "ImageTools",
+            "url": "https://convertshub.com",
+            "logo": "https://convertshub.com/static/images/logo.png",
+            "description": "Free online image tools for compression, resizing, format conversion, and more.",
+            "sameAs": [
+                "https://github.com/imagetools"
+            ],
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "support@convertshub.com",
+                "contactType": "customer service"
+            }
+        }
+    </script>
+
+    <!-- Breadcrumb Schema (will be populated per page) -->
+    <script type="application/ld+json" id="breadcrumb-schema">
+    {% block breadcrumb_schema %}
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://convertshub.com"
+                }
+            ]
+        }
+    {% endblock %}
+    </script>
+
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/png" href="/static/images/favicon.png">
+    <link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png">
+    <link rel="manifest" href="/static/manifest.json">
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+    <!-- DNS Prefetch -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        gray: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'ui-sans-serif', 'system-ui'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-down': 'slideDown 0.3s ease-out',
+                        'slide-in-left': 'slideInLeft 0.3s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideDown: {
+                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-100%)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' }
+                        }
+                    },
+                    spacing: {
+                        'navbar-height': '70px',
+                        'sidebar-width': '280px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Custom CSS -->
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --navbar-height: 70px;
+            --sidebar-width: 280px;
+            --transition-speed: 0.3s;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Glass effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Improved dropzone */
+        .dropzone {
+            border: 2px dashed #cbd5e1;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+        }
+        .dropzone.dragover {
+            border-color: #0ea5e9;
+            background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+            transform: scale(1.02);
+        }
+
+        .dark .dropzone {
+            background: linear-gradient(145deg, #1e293b, #334155);
+            border-color: #475569;
+        }
+        .dark .dropzone.dragover {
+            background: linear-gradient(145deg, #0c4a6e, #075985);
+            border-color: #0ea5e9;
+        }
+
+        /* Enhanced buttons */
+        .btn-primary {
+            @apply bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-opacity-50;
+        }
+
+        .btn-secondary {
+            @apply bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-medium py-3 px-6 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg border border-gray-200 dark:border-gray-600 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50;
+        }
+
+        /* Modern cards */
+        .card {
+            @apply bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 transform hover:-translate-y-2;
+        }
+
+        /* Navigation improvements */
+        .nav-link {
+            @apply relative px-4 py-2 rounded-lg transition-all duration-300 font-medium;
+        }
+        .nav-link:hover {
+            @apply bg-white/20 dark:bg-gray-700/50;
+        }
+        .nav-link.active::after {
+            content: '';
+            @apply absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1/2 h-0.5 bg-primary-500 rounded-full;
+        }
+
+        /* Mobile menu animation */
+        .mobile-menu {
+            transition: all 0.3s ease;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: var(--navbar-height);
+            left: 0;
+            width: var(--sidebar-width);
+            height: calc(100vh - var(--navbar-height));
+            background: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            transition: transform var(--transition-speed);
+            z-index: 999;
+            padding: 1.5rem 0;
+            transform: translateX(-100%);
+        }
+
+        .dark .sidebar {
+            background: #1e293b;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar.active {
+            transform: translateX(0);
+        }
+
+        .sidebar.desktop-active {
+            transform: translateX(0);
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: var(--navbar-height);
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-speed);
+            z-index: 998;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            padding: 0 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .dark .sidebar-title {
+            color: #94a3b8;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1.5rem;
+            color: #334155;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all var(--transition-speed);
+            border-left: 3px solid transparent;
+        }
+
+        .dark .sidebar-menu a {
+            color: #cbd5e1;
+        }
+
+        .sidebar-menu a:hover {
+            background: #f1f5f9;
+            border-left-color: #0ea5e9;
+            color: #0ea5e9;
+        }
+
+        .dark .sidebar-menu a:hover {
+            background: #334155;
+        }
+
+        .sidebar-menu a.active {
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.1) 0%, transparent 100%);
+            border-left-color: #0ea5e9;
+            color: #0ea5e9;
+        }
+
+        .sidebar-menu i {
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main wrapper adjustments for sidebar */
+        .main-wrapper {
+            margin-top: var(--navbar-height);
+            min-height: calc(100vh - var(--navbar-height));
+            width: 100%;
+            transition: all var(--transition-speed);
+        }
+
+        .main-wrapper.sidebar-expanded {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background var(--transition-speed);
+        }
+
+        .hamburger:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: currentColor;
+            border-radius: 2px;
+            transition: all var(--transition-speed);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Sidebar Toggle Button */
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            color: currentColor;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all var(--transition-speed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .sidebar-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .navbar-menu {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .sidebar-toggle {
+                display: none;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .hamburger {
+                display: none;
+            }
+
+            .sidebar-toggle {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --navbar-height: 60px;
+            }
+
+            .sidebar {
+                width: 85%;
+                max-width: 300px;
+            }
+        }
+
+        /* Improved footer */
+        .footer-link {
+            @apply transition-all duration-300 hover:text-primary-500 dark:hover:text-primary-400 relative;
+        }
+        .footer-link:hover::after {
+            content: '';
+            @apply absolute bottom-0 left-0 w-full h-0.5 bg-primary-500 rounded-full;
+        }
+
+        /* SEO Improvements */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Skip to main content link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #0ea5e9;
+            color: white;
+            padding: 8px;
+            z-index: 10000;
+            text-decoration: none;
+            border-radius: 0 0 4px 4px;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col">
+<!-- Skip to main content link for accessibility -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Header -->
+<header class="sticky top-0 z-50 glass border-b border-white/10 dark:border-gray-700/50">
+    <nav class="container mx-auto px-4 lg:px-6 py-4" aria-label="Main navigation">
+        <div class="flex items-center justify-between">
+            <!-- Left Section: Sidebar Toggle and Logo -->
+            <div class="flex items-center space-x-4">
+                <!-- Desktop Sidebar Toggle -->
+                <button class="sidebar-toggle hidden lg:flex" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <!-- Logo -->
+                <a href="/" class="flex items-center space-x-3 group" aria-label="ImageTools Home">
+                    <div class="w-10 h-10 bg-gradient-to-r from-primary-500 to-primary-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-110">
+                        <i class="fas fa-image text-white text-lg"></i>
+                    </div>
+                    <span class="font-bold text-xl bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent">ImageTools</span>
+                </a>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex items-center space-x-2">
+                <a href="/" class="nav-link text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400">Home</a>
+                <a href="/tools" class="nav-link text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400">Tools</a>
+                <a href="/blog" class="nav-link text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400">Blog</a>
+                <a href="/about" class="nav-link text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400">About</a>
+                <a href="/contact" class="nav-link text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400">Contact</a>
+            </div>
+
+            <!-- Right Section: Actions -->
+            <div class="flex items-center space-x-3">
+                <!-- Dark Mode Toggle -->
+                <button id="darkModeToggle" class="p-2 rounded-xl bg-white/20 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-white/30 dark:hover:bg-gray-600/50 transition-all duration-300" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon dark:hidden text-lg"></i>
+                    <i class="fas fa-sun hidden dark:block text-lg"></i>
+                </button>
+
+                <!-- Mobile Hamburger Menu -->
+                <div class="lg:hidden">
+                    <div class="hamburger" id="hamburger" aria-label="Toggle mobile menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tool Navigation -->
+        {% block tool_nav %}{% endblock %}
+    </nav>
+</header>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar" aria-label="Tools navigation">
+    <!-- Image Optimization Tools -->
+    <div class="sidebar-section">
+        <h3 class="sidebar-title">Image Optimization</h3>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/compress/" aria-label="Image Compressor">
+                    <i class="fas fa-compress-alt"></i>
+                    <span>Image Compressor</span>
+                </a>
+            </li>
+            <li>
+                <a href="/resize/" aria-label="Image Resizer">
+                    <i class="fas fa-expand-arrows-alt"></i>
+                    <span>Image Resizer</span>
+                </a>
+            </li>
+            <li>
+                <a href="/crop/" aria-label="Image Cropper">
+                    <i class="fas fa-crop-alt"></i>
+                    <span>Image Cropper</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Format Conversion -->
+    <div class="sidebar-section">
+        <h3 class="sidebar-title">Format Conversion</h3>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/convert/" aria-label="Image Converter">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Image Converter</span>
+                </a>
+            </li>
+            <li>
+                <a href="/to-svg/" aria-label="Image to SVG Converter">
+                    <i class="fas fa-bezier-curve"></i>
+                    <span>Image to SVG</span>
+                </a>
+            </li>
+            <li>
+                <a href="/to-gif/" aria-label="Image to GIF Converter">
+                    <i class="fas fa-film"></i>
+                    <span>Image to GIF</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Image Editing -->
+    <div class="sidebar-section">
+        <h3 class="sidebar-title">Image Editing</h3>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/remove-background/" aria-label="Background Remover">
+                    <i class="fas fa-eraser"></i>
+                    <span>Background Remover</span>
+                </a>
+            </li>
+            <li>
+                <a href="/watermark/" aria-label="Watermark Adder">
+                    <i class="fas fa-copyright"></i>
+                    <span>Add Watermark</span>
+                </a>
+            </li>
+            <li>
+                <a href="/color-picker/" aria-label="Color Picker">
+                    <i class="fas fa-palette"></i>
+                    <span>Color Picker</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Social Media Tools -->
+    <div class="sidebar-section">
+        <h3 class="sidebar-title">Social Media</h3>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/universal-resizer/" aria-label="Universal Image Resizer">
+                    <i class="fas fa-th"></i>
+                    <span>Universal Resizer</span>
+                </a>
+            </li>
+            <li>
+                <a href="/instagram/" aria-label="Instagram Image Creator">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram Creator</span>
+                </a>
+            </li>
+            <li>
+                <a href="/facebook/" aria-label="Facebook Image Creator">
+                    <i class="fab fa-facebook"></i>
+                    <span>Facebook Creator</span>
+                </a>
+            </li>
+            <li>
+                <a href="/twitter/" aria-label="Twitter Image Creator">
+                    <i class="fab fa-twitter"></i>
+                    <span>Twitter Creator</span>
+                </a>
+            </li>
+            <li>
+                <a href="/linkedin/" aria-label="LinkedIn Image Creator">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn Creator</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Creative Tools -->
+    <div class="sidebar-section">
+        <h3 class="sidebar-title">Creative Tools</h3>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/to-meme/" aria-label="Meme Generator">
+                    <i class="fas fa-laugh-squint"></i>
+                    <span>Meme Generator</span>
+                </a>
+            </li>
+            <li>
+                <a href="/to-sticker/" aria-label="Sticker Maker">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Sticker Maker</span>
+                </a>
+            </li>
+            <li>
+                <a href="/passport-photo/" aria-label="Passport Photo Maker">
+                    <i class="fas fa-id-card"></i>
+                    <span>Passport Photo</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Privacy & Security -->
+    <div class="sidebar-section">
+        <h3 class="sidebar-title">Privacy</h3>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/remove-metadata/" aria-label="Metadata Remover">
+                    <i class="fas fa-user-secret"></i>
+                    <span>Remove Metadata</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</aside>
+
+<!-- Main Content Wrapper -->
+<main class="main-wrapper" id="mainWrapper">
+    <div class="main-content" id="main-content" tabindex="-1">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border-t border-gray-200/50 dark:border-gray-700/50 mt-5" role="contentinfo">
+        <div class="container mx-auto px-4 lg:px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-r from-primary-500 to-primary-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-image text-white text-sm"></i>
+                        </div>
+                        <span class="font-bold text-lg bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent">ImageTools</span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Professional image editing tools that work instantly in your browser. No uploads, no watermarks, completely free.
+                    </p>
+                </div>
+
+                <!-- Popular Tools -->
+                <div>
+                    <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Popular Tools</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/compress" class="footer-link text-gray-600 dark:text-gray-400 text-sm">Image Compressor</a></li>
+                        <li><a href="/resize" class="footer-link text-gray-600 dark:text-gray-400 text-sm">Image Resizer</a></li>
+                        <li><a href="/convert" class="footer-link text-gray-600 dark:text-gray-400 text-sm">Format Converter</a></li>
+                        <li><a href="/remove-background" class="footer-link text-gray-600 dark:text-gray-400 text-sm">Background Remover</a></li>
+                        <li><a href="/to-meme" class="footer-link text-gray-600 dark:text-gray-400 text-sm">Meme Generator</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Resources</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/blog" class="footer-link text-gray-600 dark:text-gray-400 text-sm">Blog</a></li>
+                        <li><a href="/tutorials" class="footer-link text-gray-600 dark:text-gray-400 text-sm">Tutorials</a></li>
+                        <li><a href="/faq" class="footer-link text-gray-600 dark:text-gray-400 text-sm">FAQ</a></li>
+                        <li><a href="/api" class="footer-link text-gray-600 dark:text-gray-400 text-sm">API Docs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div>
+                    <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Company</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/about" class="footer-link text-gray-600 dark:text-gray-400 text-sm">About Us</a></li>
+                        <li><a href="/privacy" class="footer-link text-gray-600 dark:text-gray-400 text-sm">Privacy Policy</a></li>
+                        <li><a href="/terms" class="footer-link text-gray-600 dark:text-gray-400 text-sm">Terms of Service</a></li>
+                        <li><a href="/contact" class="footer-link text-gray-600 dark:text-gray-400 text-sm">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="mt-8 pt-8 border-t border-gray-200/50 dark:border-gray-700/50">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <p class="text-gray-500 dark:text-gray-400 text-sm">
+                        © {% now "Y" %} ImageTools. All rights reserved.
+                    </p>
+
+                    <!-- Social Links -->
+                    <div class="flex items-center space-x-4">
+                        <p class="text-gray-500 dark:text-gray-400 text-sm">Developed By: </p>
+                        <a href="https://github.com/imagetools" class="text-gray-500 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 transition-all duration-300">
+                            <p class="text-sm">Databit IT Solutions</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</main>
+
+<!-- Enhanced JavaScript -->
+<script>
+    // DOM Elements
+    const hamburger = document.getElementById('hamburger');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const mainWrapper = document.getElementById('mainWrapper');
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const html = document.documentElement;
+
+    // Mobile Sidebar Toggle
+    function toggleMobileSidebar() {
+        const isActive = sidebar.classList.contains('active');
+
+        hamburger.classList.toggle('active');
+        sidebar.classList.toggle('active');
+        sidebarOverlay.classList.toggle('active');
+
+        // Prevent body scroll when sidebar is open
+        document.body.style.overflow = !isActive ? 'hidden' : '';
+
+        // Update ARIA attributes for accessibility
+        const expanded = !isActive;
+        hamburger.setAttribute('aria-expanded', expanded);
+        sidebar.setAttribute('aria-hidden', !expanded);
+    }
+
+    // Desktop Sidebar Toggle
+    function toggleDesktopSidebar() {
+        const isActive = sidebar.classList.contains('desktop-active');
+
+        sidebar.classList.toggle('desktop-active');
+        mainWrapper.classList.toggle('sidebar-expanded');
+
+        // Update toggle button icon
+        const icon = sidebarToggle.querySelector('i');
+        if (!isActive) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+        } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+
+        // Update ARIA attributes for accessibility
+        const expanded = !isActive;
+        sidebarToggle.setAttribute('aria-expanded', expanded);
+        sidebar.setAttribute('aria-hidden', !expanded);
+
+        // Save state to localStorage
+        localStorage.setItem('sidebarExpanded', !isActive);
+    }
+
+    // Initialize sidebar state from localStorage
+    function initSidebarState() {
+        if (window.innerWidth > 1024) {
+            const isExpanded = localStorage.getItem('sidebarExpanded') === 'true';
+            if (isExpanded) {
+                sidebar.classList.add('desktop-active');
+                mainWrapper.classList.add('sidebar-expanded');
+                const icon = sidebarToggle.querySelector('i');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+                sidebarToggle.setAttribute('aria-expanded', 'true');
+                sidebar.setAttribute('aria-hidden', 'false');
+            }
+        }
+    }
+
+    // Enhanced Dark Mode Toggle
+    function toggleDarkMode() {
+        const isDark = html.classList.contains('dark');
+
+        // Add transition class
+        html.style.transition = 'all 0.3s ease';
+
+        if (isDark) {
+            html.classList.remove('dark');
+            localStorage.theme = 'light';
+            darkModeToggle.setAttribute('aria-label', 'Switch to dark mode');
+        } else {
+            html.classList.add('dark');
+            localStorage.theme = 'dark';
+            darkModeToggle.setAttribute('aria-label', 'Switch to light mode');
+        }
+
+        // Remove transition after animation
+        setTimeout(() => {
+            html.style.transition = '';
+        }, 300);
+    }
+
+    // Check for saved theme preference with smooth transition
+    function initializeTheme() {
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+            darkModeToggle.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+            html.classList.remove('dark');
+            darkModeToggle.setAttribute('aria-label', 'Switch to dark mode');
+        }
+    }
+
+    // Set active nav items based on current URL
+    function setActiveNavItems() {
+        const currentPath = window.location.pathname;
+
+        // Navbar links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            const linkPath = link.getAttribute('href');
+            if (currentPath === linkPath ||
+                (linkPath !== '/' && currentPath.startsWith(linkPath))) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+
+        // Sidebar links
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            const linkPath = link.getAttribute('href');
+            if (currentPath === linkPath ||
+                (linkPath !== '/' && currentPath.startsWith(linkPath))) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    // Handle window resize
+    let resizeTimer;
+    function handleResize() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            if (window.innerWidth > 1024) {
+                // Desktop - reset mobile states
+                hamburger.classList.remove('active');
+                sidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                hamburger.setAttribute('aria-expanded', 'false');
+            } else {
+                // Mobile - reset desktop states
+                sidebar.classList.remove('desktop-active');
+                mainWrapper.classList.remove('sidebar-expanded');
+                const icon = sidebarToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                sidebarToggle.setAttribute('aria-expanded', 'false');
+            }
+        }, 250);
+    }
+
+    // Event Listeners
+    hamburger.addEventListener('click', toggleMobileSidebar);
+    sidebarToggle.addEventListener('click', toggleDesktopSidebar);
+    sidebarOverlay.addEventListener('click', toggleMobileSidebar);
+    darkModeToggle.addEventListener('click', toggleDarkMode);
+    window.addEventListener('resize', handleResize);
+
+    // Close sidebar when clicking a link on mobile
+    document.querySelectorAll('.sidebar-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 1024 && sidebar.classList.contains('active')) {
+                toggleMobileSidebar();
+            }
+        });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const headerOffset = 100;
+                const elementPosition = target.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+
+                // Focus the target for accessibility
+                target.setAttribute('tabindex', '-1');
+                target.focus();
+            }
+        });
+    });
+
+    // Initialize everything when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+        initializeTheme();
+        initSidebarState();
+        setActiveNavItems();
+
+        // Add loading animation
+        document.body.classList.add('animate-fade-in');
+
+        // Set ARIA attributes for sidebar
+        sidebar.setAttribute('aria-hidden', 'true');
+        hamburger.setAttribute('aria-expanded', 'false');
+        sidebarToggle.setAttribute('aria-expanded', 'false');
+    });
+
+    // Progressive enhancement for form elements
+    document.querySelectorAll('input, textarea, select').forEach(element => {
+        element.addEventListener('focus', function() {
+            this.parentElement.classList.add('ring-2', 'ring-primary-500', 'ring-opacity-50');
+        });
+
+        element.addEventListener('blur', function() {
+            this.parentElement.classList.remove('ring-2', 'ring-primary-500', 'ring-opacity-50');
+        });
+    });
+
+    // Performance optimization: Lazy load non-critical resources
+    window.addEventListener('load', function() {
+        // Load non-critical CSS asynchronously
+        const stylesheets = document.querySelectorAll('link[rel="stylesheet"]');
+        stylesheets.forEach(sheet => {
+            if (sheet.media === 'print') {
+                sheet.media = 'all';
+            }
+        });
+    });
+</script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

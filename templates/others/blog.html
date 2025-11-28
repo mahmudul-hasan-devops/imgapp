@@ -1,0 +1,391 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Image Editing Blog - Tips, Tutorials & Industry News{% endblock %}
+
+{% block meta_description %}Discover expert tips, tutorials, and the latest trends in image editing. Learn advanced techniques for photo editing, compression, and optimization from our comprehensive blog.{% endblock %}
+
+{% block og_title %}Image Editing Blog - Professional Tips & Tutorials{% endblock %}
+{% block og_description %}Stay updated with the latest image editing techniques, industry trends, and professional tips. Expert tutorials for photo editing and optimization.{% endblock %}
+
+{% block content %}
+    <div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+        <!-- Hero Section -->
+        <section class="relative py-20 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary-600/10 to-primary-500/5"></div>
+            <div class="container mx-auto px-4 lg:px-6 relative">
+                <div class="text-center max-w-4xl mx-auto">
+                    <div class="inline-flex items-center px-4 py-2 bg-primary-100 dark:bg-primary-900/30 rounded-full text-primary-700 dark:text-primary-300 text-sm font-medium mb-6">
+                        <i class="fas fa-blog mr-2"></i>
+                        Image Editing Blog
+                    </div>
+                    <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+                        Expert Tips &
+                        <span class="bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent">Tutorials</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
+                        Discover professional image editing techniques, industry insights, and step-by-step tutorials to enhance your photo editing skills.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Posts -->
+        <section class="py-16">
+            <div class="container mx-auto px-4 lg:px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Featured Articles</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300">Our most popular and comprehensive guides</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                    <!-- Featured Post 1 -->
+                    <article class="card overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="/static/images/blog/image-compression-guide.jpg"
+                                 alt="Complete Guide to Image Compression"
+                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 bg-primary-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Featured
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center mb-4">
+                                <span class="text-primary-600 dark:text-primary-400 font-medium text-sm">COMPRESSION</span>
+                                <span class="mx-2 text-gray-400">•</span>
+                                <span class="text-gray-500 dark:text-gray-400 text-sm">December 15, 2024</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                The Complete Guide to Image Compression: Quality vs File Size
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                                Learn how to achieve the perfect balance between image quality and file size. Discover advanced compression techniques used by professionals.
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="/static/images/avatars/author-1.jpg" alt="Sarah Johnson" class="w-8 h-8 rounded-full mr-3">
+                                    <span class="text-sm text-gray-600 dark:text-gray-300">By Sarah Johnson</span>
+                                </div>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">8 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Featured Post 2 -->
+                    <article class="card overflow-hidden group">
+                        <div class="relative overflow-hidden">
+                            <img src="/static/images/blog/background-removal-techniques.jpg"
+                                 alt="Background Removal Techniques"
+                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                New
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center mb-4">
+                                <span class="text-primary-600 dark:text-primary-400 font-medium text-sm">EDITING</span>
+                                <span class="mx-2 text-gray-400">•</span>
+                                <span class="text-gray-500 dark:text-gray-400 text-sm">December 12, 2024</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Advanced Background Removal: From AI to Manual Techniques
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                                Master professional background removal techniques. Compare AI-powered tools with traditional methods for different use cases.
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="/static/images/avatars/author-2.jpg" alt="Mike Chen" class="w-8 h-8 rounded-full mr-3">
+                                    <span class="text-sm text-gray-600 dark:text-gray-300">By Mike Chen</span>
+                                </div>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">12 min read</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Filter -->
+        <section class="py-8 bg-white/50 dark:bg-gray-800/50">
+            <div class="container mx-auto px-4 lg:px-6">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="blog-category-btn active px-6 py-3 rounded-xl bg-primary-500 text-white font-medium transition-all duration-300 hover:bg-primary-600" data-category="all">
+                        All Posts
+                    </button>
+                    <button class="blog-category-btn px-6 py-3 rounded-xl bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:bg-gray-50 dark:hover:bg-gray-700" data-category="tutorials">
+                        Tutorials
+                    </button>
+                    <button class="blog-category-btn px-6 py-3 rounded-xl bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:bg-gray-50 dark:hover:bg-gray-700" data-category="tips">
+                        Tips & Tricks
+                    </button>
+                    <button class="blog-category-btn px-6 py-3 rounded-xl bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:bg-gray-50 dark:hover:bg-gray-700" data-category="industry">
+                        Industry News
+                    </button>
+                    <button class="blog-category-btn px-6 py-3 rounded-xl bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:bg-gray-50 dark:hover:bg-gray-700" data-category="tools">
+                        Tool Reviews
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Posts Grid -->
+        <section class="py-16">
+            <div class="container mx-auto px-4 lg:px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Tutorial Post -->
+                    <article class="blog-post card overflow-hidden group" data-category="tutorials">
+                        <div class="relative overflow-hidden">
+                            <img src="/static/images/blog/watermark-tutorial.jpg"
+                                 alt="Watermark Tutorial"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="text-blue-600 dark:text-blue-400 font-medium text-sm">TUTORIAL</span>
+                                <span class="mx-2 text-gray-400">•</span>
+                                <span class="text-gray-500 dark:text-gray-400 text-sm">Dec 10, 2024</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                How to Add Professional Watermarks to Your Images
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Protect your intellectual property with professional watermarking techniques. Learn positioning, opacity, and design best practices.
+                            </p>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500 dark:text-gray-400">6 min read</span>
+                                <div class="flex items-center text-primary-600 dark:text-primary-400">
+                                    <span>Read More</span>
+                                    <i class="fas fa-arrow-right ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tips Post -->
+                    <article class="blog-post card overflow-hidden group" data-category="tips">
+                        <div class="relative overflow-hidden">
+                            <img src="/static/images/blog/image-optimization.jpg"
+                                 alt="Image Optimization Tips"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="text-green-600 dark:text-green-400 font-medium text-sm">TIPS</span>
+                                <span class="mx-2 text-gray-400">•</span>
+                                <span class="text-gray-500 dark:text-gray-400 text-sm">Dec 8, 2024</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                10 Essential Tips for Web Image Optimization
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Boost your website's performance with these proven image optimization strategies. Reduce load times and improve user experience.
+                            </p>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500 dark:text-gray-400">4 min read</span>
+                                <div class="flex items-center text-primary-600 dark:text-primary-400">
+                                    <span>Read More</span>
+                                    <i class="fas fa-arrow-right ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Industry News Post -->
+                    <article class="blog-post card overflow-hidden group" data-category="industry">
+                        <div class="relative overflow-hidden">
+                            <img src="/static/images/blog/ai-image-editing.jpg"
+                                 alt="AI in Image Editing"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="text-purple-600 dark:text-purple-400 font-medium text-sm">INDUSTRY</span>
+                                <span class="mx-2 text-gray-400">•</span>
+                                <span class="text-gray-500 dark:text-gray-400 text-sm">Dec 5, 2024</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                The Future of AI in Image Editing: Trends for 2025
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Explore how artificial intelligence is revolutionizing image editing. From automated enhancements to creative AI tools.
+                            </p>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500 dark:text-gray-400">7 min read</span>
+                                <div class="flex items-center text-primary-600 dark:text-primary-400">
+                                    <span>Read More</span>
+                                    <i class="fas fa-arrow-right ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tool Review Post -->
+                    <article class="blog-post card overflow-hidden group" data-category="tools">
+                        <div class="relative overflow-hidden">
+                            <img src="/static/images/blog/format-comparison.jpg"
+                                 alt="Image Format Comparison"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="text-orange-600 dark:text-orange-400 font-medium text-sm">COMPARISON</span>
+                                <span class="mx-2 text-gray-400">•</span>
+                                <span class="text-gray-500 dark:text-gray-400 text-sm">Dec 3, 2024</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                JPEG vs PNG vs WebP: Which Format to Choose?
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Comprehensive comparison of image formats. Learn when to use each format for optimal results in different scenarios.
+                            </p>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500 dark:text-gray-400">9 min read</span>
+                                <div class="flex items-center text-primary-600 dark:text-primary-400">
+                                    <span>Read More</span>
+                                    <i class="fas fa-arrow-right ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tutorial Post -->
+                    <article class="blog-post card overflow-hidden group" data-category="tutorials">
+                        <div class="relative overflow-hidden">
+                            <img src="/static/images/blog/batch-processing.jpg"
+                                 alt="Batch Processing Guide"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="text-blue-600 dark:text-blue-400 font-medium text-sm">TUTORIAL</span>
+                                <span class="mx-2 text-gray-400">•</span>
+                                <span class="text-gray-500 dark:text-gray-400 text-sm">Dec 1, 2024</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Batch Processing: Edit Hundreds of Images in Minutes
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Save hours of work with batch processing techniques. Learn to apply consistent edits across multiple images efficiently.
+                            </p>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500 dark:text-gray-400">5 min read</span>
+                                <div class="flex items-center text-primary-600 dark:text-primary-400">
+                                    <span>Read More</span>
+                                    <i class="fas fa-arrow-right ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tips Post -->
+                    <article class="blog-post card overflow-hidden group" data-category="tips">
+                        <div class="relative overflow-hidden">
+                            <img src="/static/images/blog/color-correction.jpg"
+                                 alt="Color Correction Tips"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="text-green-600 dark:text-green-400 font-medium text-sm">TIPS</span>
+                                <span class="mx-2 text-gray-400">•</span>
+                                <span class="text-gray-500 dark:text-gray-400 text-sm">Nov 28, 2024</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Master Color Correction: From Basic to Advanced
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Transform dull photos with professional color correction techniques. Learn to enhance mood and atmosphere through color.
+                            </p>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500 dark:text-gray-400">11 min read</span>
+                                <div class="flex items-center text-primary-600 dark:text-primary-400">
+                                    <span>Read More</span>
+                                    <i class="fas fa-arrow-right ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Load More Button -->
+                <div class="text-center mt-12">
+                    <button class="btn-secondary px-8 py-3">
+                        <i class="fas fa-plus mr-2"></i>
+                        Load More Articles
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Signup -->
+        <section class="py-20 bg-gradient-to-r from-primary-50 to-primary-100 dark:from-primary-900/20 dark:to-primary-800/20">
+            <div class="container mx-auto px-4 lg:px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">
+                        Stay Updated
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
+                        Get the latest image editing tips, tutorials, and industry insights delivered to your inbox weekly.
+                    </p>
+                    <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                        <input type="email"
+                               placeholder="Enter your email address"
+                               class="flex-1 px-6 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                        <button type="submit" class="btn-primary whitespace-nowrap">
+                            Subscribe
+                        </button>
+                    </form>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
+                        No spam, unsubscribe at any time.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Category Filter
+            const categoryBtns = document.querySelectorAll('.blog-category-btn');
+            const blogPosts = document.querySelectorAll('.blog-post');
+
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active button
+                    categoryBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-primary-500', 'text-white');
+                        b.classList.add('bg-white', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-300');
+                    });
+
+                    this.classList.add('active', 'bg-primary-500', 'text-white');
+                    this.classList.remove('bg-white', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-300');
+
+                    // Filter posts
+                    const category = this.dataset.category;
+
+                    blogPosts.forEach(post => {
+                        if (category === 'all' || post.dataset.category === category) {
+                            post.style.display = 'block';
+                            post.classList.add('animate-fade-in');
+                        } else {
+                            post.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Smooth scroll for cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+{% endblock %}

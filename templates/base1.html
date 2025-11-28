@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- SEO Meta Tags -->
+    <title>{% block title %}Free Image Tools - Compress, Resize, Convert & Edit Images Online | ImageToolsPro{% endblock %}</title>
+    <meta name="description" content="{% block description %}Free online image tools for compression, resizing, format conversion, background removal, and more. Fast, secure, and easy to use. No registration required.{% endblock %}">
+    <meta name="keywords" content="{% block keywords %}image compressor, image resizer, image converter, background remover, image editor, free image tools, online image editor{% endblock %}">
+    <meta name="author" content="ImageToolsPro">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yourdomain.com/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com/">
+    <meta property="og:title" content="{% block og_title %}Free Image Tools - Professional Image Editing Online{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Free online image tools for compression, resizing, format conversion, and more. Fast, secure, and easy to use.{% endblock %}">
+    <meta property="og:image" content="https://yourdomain.com/static/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://yourdomain.com/">
+    <meta property="twitter:title" content="{% block twitter_title %}Free Image Tools - Professional Image Editing Online{% endblock %}">
+    <meta property="twitter:description" content="{% block twitter_description %}Free online image tools for compression, resizing, format conversion, and more.{% endblock %}">
+    <meta property="twitter:image" content="https://yourdomain.com/static/images/twitter-card.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png">
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Google Fonts - Optimized -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Critical CSS Inline for Fast Loading -->
+    <style>
+        /* CSS Variables for Theme */
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-bg: #0f172a;
+            --dark-card: #1e293b;
+            --light-bg: #f8fafc;
+            --light-card: #ffffff;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --transition-speed: 0.3s;
+            --sidebar-width: 280px;
+            --navbar-height: 70px;
+        }
+
+        /* Dark Mode by Default - FIXED */
+        body {
+            --bg-color: var(--dark-bg);
+            --card-bg: var(--dark-card);
+            --text-color: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+        }
+
+        /* Light Mode */
+        body.light-mode {
+            --bg-color: var(--light-bg);
+            --card-bg: var(--light-card);
+            --text-color: var(--text-dark);
+            --text-secondary: var(--text-light);
+            --border-color: var(--border-color);
+        }
+
+        /* Reset & Base Styles */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+        h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+        h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+        h4 { font-size: clamp(1.25rem, 2.5vw, 1.5rem); }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        a:hover {
+            color: var(--primary-light);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--navbar-height);
+            background: var(--card-bg);
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            backdrop-filter: blur(10px);
+            background: var(--card-bg);
+            transition: background-color var(--transition-speed);
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: transform var(--transition-speed);
+        }
+
+        .navbar-brand:hover {
+            transform: translateY(-2px);
+            color: var(--primary-color);
+        }
+
+        .navbar-brand i {
+            color: var(--primary-color);
+            font-size: 1.75rem;
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .navbar-menu a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all var(--transition-speed);
+        }
+
+        .navbar-menu a:hover {
+            background: var(--bg-color);
+            color: var(--primary-color);
+        }
+
+        .navbar-menu a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Sidebar Toggle Button - UPDATED ICON */
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all var(--transition-speed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--bg-color);
+            transform: scale(1.05);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all var(--transition-speed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-color);
+            transform: rotate(15deg);
+        }
+
+        /* Mobile Controls */
+        .mobile-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background var(--transition-speed);
+        }
+
+        .hamburger:hover {
+            background: var(--bg-color);
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-color);
+            border-radius: 2px;
+            transition: all var(--transition-speed);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Sidebar Styles - UPDATED: Default hidden on desktop */
+        .sidebar {
+            position: fixed;
+            top: var(--navbar-height);
+            left: 0;
+            width: var(--sidebar-width);
+            height: calc(100vh - var(--navbar-height));
+            background: var(--card-bg);
+            box-shadow: var(--shadow-lg);
+            overflow-y: auto;
+            transition: transform var(--transition-speed);
+            z-index: 999;
+            padding: 1.5rem 0;
+            transform: translateX(-100%);
+        }
+
+        .sidebar.active {
+            transform: translateX(0);
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: var(--navbar-height);
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-speed);
+            z-index: 998;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            padding: 0 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all var(--transition-speed);
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover {
+            background: var(--bg-color);
+            border-left-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .sidebar-menu a.active {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+            border-left-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .sidebar-menu i {
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Area - Full Wide Layout */
+        .main-wrapper {
+            margin-top: var(--navbar-height);
+            min-height: calc(100vh - var(--navbar-height));
+            width: 100%;
+            transition: all var(--transition-speed);
+        }
+
+        .main-content {
+            padding: 2rem;
+            width: 100%;
+            max-width: none;
+            margin: 0;
+        }
+
+        /* Full Wide Container */
+        .full-wide-container {
+            width: 100%;
+            max-width: none;
+            padding: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-bg);
+            color: #94a3b8;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .light-mode .footer {
+            background: var(--light-card);
+            color: var(--text-light);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .light-mode .footer-section h3 {
+            color: var(--text-dark);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            transition: color var(--transition-speed);
+            font-size: 0.95rem;
+        }
+
+        .light-mode .footer-links a {
+            color: var(--text-light);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .light-mode .footer-bottom {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #94a3b8;
+            transition: all var(--transition-speed);
+        }
+
+        .light-mode .social-links a {
+            background: var(--light-bg);
+            color: var(--text-light);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            padding: 2rem;
+            transition: all var(--transition-speed);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-5px);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            border: none;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(99, 102, 241, 0.1);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .navbar-menu {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .sidebar-toggle {
+                display: none;
+            }
+
+            .mobile-controls {
+                display: flex;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .hamburger {
+                display: none;
+            }
+
+            .sidebar-toggle {
+                display: flex;
+            }
+
+            .mobile-controls {
+                display: none;
+            }
+
+            /* UPDATED: Sidebar hidden by default on desktop */
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.desktop-active {
+                transform: translateX(0);
+            }
+
+            .main-wrapper {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .main-wrapper.sidebar-expanded {
+                margin-left: var(--sidebar-width);
+                width: calc(100% - var(--sidebar-width));
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --navbar-height: 60px;
+            }
+
+            .navbar {
+                padding: 0 1rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.25rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            html {
+                font-size: 14px;
+            }
+
+            .card {
+                padding: 1.25rem;
+            }
+
+            .btn {
+                padding: 0.65rem 1.25rem;
+                font-size: 0.95rem;
+            }
+
+            .sidebar {
+                width: 85%;
+                max-width: 300px;
+            }
+
+            .navbar-right {
+                gap: 0.5rem;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+
+        /* Performance Optimizations */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .lazy-load {
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .lazy-load.loaded {
+            opacity: 1;
+        }
+
+        @media (min-width: 1025px) {
+            .hamburger {
+                display: none;
+            }
+
+            .sidebar-toggle {
+                display: flex;
+            }
+
+            .mobile-controls {
+                display: none;
+            }
+
+            /* ADD THIS: Hide mobile theme toggle on desktop */
+            .navbar-right .theme-toggle {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            /* Show mobile theme toggle only on mobile/tablet */
+            .navbar-right .theme-toggle {
+                display: flex;
+            }
+
+            .navbar-menu {
+                display: none; /* Hide desktop menu including desktop theme toggle */
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="navbar-left">
+        <!-- Desktop Sidebar Toggle Button - UPDATED ICON -->
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+            <i class="fas fa-bars"></i> <!-- Better icon -->
+        </button>
+
+        <!-- Brand -->
+        <a href="/" class="navbar-brand">
+            <i class="fas fa-image"></i>
+            <span>ImageToolsPro</span>
+        </a>
+    </div>
+
+    <!-- Desktop Menu -->
+    <div class="navbar-menu hidden">
+        <a href="/">Home</a>
+        <a href="/tools/">All Tools</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="/contact">Contact</a>
+        <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Controls (Right Side) -->
+    <div class="navbar-right">
+        <!-- Mobile Theme Toggle -->
+        <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <!-- Mobile Hamburger Menu -->
+        <div class="mobile-controls">
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Sidebar Overlay (Mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+    <!-- Image Optimization Tools -->
+    <div class="sidebar-section">
+        <h3 class="sidebar-title">Image Optimization</h3>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/compress/">
+                    <i class="fas fa-compress-alt"></i>
+                    <span>Image Compressor</span>
+                </a>
+            </li>
+            <li>
+                <a href="/resize/">
+                    <i class="fas fa-expand-arrows-alt"></i>
+                    <span>Image Resizer</span>
+                </a>
+            </li>
+            <li>
+                <a href="/crop/">
+                    <i class="fas fa-crop-alt"></i>
+                    <span>Image Cropper</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Format Conversion -->
+    <div class="sidebar-section">
+        <h3 class="sidebar-title">Format Conversion</h3>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/convert/">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Image Converter</span>
+                </a>
+            </li>
+            <li>
+                <a href="/to-svg/">
+                    <i class="fas fa-bezier-curve"></i>
+                    <span>Image to SVG</span>
+                </a>
+            </li>
+            <li>
+                <a href="/to-gif/">
+                    <i class="fas fa-film"></i>
+                    <span>Image to GIF</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Image Editing -->
+    <div class="sidebar-section">
+        <h3 class="sidebar-title">Image Editing</h3>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/remove-background/">
+                    <i class="fas fa-eraser"></i>
+                    <span>Background Remover</span>
+                </a>
+            </li>
+            <li>
+                <a href="/watermark/">
+                    <i class="fas fa-copyright"></i>
+                    <span>Add Watermark</span>
+                </a>
+            </li>
+            <li>
+                <a href="/color-picker/">
+                    <i class="fas fa-palette"></i>
+                    <span>Color Picker</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Social Media Tools -->
+    <div class="sidebar-section">
+        <h3 class="sidebar-title">Social Media</h3>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/universal-resizer/">
+                    <i class="fas fa-th"></i>
+                    <span>Universal Resizer</span>
+                </a>
+            </li>
+            <li>
+                <a href="/instagram/">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram Creator</span>
+                </a>
+            </li>
+            <li>
+                <a href="/facebook/">
+                    <i class="fab fa-facebook"></i>
+                    <span>Facebook Creator</span>
+                </a>
+            </li>
+            <li>
+                <a href="/twitter/">
+                    <i class="fab fa-twitter"></i>
+                    <span>Twitter Creator</span>
+                </a>
+            </li>
+            <li>
+                <a href="/linkedin/">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn Creator</span>
+                </a>
+            </li>
+            <li>
+                <a href="/carousel/">
+                    <i class="fas fa-images"></i>
+                    <span>Carousel Creator</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Creative Tools -->
+    <div class="sidebar-section">
+        <h3 class="sidebar-title">Creative Tools</h3>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/to-meme/">
+                    <i class="fas fa-laugh-squint"></i>
+                    <span>Meme Generator</span>
+                </a>
+            </li>
+            <li>
+                <a href="/to-sticker/">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Sticker Maker</span>
+                </a>
+            </li>
+            <li>
+                <a href="/passport-photo/">
+                    <i class="fas fa-id-card"></i>
+                    <span>Passport Photo</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Privacy & Security -->
+    <div class="sidebar-section">
+        <h3 class="sidebar-title">Privacy</h3>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/remove-metadata/">
+                    <i class="fas fa-user-secret"></i>
+                    <span>Remove Metadata</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</aside>
+
+<!-- Main Content Wrapper -->
+<main class="main-wrapper" id="mainWrapper">
+    <div class="main-content full-wide-container">
+        <!-- Django Content Block -->
+        {% block content %}
+            <!-- Default content if no child template overrides -->
+            <div id="content">
+                <h1>Welcome to ImageToolsPro</h1>
+                <p>Your all-in-one solution for image editing and optimization tools.</p>
+
+                <div class="card">
+                    <h3>Featured Tools</h3>
+                    <p>Explore our most popular image editing tools:</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+                        <a href="/compress/" class="btn btn-primary">
+                            <i class="fas fa-compress-alt"></i>
+                            Compress Images
+                        </a>
+                        <a href="/resize/" class="btn btn-primary">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            Resize Images
+                        </a>
+                        <a href="/remove-background/" class="btn btn-primary">
+                            <i class="fas fa-eraser"></i>
+                            Remove Background
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <!-- About Section -->
+            <div class="footer-section">
+                <h3>ImageToolsPro</h3>
+                <p>Professional image editing tools, completely free. Compress, resize, convert, and edit images online with privacy and security.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/tools/">All Tools</a></li>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/tutorials/">Tutorials</a></li>
+                    <li><a href="/faq/">FAQ</a></li>
+                </ul>
+            </div>
+
+            <!-- Popular Tools -->
+            <div class="footer-section">
+                <h3>Popular Tools</h3>
+                <ul class="footer-links">
+                    <li><a href="/compress/">Image Compressor</a></li>
+                    <li><a href="/resize/">Image Resizer</a></li>
+                    <li><a href="/remove-background/">Background Remover</a></li>
+                    <li><a href="/convert/">Image Converter</a></li>
+                    <li><a href="/universal-resizer/">Social Media Resizer</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal -->
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="/privacy/">Privacy Policy</a></li>
+                    <li><a href="/terms/">Terms of Service</a></li>
+                    <li><a href="/about/">About Us</a></li>
+                    <li><a href="/contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 ImageToolsPro. All rights reserved. Made with <i class="fas fa-heart" style="color: #ef4444;"></i> for creators.</p>
+        </div>
+    </footer>
+</main>
+
+<!-- JavaScript -->
+<script>
+    // DOM Elements
+    const hamburger = document.getElementById('hamburger');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const mainWrapper = document.getElementById('mainWrapper');
+    const desktopThemeToggle = document.getElementById('desktopThemeToggle');
+    const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+
+    // Mobile Sidebar Toggle
+    function toggleMobileSidebar() {
+        hamburger.classList.toggle('active');
+        sidebar.classList.toggle('active');
+        sidebarOverlay.classList.toggle('active');
+
+        // Prevent body scroll when sidebar is open
+        document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+    }
+
+    // Desktop Sidebar Toggle - UPDATED LOGIC
+    function toggleDesktopSidebar() {
+        sidebar.classList.toggle('desktop-active');
+        mainWrapper.classList.toggle('sidebar-expanded');
+
+        // Update toggle button icon
+        const icon = sidebarToggle.querySelector('i');
+        if (sidebar.classList.contains('desktop-active')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+        } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+
+        // Save state to localStorage
+        localStorage.setItem('sidebarExpanded', sidebar.classList.contains('desktop-active'));
+    }
+
+    // Initialize sidebar state from localStorage - UPDATED
+    function initSidebarState() {
+        if (window.innerWidth > 1024) {
+            const isExpanded = localStorage.getItem('sidebarExpanded') === 'true';
+            if (isExpanded) {
+                sidebar.classList.add('desktop-active');
+                mainWrapper.classList.add('sidebar-expanded');
+                const icon = sidebarToggle.querySelector('i');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        }
+    }
+
+    // Event Listeners
+    hamburger.addEventListener('click', toggleMobileSidebar);
+    sidebarToggle.addEventListener('click', toggleDesktopSidebar);
+    sidebarOverlay.addEventListener('click', toggleMobileSidebar);
+
+    // Close sidebar when clicking a link on mobile
+    document.querySelectorAll('.sidebar-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 1024 && sidebar.classList.contains('active')) {
+                toggleMobileSidebar();
+            }
+        });
+    });
+
+    // Handle window resize
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            if (window.innerWidth > 1024) {
+                // Desktop - reset mobile states
+                hamburger.classList.remove('active');
+                sidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            } else {
+                // Mobile - ensure sidebar is hidden by default
+                if (!sidebar.classList.contains('active')) {
+                    sidebar.classList.remove('active');
+                    sidebarOverlay.classList.remove('active');
+                }
+                mainWrapper.classList.remove('sidebar-expanded');
+                sidebar.classList.remove('desktop-active');
+            }
+        }, 250);
+    });
+
+    // Theme Toggle Function
+    function toggleTheme() {
+        document.body.classList.toggle('light-mode');
+
+        const desktopIcon = desktopThemeToggle.querySelector('i');
+        const mobileIcon = mobileThemeToggle.querySelector('i');
+
+        if (document.body.classList.contains('light-mode')) {
+            desktopIcon.classList.remove('fa-moon');
+            desktopIcon.classList.add('fa-sun');
+            mobileIcon.classList.remove('fa-moon');
+            mobileIcon.classList.add('fa-sun');
+            localStorage.setItem('theme', 'light');
+        } else {
+            desktopIcon.classList.remove('fa-sun');
+            desktopIcon.classList.add('fa-moon');
+            mobileIcon.classList.remove('fa-sun');
+            mobileIcon.classList.add('fa-moon');
+            localStorage.setItem('theme', 'dark');
+        }
+    }
+
+    // Event listeners for theme toggles
+    desktopThemeToggle.addEventListener('click', toggleTheme);
+    mobileThemeToggle.addEventListener('click', toggleTheme);
+
+    // Check for saved theme preference - FIXED: Default to dark mode
+    function initTheme() {
+        const savedTheme = localStorage.getItem('theme');
+        const desktopIcon = desktopThemeToggle.querySelector('i');
+        const mobileIcon = mobileThemeToggle.querySelector('i');
+
+        // Default to dark mode if no preference saved
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            desktopIcon.classList.remove('fa-moon');
+            desktopIcon.classList.add('fa-sun');
+            mobileIcon.classList.remove('fa-moon');
+            mobileIcon.classList.add('fa-sun');
+        } else {
+            // Ensure dark mode is active
+            document.body.classList.remove('light-mode');
+            desktopIcon.classList.remove('fa-sun');
+            desktopIcon.classList.add('fa-moon');
+            mobileIcon.classList.remove('fa-sun');
+            mobileIcon.classList.add('fa-moon');
+            localStorage.setItem('theme', 'dark'); // Set dark mode as default
+        }
+    }
+
+    // Set active nav item based on current URL
+    function setActiveNavItems() {
+        const currentPath = window.location.pathname;
+
+        // Navbar links
+        document.querySelectorAll('.navbar-menu a').forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            }
+        });
+
+        // Sidebar links
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            const linkPath = link.getAttribute('href');
+            if (currentPath === linkPath ||
+                (linkPath !== '/' && currentPath.startsWith(linkPath))) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    // Initialize everything when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        initSidebarState();
+        setActiveNavItems();
+    });
+</script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

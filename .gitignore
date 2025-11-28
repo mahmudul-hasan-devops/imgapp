@@ -1,0 +1,41 @@
+# Django
+*.pyc
+*__pycache__/
+db.sqlite3
+migrations/
+
+# Environment
+.env
+.env.local
+.venv/
+venv/
+env/
+
+# Static files
+staticfiles/
+media/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Database
+*.db
+
+# Coverage
+.coverage
+htmlcov/
+
+# Temp files
+tmp/
+temp/

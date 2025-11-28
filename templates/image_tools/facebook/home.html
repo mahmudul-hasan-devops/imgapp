@@ -1,0 +1,1233 @@
+{% extends 'base1.html' %}
+
+{% block title %}Facebook Cover Photo & Profile Picture Maker - Free Facebook Banner Creator | ImageToolsPro{% endblock %}
+
+{% block description %}Create professional Facebook cover photos, profile pictures, and event covers for free. Smart safe zone guides, mobile optimization, and face detection ensure perfect results every time.{% endblock %}
+
+{% block keywords %}facebook cover photo maker, facebook banner creator, facebook profile picture, event cover creator, facebook page design, social media graphics, free facebook tools, cover photo dimensions{% endblock %}
+
+{% block extra_css %}
+    <style>
+        /* ===== FACEBOOK CREATOR STYLES ===== */
+        .fb-hero {
+            background: linear-gradient(135deg, #1877F2 0%, #0C63D4 100%);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: white;
+            margin: -2rem -1rem 2rem -1rem;
+            border-radius: 0;
+        }
+
+        .fb-hero h1 {
+            color: white;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .fb-hero p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Platform Selection Grid */
+        .platform-selection {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        @media (max-width: 480px) {
+            .platform-selection {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.5rem;
+            }
+        }
+
+        .platform-icon {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .platform-icon.active {
+            border-color: #1877F2;
+            background: rgba(24, 119, 242, 0.1);
+            box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .platform-icon i {
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .platform-icon.active i {
+            color: #1877F2;
+        }
+
+        .platform-icon span {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-color);
+            line-height: 1.2;
+        }
+
+        /* Tool Interface (Hidden by default) */
+        .tool-interface {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .tool-interface.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            transition: all var(--transition-speed);
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .back-button:hover {
+            background: var(--bg-color);
+            color: #1877F2;
+        }
+
+        /* Main Controls Panel */
+        .controls-panel {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            margin: 0 1rem 2rem 1rem;
+        }
+
+        /* Selected Platform Header */
+        .selected-platform-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .platform-icon-large {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1877F2, #0C63D4);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .platform-details h2 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .platform-details p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .section-header i {
+            color: #1877F2;
+            font-size: 1.25rem;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Upload Zone */
+        .upload-zone {
+            border: 2px dashed #1877F2;
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            background: rgba(24, 119, 242, 0.05);
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .upload-zone {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        .upload-zone:hover {
+            border-color: #0C63D4;
+            background: rgba(24, 119, 242, 0.1);
+            transform: scale(1.01);
+        }
+
+        .upload-zone.drag-over {
+            background: rgba(24, 119, 242, 0.15);
+            border-color: #0C63D4;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #1877F2;
+            margin-bottom: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .upload-icon {
+                font-size: 2.5rem;
+            }
+        }
+
+        .upload-zone h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .upload-zone p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Preview Grid */
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .preview-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 0.5rem;
+            }
+        }
+
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            aspect-ratio: 1;
+            transition: all var(--transition-speed);
+        }
+
+        .preview-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(239, 68, 68, 0.95);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: all var(--transition-speed);
+        }
+
+        .preview-item:hover .remove-btn {
+            opacity: 1;
+        }
+
+        /* Options Section */
+        .options-section {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .options-section.active {
+            display: block;
+        }
+
+        .option-group {
+            background: var(--bg-color);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.25rem;
+        }
+
+        .option-group h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .option-group h4 i {
+            color: #1877F2;
+            font-size: 1.2rem;
+        }
+
+        .option-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .option-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 0.9rem;
+            transition: all var(--transition-speed);
+            cursor: pointer;
+        }
+
+        .option-group select:focus {
+            outline: none;
+            border-color: #1877F2;
+            box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 1rem 0;
+            padding: 0.75rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            transition: all var(--transition-speed);
+        }
+
+        .checkbox-group:hover {
+            background: rgba(24, 119, 242, 0.05);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+        }
+
+        .btn-process {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1877F2, #0C63D4);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            flex: 1;
+            box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
+        }
+
+        .btn-process:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(24, 119, 242, 0.4);
+        }
+
+        .btn-process:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn-process:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .btn-secondary:hover {
+            border-color: #1877F2;
+            color: #1877F2;
+            background: rgba(24, 119, 242, 0.05);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin: 2rem 1rem;
+            }
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-speed);
+            border: 1px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: #1877F2;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1877F2, #0C63D4);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.75rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* Safe Zone Info */
+        .safe-zone-info {
+            background: rgba(24, 119, 242, 0.1);
+            border-left: 4px solid #1877F2;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .safe-zone-info h5 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #1877F2;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .safe-zone-info p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Form Controls */
+        .form-control {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+
+        .form-control input[type="text"],
+        .form-control textarea,
+        .form-control select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-control input:focus,
+        .form-control textarea:focus,
+        .form-control select:focus {
+            outline: none;
+            border-color: #1877F2;
+            box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1);
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(24, 119, 242, 0.2);
+            border-top-color: #1877F2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .loading-subtext {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1877F2, #0C63D4);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        .alert-info {
+            background: rgba(24, 119, 242, 0.1);
+            border: 1px solid #1877F2;
+            color: #1877F2;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div id="facebookCreatorApp">
+        <!-- Hero Section -->
+{#        <section class="fb-hero">#}
+{#            <h1>📘 Facebook Cover Photo & Profile Maker</h1>#}
+{#            <p>Create stunning Facebook cover photos, profile pictures, and event covers that look perfect on both desktop and mobile. Free tools with smart safe zone guides and mobile optimization.</p>#}
+{#        </section>#}
+
+        <!-- Platform Selection (Icons Only) -->
+        <div class="platform-selection" id="platformSelection">
+            <div class="platform-icon" data-tool="cover" onclick="selectTool('cover')">
+                <i class="fas fa-panorama"></i>
+                <span>Cover Photo</span>
+            </div>
+            <div class="platform-icon" data-tool="profile" onclick="selectTool('profile')">
+                <i class="fas fa-user-circle"></i>
+                <span>Profile Pic</span>
+            </div>
+            <div class="platform-icon" data-tool="event" onclick="selectTool('event')">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Event Cover</span>
+            </div>
+            <div class="platform-icon" data-tool="business" onclick="selectTool('business')">
+                <i class="fas fa-briefcase"></i>
+                <span>Business</span>
+            </div>
+        </div>
+
+        <!-- Tool Interface (Hidden by default) -->
+        <div class="tool-interface" id="toolInterface">
+            <!-- Back Button -->
+            <div class="back-button" onclick="goBackToTools()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Tools
+            </div>
+
+            <div class="controls-panel">
+                <!-- Selected Platform Header -->
+                <div class="selected-platform-header">
+                    <div class="platform-icon-large" id="selectedToolIcon">
+                        <i class="fas fa-panorama"></i>
+                    </div>
+                    <div class="platform-details">
+                        <h2 id="selectedToolName">Cover Photo Maker</h2>
+                        <p id="selectedToolDimensions">820×312 px</p>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h2>Upload Image</h2>
+                </div>
+
+                <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+                    <input type="file" id="fileInput" class="file-input" accept="image/*">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Drop image here or click to browse</h3>
+                    <p>Supports JPG, PNG, WebP • Max 10MB</p>
+                </div>
+
+                <div class="preview-grid" id="previewGrid"></div>
+
+                <!-- Tool-specific Options -->
+                <div class="options-section" id="optionsSection">
+                    <!-- Cover Photo Options -->
+                    <div id="coverOptions">
+                        <div class="safe-zone-info">
+                            <h5><i class="fas fa-info-circle"></i> Safe Zone Guide</h5>
+                            <p>Top and bottom areas may be cropped on mobile devices. Keep important content in the center area.</p>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-crop-alt"></i> Cover Settings</h4>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="showSafeZones" checked>
+                                <label for="showSafeZones">Show Safe Zones</label>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="optimizeMobile" checked>
+                                <label for="optimizeMobile">Optimize for Mobile</label>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-text"></i> Text Overlay</h4>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="addCoverText">
+                                <label for="addCoverText">Add Text Overlay</label>
+                            </div>
+
+                            <div id="coverTextOptions" style="display: none; margin-top: 1rem;">
+                                <div class="form-control">
+                                    <label for="coverTextContent">Text Content</label>
+                                    <input type="text" id="coverTextContent" placeholder="Your cover text...">
+                                </div>
+
+                                <div class="form-control">
+                                    <label for="coverTextPosition">Text Position</label>
+                                    <select id="coverTextPosition">
+                                        <option value="top">Top</option>
+                                        <option value="center">Center</option>
+                                        <option value="bottom">Bottom</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Picture Options -->
+                    <div id="profileOptions" style="display: none;">
+                        <div class="safe-zone-info">
+                            <h5><i class="fas fa-info-circle"></i> Profile Picture Tips</h5>
+                            <p>Use a clear, well-lit photo with your face centered. Avoid group photos for best results.</p>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-user-check"></i> Face Detection</h4>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="enableFaceDetection" checked>
+                                <label for="enableFaceDetection">Enable Face Detection</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Cover Options -->
+                    <div id="eventOptions" style="display: none;">
+                        <div class="option-group">
+                            <h4><i class="fas fa-calendar"></i> Event Details</h4>
+                            <div class="form-control">
+                                <label for="eventTitle">Event Title</label>
+                                <input type="text" id="eventTitle" placeholder="Annual Conference 2024">
+                            </div>
+
+                            <div class="form-control">
+                                <label for="eventDate">Event Date</label>
+                                <input type="text" id="eventDate" placeholder="December 15, 2024">
+                            </div>
+
+                            <div class="form-control">
+                                <label for="eventLocation">Event Location</label>
+                                <input type="text" id="eventLocation" placeholder="New York City">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Options -->
+                    <div id="businessOptions" style="display: none;">
+                        <div class="safe-zone-info">
+                            <h5><i class="fas fa-info-circle"></i> Business Page Tips</h5>
+                            <p>Include your logo and brand colors. Keep important information in the center safe zone.</p>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-palette"></i> Brand Settings</h4>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="addLogoOverlay">
+                                <label for="addLogoOverlay">Add Logo Overlay</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-process" id="processBtn" onclick="processImage()" disabled>
+                        <i class="fas fa-check-circle"></i>
+                        <span id="processBtnText">Create Cover</span>
+                    </button>
+                    <button class="btn-secondary" onclick="resetForm()">
+                        <i class="fas fa-redo"></i>
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Mobile Optimization</h3>
+                <p>Ensure your cover photos look perfect on mobile devices with our mobile preview and smart cropping that accounts for different screen sizes.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Safe Zone Guides</h3>
+                <p>Visual guides show exactly which areas of your cover photo may be cropped on mobile, ensuring important content stays visible.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <h3>Face Detection</h3>
+                <p>Automatic face detection for profile pictures ensures your face is perfectly centered and sized for maximum impact.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3>Professional Templates</h3>
+                <p>Choose from multiple template styles designed for different purposes - personal, business, events, and more.</p>
+            </article>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">Creating Your Facebook Content...</div>
+                <div class="loading-subtext">This may take a few moments</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        // Tool information
+        const toolInfo = {
+            cover: {
+                name: 'Cover Photo Maker',
+                icon: 'fas fa-panorama',
+                dimensions: '820×312 px',
+                btnText: 'Create Cover',
+                endpoint: '/facebook/cover-photo-maker/'
+            },
+            profile: {
+                name: 'Profile Picture',
+                icon: 'fas fa-user-circle',
+                dimensions: '180×180 px',
+                btnText: 'Create Profile Picture',
+                endpoint: '/facebook/profile-picture/'
+            },
+            event: {
+                name: 'Event Cover',
+                icon: 'fas fa-calendar-alt',
+                dimensions: '1920×1080 px',
+                btnText: 'Create Event Cover',
+                endpoint: '/facebook/event-covers/'
+            },
+            business: {
+                name: 'Business Page',
+                icon: 'fas fa-briefcase',
+                dimensions: '820×312 px',
+                btnText: 'Create Business Cover',
+                endpoint: '/facebook/business-covers/'
+            }
+        };
+
+        let selectedTool = 'cover';
+        let uploadedFiles = [];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            setupFileInput();
+            setupDragAndDrop();
+            // Setup text overlay toggle
+            document.getElementById('addCoverText')?.addEventListener('change', function() {
+                document.getElementById('coverTextOptions').style.display = this.checked ? 'block' : 'none';
+            });
+        }
+
+        function selectTool(tool) {
+            selectedTool = tool;
+
+            // Update tool icons
+            document.querySelectorAll('.platform-icon').forEach(icon => {
+                icon.classList.remove('active');
+            });
+            document.querySelector(`[data-tool="${tool}"]`).classList.add('active');
+
+            // Update tool interface
+            updateSelectedToolHeader();
+            updateToolOptions();
+
+            // Hide platform selection and show tool interface
+            document.getElementById('platformSelection').style.display = 'none';
+            document.getElementById('toolInterface').classList.add('active');
+
+            // Reset any uploaded files when changing tool
+            resetForm();
+        }
+
+        function goBackToTools() {
+            // Hide tool interface and show platform selection
+            document.getElementById('toolInterface').classList.remove('active');
+            document.getElementById('platformSelection').style.display = 'grid';
+            resetForm();
+        }
+
+        function updateSelectedToolHeader() {
+            const tool = toolInfo[selectedTool];
+            document.getElementById('selectedToolIcon').innerHTML = `<i class="${tool.icon}"></i>`;
+            document.getElementById('selectedToolName').textContent = tool.name;
+            document.getElementById('selectedToolDimensions').textContent = tool.dimensions;
+            document.getElementById('processBtnText').textContent = tool.btnText;
+        }
+
+        function updateToolOptions() {
+            // Hide all options first
+            document.querySelectorAll('#optionsSection > div').forEach(option => {
+                option.style.display = 'none';
+            });
+
+            // Show selected tool options
+            document.getElementById(`${selectedTool}Options`).style.display = 'block';
+        }
+
+        function setupFileInput() {
+            const fileInput = document.getElementById('fileInput');
+            fileInput.addEventListener('change', function(e) {
+                handleFiles(this.files);
+            });
+        }
+
+        function setupDragAndDrop() {
+            const uploadZone = document.getElementById('uploadZone');
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadZone.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadZone.addEventListener(eventName, () => {
+                    uploadZone.classList.add('drag-over');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadZone.addEventListener(eventName, () => {
+                    uploadZone.classList.remove('drag-over');
+                }, false);
+            });
+
+            uploadZone.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles(files);
+            }, false);
+        }
+
+        function handleFiles(files) {
+            if (files.length === 0) return;
+
+            if (files.length > 1) {
+                showAlert('Please upload only one image at a time', 'error');
+                return;
+            }
+
+            const file = files[0];
+
+            if (!file.type.startsWith('image/')) {
+                showAlert('Please upload an image file', 'error');
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                showAlert('File size must be under 10MB', 'error');
+                return;
+            }
+
+            uploadedFiles = [file];
+            displayPreviews();
+
+            // Show options section
+            document.getElementById('optionsSection').classList.add('active');
+            document.getElementById('processBtn').disabled = false;
+
+            showAlert('Image ready to process', 'success');
+        }
+
+        function displayPreviews() {
+            const previewGrid = document.getElementById('previewGrid');
+            previewGrid.innerHTML = '';
+
+            uploadedFiles.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    div.innerHTML = `
+                        <img src="${e.target.result}" alt="${file.name}">
+                        <button class="remove-btn" onclick="removeFile(${index})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    previewGrid.appendChild(div);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeFile(index) {
+            uploadedFiles.splice(index, 1);
+            displayPreviews();
+
+            if (uploadedFiles.length === 0) {
+                document.getElementById('optionsSection').classList.remove('active');
+                document.getElementById('processBtn').disabled = true;
+            } else {
+                showAlert(`${uploadedFiles.length} image(s) remaining`, 'info');
+            }
+        }
+
+        async function processImage() {
+            if (uploadedFiles.length === 0) {
+                showAlert('Please upload an image first', 'error');
+                return;
+            }
+
+            document.getElementById('loadingOverlay').classList.add('active');
+
+            const formData = new FormData();
+            formData.append('image', uploadedFiles[0]);
+            formData.append('tool_type', selectedTool);
+
+            // Add tool-specific data
+            if (selectedTool === 'cover') {
+                formData.append('show_safe_zones', document.getElementById('showSafeZones').checked);
+                formData.append('optimize_mobile', document.getElementById('optimizeMobile').checked);
+                formData.append('add_text', document.getElementById('addCoverText').checked);
+                formData.append('text_content', document.getElementById('coverTextContent')?.value || '');
+                formData.append('text_position', document.getElementById('coverTextPosition')?.value || 'center');
+            } else if (selectedTool === 'profile') {
+                formData.append('enable_face_detection', document.getElementById('enableFaceDetection').checked);
+            } else if (selectedTool === 'event') {
+                formData.append('event_title', document.getElementById('eventTitle').value);
+                formData.append('event_date', document.getElementById('eventDate').value);
+                formData.append('event_location', document.getElementById('eventLocation').value);
+            } else if (selectedTool === 'business') {
+                formData.append('add_logo_overlay', document.getElementById('addLogoOverlay').checked);
+            }
+
+            try {
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    progress += 10;
+                    if (progress <= 90) {
+                        document.getElementById('progressFill').style.width = progress + '%';
+                    }
+                }, 200);
+
+                const response = await fetch(toolInfo[selectedTool].endpoint, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                clearInterval(progressInterval);
+                document.getElementById('progressFill').style.width = '100%';
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || 'Processing failed');
+                }
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+
+                const contentDisposition = response.headers.get('Content-Disposition');
+                const filename = contentDisposition
+                    ? contentDisposition.split('filename=')[1].replace(/"/g, '')
+                    : `facebook_${selectedTool}.jpg`;
+
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+
+                showAlert(`${toolInfo[selectedTool].name} created successfully!`, 'success');
+
+                setTimeout(() => {
+                    resetForm();
+                }, 2000);
+
+            } catch (error) {
+                showAlert(error.message || 'Processing failed. Please try again.', 'error');
+            } finally {
+                document.getElementById('loadingOverlay').classList.remove('active');
+                document.getElementById('progressFill').style.width = '0%';
+            }
+        }
+
+        function resetForm() {
+            uploadedFiles = [];
+            document.getElementById('previewGrid').innerHTML = '';
+            document.getElementById('optionsSection').classList.remove('active');
+            document.getElementById('processBtn').disabled = true;
+            document.getElementById('fileInput').value = '';
+        }
+
+        function showAlert(message, type) {
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+
+            const uploadZone = document.querySelector('.upload-zone');
+            uploadZone.parentNode.insertBefore(alert, uploadZone);
+
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 300);
+            }, 5000);
+        }
+    </script>
+{% endblock %}

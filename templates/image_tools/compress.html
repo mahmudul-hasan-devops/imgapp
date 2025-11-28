@@ -1,0 +1,1948 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Free Image Compressor - Reduce File Size Without Losing Quality{% endblock %}
+
+{% block meta_description %}Compress JPG, PNG, WebP & GIF images online for free. Reduce file size by up to 80% while preserving quality. No registration, instant results, secure processing.{% endblock %}
+
+{% block og_title %}Free Image Compressor - Reduce File Size Without Losing Quality{% endblock %}
+{% block og_description %}Compress images online for free. Reduce file sizes by up to 80% while maintaining quality. Perfect for websites, emails, and social media.{% endblock %}
+
+{% block twitter_title %}Free Image Compressor - Reduce File Size Without Losing Quality{% endblock %}
+{% block twitter_description %}Compress images online for free. Reduce file sizes by up to 80% while maintaining quality. Perfect for websites, emails, and social media.{% endblock %}
+
+{% block content %}
+    <!-- CSRF Token for JavaScript -->
+    {% csrf_token %}
+
+    <div class="container mx-auto px-4 lg:px-6 py-8 animate-fade-in">
+        <!-- Hero Header -->
+        <div class="text-center mb-10">
+            <div class="w-20 h-20 bg-gradient-to-r from-primary-500 to-primary-600 rounded-2xl shadow-lg flex items-center justify-center mx-auto mb-6 animate-bounce-subtle">
+                <i class="fas fa-compress-alt text-white text-3xl"></i>
+            </div>
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                Image <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-primary-700 dark:from-primary-400 dark:to-primary-600">Compressor</span>
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Reduce image file sizes without sacrificing quality. Perfect for websites, emails, and social media.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+                <div class="bg-gray-100 dark:bg-gray-800 rounded-full px-4 py-1 text-sm flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                    <span>Free & Unlimited</span>
+                </div>
+                <div class="bg-gray-100 dark:bg-gray-800 rounded-full px-4 py-1 text-sm flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                    <span>Private & Secure</span>
+                </div>
+                <div class="bg-gray-100 dark:bg-gray-800 rounded-full px-4 py-1 text-sm flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                    <span>No Registration</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Tool Section -->
+        <div class="max-w-4xl mx-auto">
+            <div class="card p-0 overflow-hidden bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700">
+                <!-- Steps Indicator -->
+                <div class="border-b border-gray-200 dark:border-gray-700">
+                    <div class="flex justify-between px-6 pt-6 pb-4">
+                        <div class="flex items-center">
+                            <div id="step1Circle" class="w-8 h-8 rounded-full bg-primary-500 text-white flex items-center justify-center mr-3">
+                                <i class="fas fa-file-upload"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900 dark:text-gray-100">Upload</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Select images</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-center justify-center flex-1 px-12">
+                            <div id="progressBar" class="h-1 w-full bg-gray-200 dark:bg-gray-700 rounded-full">
+                                <div id="progressIndicator" class="h-1 bg-primary-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div id="step2Circle" class="w-8 h-8 rounded-full bg-gray-300 dark:bg-gray-600 text-gray-600 dark:text-gray-400 flex items-center justify-center mr-3">
+                                <i class="fas fa-sliders-h"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-400 dark:text-gray-500">Configure</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Set options</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-center justify-center flex-1 px-12">
+                            <div class="h-1 w-full bg-gray-200 dark:bg-gray-700 rounded-full">
+                                <div class="h-1 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div id="step3Circle" class="w-8 h-8 rounded-full bg-gray-300 dark:bg-gray-600 text-gray-600 dark:text-gray-400 flex items-center justify-center mr-3">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-400 dark:text-gray-500">Download</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Save results</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Area -->
+                <div id="uploadArea" class="p-8">
+                    <div class="dropzone relative text-center py-16 px-6 cursor-pointer border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300">
+                        <input type="file" id="imageInput" class="hidden" accept="image/*" multiple>
+                        <div class="relative z-10">
+                            <div class="mb-6">
+                                <i class="fas fa-cloud-upload-alt text-5xl text-primary-500 mb-4"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">
+                                Drop your images here
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-6">
+                                or <span class="text-primary-500 font-medium">browse</span> from your device
+                            </p>
+                            <button onclick="document.getElementById('imageInput').click()" class="btn-primary">
+                                <i class="fas fa-plus mr-2"></i>
+                                Select Images
+                            </button>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-6">
+                                Supports JPG, PNG, WebP, GIF • Max 20MB per file
+                            </p>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary-500/5 to-transparent rounded-xl"></div>
+                    </div>
+
+                    <!-- Format Icons -->
+                    <div class="flex justify-center mt-8 gap-8">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="font-bold text-blue-600 dark:text-blue-400">JPG</span>
+                            </div>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">JPEG/JPG</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="font-bold text-green-600 dark:text-green-400">PNG</span>
+                            </div>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">PNG</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="font-bold text-purple-600 dark:text-purple-400">WebP</span>
+                            </div>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">WebP</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="font-bold text-yellow-600 dark:text-yellow-400">GIF</span>
+                            </div>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">GIF</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batch Processing Info -->
+                <div id="batchInfo" class="hidden px-8 pb-6">
+                    <div class="flex items-start p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-100 dark:border-blue-800">
+                        <div class="flex-shrink-0 pt-0.5">
+                            <i class="fas fa-info-circle text-blue-500 text-lg"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="font-medium text-blue-800 dark:text-blue-300">Batch Processing Mode</h4>
+                            <p class="text-sm text-blue-700 dark:text-blue-400 mt-1">
+                                <span id="batchCount">0</span> images selected. The same settings will be applied to all images.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Panel -->
+                <div id="settingsPanel" class="hidden px-8 pb-8">
+                    <div class="mb-8">
+                        <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                            <i class="fas fa-sliders-h mr-2 text-primary-500"></i>
+                            Compression Settings
+                        </h4>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <div class="mb-6">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                            Quality Level
+                                        </label>
+                                        <span id="qualityValue" class="text-lg font-bold text-primary-500">80%</span>
+                                    </div>
+                                    <input type="range" id="qualitySlider" min="10" max="100" value="80"
+                                           class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer slider">
+                                    <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-2">
+                                        <span>Smaller File</span>
+                                        <span>Better Quality</span>
+                                    </div>
+                                    <div class="mt-2 text-xs text-gray-500 dark:text-gray-400 flex items-center">
+                                        <i class="fas fa-info-circle mr-1"></i>
+                                        <span id="qualityDescription">Balanced compression</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                        Output Format
+                                    </label>
+                                    <div class="relative">
+                                        <select id="outputFormat" class="form-select w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 pr-10 text-base focus:outline-none focus:ring-2 focus:ring-primary-500 py-3">
+                                            <option value="auto">Auto (Keep Original Format)</option>
+                                            <option value="jpg">Convert to JPG</option>
+                                            <option value="png">Convert to PNG</option>
+                                            <option value="webp">Convert to WebP (Recommended)</option>
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                            <i class="fas fa-chevron-down text-gray-400"></i>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 text-xs text-gray-500 dark:text-gray-400 flex items-center">
+                                        <i class="fas fa-lightbulb text-yellow-500 mr-1"></i>
+                                        <span>WebP offers best compression for modern browsers</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <!-- Advanced Settings Toggle -->
+                                <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-900/50 mb-6">
+                                    <button id="advancedToggle" class="flex justify-between items-center w-full text-left focus:outline-none">
+                                    <span class="font-medium text-gray-800 dark:text-gray-200 flex items-center">
+                                        <i class="fas fa-cog mr-2 text-primary-500"></i>
+                                        Advanced Options
+                                    </span>
+                                        <i id="advancedIcon" class="fas fa-chevron-right text-gray-500 transition-transform"></i>
+                                    </button>
+
+                                    <div id="advancedSettings" class="hidden mt-4 space-y-5 pt-4 border-t border-gray-200 dark:border-gray-700">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                                Resize Image
+                                            </label>
+                                            <div class="flex items-center">
+                                                <label class="inline-flex items-center cursor-pointer">
+                                                    <input type="checkbox" id="resizeToggle" class="sr-only peer">
+                                                    <div class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary-500"></div>
+                                                    <span class="ml-3 text-sm font-medium text-gray-900 dark:text-gray-300">Enable resizing</span>
+                                                </label>
+                                            </div>
+
+                                            <div id="resizeOptions" class="hidden mt-3 space-y-3 bg-white dark:bg-gray-800 p-3 rounded-lg border border-gray-200 dark:border-gray-700">
+                                                <div class="grid grid-cols-2 gap-4">
+                                                    <div>
+                                                        <label class="text-sm text-gray-600 dark:text-gray-400 mb-1 block">Width (px):</label>
+                                                        <input type="number" id="resizeWidth" placeholder="Auto"
+                                                               class="form-input w-full py-2 px-3 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 focus:ring-2 focus:ring-primary-500">
+                                                    </div>
+                                                    <div>
+                                                        <label class="text-sm text-gray-600 dark:text-gray-400 mb-1 block">Height (px):</label>
+                                                        <input type="number" id="resizeHeight" placeholder="Auto"
+                                                               class="form-input w-full py-2 px-3 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 focus:ring-2 focus:ring-primary-500">
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <label class="inline-flex items-center cursor-pointer">
+                                                        <input type="checkbox" id="maintainAspectRatio" checked class="sr-only peer">
+                                                        <div class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary-500"></div>
+                                                        <span class="ml-3 text-sm font-medium text-gray-900 dark:text-gray-300">Maintain aspect ratio</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                                Optimization Level
+                                            </label>
+                                            <select id="optimizationLevel" class="form-select w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 py-2">
+                                                <option value="standard">Standard</option>
+                                                <option value="aggressive">Aggressive</option>
+                                                <option value="maximum">Maximum</option>
+                                            </select>
+                                            <div class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                                                Higher levels may take longer but produce smaller files
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                                Metadata Handling
+                                            </label>
+                                            <select id="metadataHandling" class="form-select w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 py-2">
+                                                <option value="keep-essential">Keep Essential Metadata Only</option>
+                                                <option value="keep-all">Keep All Metadata</option>
+                                                <option value="remove-all">Remove All Metadata</option>
+                                            </select>
+                                            <div class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                                                Removing metadata can further reduce file size
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col space-y-3">
+                                    <button id="compressBtn" class="text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 py-4 flex items-center justify-center">
+                                        <i class="fas fa-compress-alt mr-2"></i>
+                                        <span class="font-medium">Compress Image</span>
+                                    </button>
+                                    <button id="cancelBtn" class="btn-secondary bg-transparent border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300">
+                                        <i class="fas fa-arrow-left mr-2"></i>
+                                        <span>Select Different Images</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Section -->
+                <div id="loadingSection" class="hidden px-8 py-12">
+                    <div class="flex flex-col items-center justify-center">
+                        <div class="relative mb-8">
+                            <div class="w-24 h-24 rounded-full border-b-2 border-t-2 border-primary-500 animate-spin"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <i class="fas fa-image text-primary-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">Compressing Images</h4>
+                        <p id="loadingProgress" class="text-gray-600 dark:text-gray-400 mb-4">This may take a few moments</p>
+                        <div class="w-full max-w-md bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+                            <div id="loadingProgressBar" class="bg-primary-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div class="mt-6 text-sm text-gray-500 dark:text-gray-400 flex items-center">
+                            <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                            <span>We're optimizing your images using advanced algorithms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Section -->
+                <div id="previewSection" class="hidden">
+                    <!-- Single Image Preview -->
+                    <div id="singlePreview" class="px-8 py-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-check-circle text-green-500 mr-2 text-xl"></i>
+                            <h4 class="text-xl font-semibold text-gray-900 dark:text-gray-100">Compression Complete!</h4>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                            <!-- Original Image -->
+                            <div class="bg-white dark:bg-gray-900 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                                <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                                    <h5 class="font-medium text-gray-900 dark:text-gray-100">Original</h5>
+                                </div>
+                                <div class="p-4">
+                                    <div class="relative bg-gray-100 dark:bg-gray-800 rounded-lg mb-4 flex items-center justify-center">
+                                        <img id="originalPreview" class="max-w-full h-48 object-contain" alt="Original Image" src="">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div class="bg-gray-50 dark:bg-gray-800 p-2 rounded-md">
+                                            <span class="text-gray-500 dark:text-gray-400">Size:</span>
+                                            <span id="originalSize" class="font-medium text-gray-900 dark:text-gray-100 ml-1 font-mono">-</span>
+                                        </div>
+                                        <div class="bg-gray-50 dark:bg-gray-800 p-2 rounded-md">
+                                            <span class="text-gray-500 dark:text-gray-400">Format:</span>
+                                            <span id="originalFormat" class="font-medium text-gray-900 dark:text-gray-100 ml-1 font-mono">-</span>
+                                        </div>
+                                        <div class="bg-gray-50 dark:bg-gray-800 p-2 rounded-md col-span-2">
+                                            <span class="text-gray-500 dark:text-gray-400">Dimensions:</span>
+                                            <span id="originalDimensions" class="font-medium text-gray-900 dark:text-gray-100 ml-1 font-mono">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Compressed Image -->
+                            <div class="bg-white dark:bg-gray-900 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                                <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                                    <h5 class="font-medium text-gray-900 dark:text-gray-100">Compressed</h5>
+                                </div>
+                                <div class="p-4">
+                                    <div class="relative bg-gray-100 dark:bg-gray-800 rounded-lg mb-4 flex items-center justify-center">
+                                        <img id="compressedPreview" class="max-w-full h-48 object-contain" alt="Compressed Image" src="">
+                                        <div id="compressionBadge" class="hidden absolute top-2 right-2 bg-green-500 text-white text-xs px-3 py-1 rounded-full flex items-center">
+                                            <i class="fas fa-bolt mr-1"></i>
+                                            <span id="compressionPercent">-</span>% smaller
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4 text-sm mb-4">
+                                        <div class="bg-gray-50 dark:bg-gray-800 p-2 rounded-md">
+                                            <span class="text-gray-500 dark:text-gray-400">Size:</span>
+                                            <span id="compressedSize" class="font-medium text-gray-900 dark:text-gray-100 ml-1 font-mono">-</span>
+                                        </div>
+                                        <div class="bg-green-50 dark:bg-green-900/20 p-2 rounded-md">
+                                            <span class="text-green-600 dark:text-green-400">Saved:</span>
+                                            <span id="savedSize" class="font-medium text-green-600 dark:text-green-400 ml-1 font-mono">-</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col space-y-3">
+                                        <button id="downloadBtn" class="text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 w-full py-3 flex items-center justify-center" disabled>
+                                            <i class="fas fa-download mr-2"></i>
+                                            <span>Download Compressed</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-4">
+                            <button id="newImageBtn" class="btn-secondary flex-1 flex items-center justify-center">
+                                <i class="fas fa-redo mr-2"></i>
+                                <span>Compress Another Image</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Batch Results -->
+                    <div id="batchResultsContainer" class="hidden px-8 py-6">
+                        <div class="flex items-center mb-6">
+                            <i class="fas fa-check-circle text-green-500 mr-2 text-xl"></i>
+                            <h4 class="text-xl font-semibold text-gray-900 dark:text-gray-100">Batch Compression Complete!</h4>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-900 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden mb-6">
+                            <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                                <h5 class="font-medium text-gray-900 dark:text-gray-100">Results</h5>
+                                <button id="downloadAllBtn" class="btn-primary btn-sm">
+                                    <i class="fas fa-download mr-1"></i>
+                                    <span>Download All (.zip)</span>
+                                </button>
+                            </div>
+                            <div class="p-0">
+                                <div class="overflow-x-auto max-h-96">
+                                    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                                        <thead class="bg-gray-50 dark:bg-gray-800">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                                File
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                                Original Size
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                                Compressed Size
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                                Savings
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                                Action
+                                            </th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="batchResultsTable" class="bg-white divide-y divide-gray-200 dark:bg-gray-900 dark:divide-gray-700">
+                                        <!-- Results will be added here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-4">
+                            <button id="newImageBtn" class="btn-secondary flex-1 flex items-center justify-center">
+                                <i class="fas fa-redo mr-2"></i>
+                                <span>Compress More Images</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Dashboard -->
+                <div id="analyticsDashboard" class="hidden px-8 py-6 border-t border-gray-200 dark:border-gray-700">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                        <i class="fas fa-chart-pie text-primary-500 mr-2"></i>
+                        Compression Analytics
+                    </h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-white dark:bg-gray-900 rounded-lg p-4 shadow-sm border border-gray-200 dark:border-gray-700 flex flex-col items-center">
+                            <div class="text-3xl font-bold text-green-500 mb-1">
+                                <span id="totalSavedPercent">0</span>%
+                            </div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Reduction</div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-900 rounded-lg p-4 shadow-sm border border-gray-200 dark:border-gray-700 flex flex-col items-center">
+                            <div class="text-3xl font-bold text-blue-500 mb-1">
+                                <span id="totalSavedSize">0 KB</span>
+                            </div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Total Saved</div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-900 rounded-lg p-4 shadow-sm border border-gray-200 dark:border-gray-700 flex flex-col items-center">
+                            <div class="text-3xl font-bold text-purple-500 mb-1">
+                                <span id="totalFiles">0</span>
+                            </div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Files Processed</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-900 rounded-lg p-4 shadow-sm border border-gray-200 dark:border-gray-700">
+                        <canvas id="compressionChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-8 text-center">Why Use Our Image Compressor?</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="card p-6 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-tachometer-alt text-2xl text-green-500"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-gray-100 mb-3">Lightning Fast</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Advanced algorithms process your images in seconds, saving you valuable time.</p>
+                    </div>
+
+                    <div class="card p-6 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-2xl text-blue-500"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-gray-100 mb-3">100% Secure</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Your files are processed locally and never stored. All compression is done with complete privacy.</p>
+                    </div>
+
+                    <div class="card p-6 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="w-16 h-16 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-image text-2xl text-purple-500"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-gray-100 mb-3">Quality Preserved</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Smart compression balances size reduction with visual quality for optimal results.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works Section -->
+            <div class="mt-16 bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-8 text-center">How It Works</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="relative">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-primary-500 text-white flex items-center justify-center text-xl font-bold">1</div>
+                            <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 ml-3">Upload Images</h4>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-2">Select one or multiple images from your device. We support JPG, PNG, WebP, and GIF formats.</p>
+                        <div class="hidden md:block absolute top-10 right-0 w-1/3 h-0.5 bg-primary-500"></div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-primary-500 text-white flex items-center justify-center text-xl font-bold">2</div>
+                            <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 ml-3">Configure Settings</h4>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-2">Choose your desired quality level, format, and optimization options to meet your specific needs.</p>
+                        <div class="hidden md:block absolute top-10 right-0 w-1/3 h-0.5 bg-primary-500"></div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-primary-500 text-white flex items-center justify-center text-xl font-bold">3</div>
+                            <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 ml-3">Download Results</h4>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-2">Get your compressed images instantly. Download individually or as a batch in a convenient ZIP file.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-900 p-4 rounded-lg border border-gray-200 dark:border-gray-700 mt-8 flex items-center">
+                    <div class="text-primary-500 mr-4">
+                        <i class="fas fa-lightbulb text-xl"></i>
+                    </div>
+                    <p class="text-sm text-gray-700 dark:text-gray-300">
+                        <span class="font-medium">Pro Tip:</span> For website images, use WebP format with 75% quality for the best balance between size and visual quality.
+                    </p>
+                </div>
+            </div>
+
+
+    <!-- Advanced SEO Content Section -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
+        <div class="container mx-auto px-4 lg:px-6">
+            <article class="max-w-6xl mx-auto">
+
+                <!-- Article Header -->
+                <header class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+                        Complete Guide to Image Compression: Reduce File Size Without Losing Quality
+                    </h1>
+                    <div class="flex flex-wrap justify-center items-center gap-6 text-gray-600 dark:text-gray-300 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-primary-500 mr-2"></i>
+                            <span>Last updated: {% now "F j, Y" %}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-reader text-primary-500 mr-2"></i>
+                            <span>15 min read</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-chart-line text-primary-500 mr-2"></i>
+                            <span>Advanced Level</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Introduction -->
+                <div class="prose prose-lg dark:prose-invert max-w-none mb-16">
+                    <p class="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                        In today's digital landscape, <strong>image compression</strong> has become essential for website performance, user experience, and SEO rankings. Our free online image compressor at <strong>ConvertsHub</strong> helps you reduce file sizes by up to 80% while maintaining excellent visual quality.
+                    </p>
+
+                    <div class="bg-primary-50 dark:bg-primary-900/20 border-l-4 border-primary-500 p-6 rounded-r-xl mb-8">
+                        <p class="text-primary-800 dark:text-primary-200 font-medium">
+                            <i class="fas fa-bolt text-primary-500 mr-2"></i>
+                            <strong>Quick Fact:</strong> Websites with optimized images load <strong>2x faster</strong> and can improve conversion rates by up to <strong>40%</strong> through better user experience.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Why Image Compression Matters -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Why Image Compression is Crucial for Your Online Success
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                                <strong>Image compression</strong> isn't just about saving storage space—it's about creating faster, more efficient websites that rank higher in search engines and provide better user experiences.
+                            </p>
+
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Improved Page Speed</strong> - Faster loading times reduce bounce rates</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Better SEO Rankings</strong> - Google prioritizes fast-loading websites</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Reduced Bandwidth Costs</strong> - Save on hosting and data transfer</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Enhanced User Experience</strong> - Visitors stay longer on fast websites</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Impact of Image Optimization</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Page Load Time</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">With uncompressed images</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-sm font-medium">4.2s</span>
+                                </div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Page Load Time</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">With optimized images</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm font-medium">1.8s</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                                <p class="text-blue-800 dark:text-blue-200 text-sm">
+                                    <strong>Performance Boost:</strong> Proper image compression can improve <strong>Core Web Vitals</strong> scores by 60-80%.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Types of Compression -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Understanding Different Types of Image Compression
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8">
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-8">
+                            There are two main types of image compression, each with its own advantages and use cases. Understanding these will help you choose the right approach for your needs.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-archive text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Lossless Compression</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-4">Reduces file size without losing any image data. Perfect quality preservation.</p>
+                                <div class="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg">
+                                    <p class="text-green-800 dark:text-green-200 text-sm">
+                                        <strong>Best for:</strong> Logos, technical drawings, medical imaging
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-compress-alt text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Lossy Compression</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-4">Significantly reduces file size by removing some image data. Smart quality balance.</p>
+                                <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
+                                    <p class="text-blue-800 dark:text-blue-200 text-sm">
+                                        <strong>Best for:</strong> Photographs, web images, social media
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- File Formats Guide -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Complete Guide to Image File Formats
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-600 dark:text-gray-300">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                                <tr>
+                                    <th class="px-6 py-3">Format</th>
+                                    <th class="px-6 py-3">Compression</th>
+                                    <th class="px-6 py-3">Best Use Cases</th>
+                                    <th class="px-6 py-3">Browser Support</th>
+                                    <th class="px-6 py-3">File Size</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">JPEG/JPG</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-xs">Lossy</span>
+                                    </td>
+                                    <td class="px-6 py-4">Photographs, complex images</td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-green-600 dark:text-green-400">Universal</span>
+                                    </td>
+                                    <td class="px-6 py-4">Small</td>
+                                </tr>
+                                <tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">PNG</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-xs">Lossless</span>
+                                    </td>
+                                    <td class="px-6 py-4">Logos, graphics with transparency</td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-green-600 dark:text-green-400">Universal</span>
+                                    </td>
+                                    <td class="px-6 py-4">Large</td>
+                                </tr>
+                                <tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">WebP</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-xs">Both</span>
+                                    </td>
+                                    <td class="px-6 py-4">Modern web applications</td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-green-600 dark:text-green-400">Modern</span>
+                                    </td>
+                                    <td class="px-6 py-4">Smallest</td>
+                                </tr>
+                                <tr class="bg-white dark:bg-gray-800">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">GIF</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 rounded-full text-xs">Lossless</span>
+                                    </td>
+                                    <td class="px-6 py-4">Simple animations, graphics</td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-green-600 dark:text-green-400">Universal</span>
+                                    </td>
+                                    <td class="px-6 py-4">Variable</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                            <p class="text-yellow-800 dark:text-yellow-200 text-sm">
+                                <strong>Recommendation:</strong> Use <strong>WebP format</strong> for modern websites as it provides 25-35% better compression than JPEG while supporting transparency like PNG.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Best Practices -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Image Compression Best Practices for 2025
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">✅ Do's</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Choose the Right Format</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Select format based on image content and use case</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Use Progressive JPEGs</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Better perceived performance for large images</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Implement Responsive Images</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Serve different sizes for different devices</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">❌ Don'ts</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Don't Over-Compress</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Balance file size with acceptable quality</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Avoid Upscaling</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Never increase image dimensions artificially</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Don't Ignore Metadata</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Remove unnecessary EXIF data to save space</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEO Impact -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        How Image Compression Impacts SEO Rankings
+                    </h2>
+
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl p-8 text-white">
+                        <h3 class="text-2xl font-semibold mb-6">Core Web Vitals & Image Optimization</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3">🚀 Largest Contentful Paint (LCP)</h4>
+                                <ul class="text-sm space-y-2 text-blue-100">
+                                    <li>Optimized images load faster</li>
+                                    <li>Improves LCP scores significantly</li>
+                                    <li>Direct ranking factor for Google</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3">⚡ Cumulative Layout Shift (CLS)</h4>
+                                <ul class="text-sm space-y-2 text-blue-100">
+                                    <li>Properly sized images prevent layout shifts</li>
+                                    <li>Specify width and height attributes</li>
+                                    <li>Use modern formats like WebP</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3">📱 First Input Delay (FID)</h4>
+                                <ul class="text-sm space-y-2 text-blue-100">
+                                    <li>Smaller images reduce main thread blocking</li>
+                                    <li>Faster JavaScript execution</li>
+                                    <li>Better overall user interaction</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">SEO Benefits of Image Compression</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-arrow-up text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Higher Search Rankings</strong> - Google rewards fast websites</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-users text-blue-500 mt-1 mr-3"></i>
+                                        <span><strong>Lower Bounce Rates</strong> - Visitors stay longer on fast sites</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-mobile-alt text-purple-500 mt-1 mr-3"></i>
+                                        <span><strong>Better Mobile Experience</strong> - Crucial for mobile-first indexing</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-chart-line text-orange-500 mt-1 mr-3"></i>
+                                        <span><strong>Improved Conversion Rates</strong> - Faster sites convert better</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-cloud text-cyan-500 mt-1 mr-3"></i>
+                                        <span><strong>Reduced Bandwidth Usage</strong> - Lower hosting costs</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-search text-red-500 mt-1 mr-3"></i>
+                                        <span><strong>Image SEO Benefits</strong> - Faster loading images get better engagement</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Technical Specifications -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Technical Specifications & Compression Ratios
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Compression Performance</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">JPEG Quality 80%</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">60-70% smaller</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">PNG Optimization</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">40-60% smaller</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">WebP Conversion</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">25-35% smaller than JPEG</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3">
+                                    <span class="text-gray-600 dark:text-gray-300">GIF Optimization</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">30-50% smaller</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Quality vs File Size</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Quality 90-100%</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">10-30%</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 25%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Quality 70-89%</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">40-60%</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-blue-500 h-2 rounded-full" style="width: 50%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Quality 50-69%</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">60-75%</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-yellow-500 h-2 rounded-full" style="width: 70%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Quality 30-49%</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">70-85%</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-red-500 h-2 rounded-full" style="width: 80%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Use Cases -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Real-World Applications & Use Cases
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-globe text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Website Optimization</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Improve loading speed and Core Web Vitals for better SEO rankings</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-shopping-cart text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">E-commerce Stores</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Optimize product images for faster loading and better conversions</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-share-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Social Media</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Prepare images for faster uploads and better engagement</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-red-500 to-red-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-envelope text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Email Marketing</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Reduce image sizes for faster email loading and better deliverability</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+                        Frequently Asked Questions
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">How much can I reduce my image file size?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Compression rates vary based on image content and format. Typically, you can achieve 30-70% file size reduction while maintaining good visual quality. JPEG images can be reduced by 60-80%, PNGs by 40-70%, and WebP often provides 25-35% better compression than JPEG.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Will compression affect my image quality?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Our smart compression algorithms balance file size reduction with minimal quality loss. At quality settings above 80%, differences are usually imperceptible. You can preview compressed images before downloading to ensure they meet your quality standards.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Which image format should I choose?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">WebP provides the best compression for modern browsers. Use JPEG for photographs, PNG for images with transparency, and WebP for general web use. Our tool automatically recommends the optimal format based on your image content and intended use.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Is there a limit to how many images I can compress?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Our free tool allows you to compress up to 20 images simultaneously, with individual file sizes up to 20MB. There are no daily limits, so you can process as many images as you need for your projects.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">How does image compression affect SEO?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Optimized images significantly improve page loading speed, which is a direct ranking factor for Google. Faster loading times lead to better Core Web Vitals scores, lower bounce rates, and improved user experience—all of which positively impact SEO rankings.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Are my images secure during compression?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes! All image processing happens securely on our servers. Your files are automatically deleted after compression, and we never store your original or compressed images. All data transfers are protected with SSL encryption for complete security.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Final CTA -->
+                <div class="text-center bg-gradient-to-r from-primary-600 to-primary-700 rounded-2xl p-12 text-white">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Optimize Your Images?</h2>
+                    <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+                        Start using our free image compressor today and experience faster websites, better SEO rankings, and improved user experiences.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="document.getElementById('uploadArea').scrollIntoView({behavior: 'smooth'})" class="inline-flex items-center bg-white text-primary-600 font-bold py-4 px-8 rounded-xl hover:bg-gray-50 transition-all duration-300 text-lg">
+                            <i class="fas fa-compress-alt mr-3"></i>
+                            Compress Images Now
+                        </button>
+                        <a href="https://www.convertshub.com/tools" class="inline-flex items-center bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-xl hover:bg-white hover:text-primary-600 transition-all duration-300 text-lg">
+                            <i class="fas fa-tools mr-3"></i>
+                            Explore All Tools
+                        </a>
+                    </div>
+                    <p class="text-primary-100 text-sm mt-4">
+                        No registration required • 100% free • Process unlimited images
+                    </p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block scripts %}
+    <!-- Chart.js for analytics dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <!-- JSZip for batch downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
+
+    <script>
+        // Global variables
+        let originalFile = null;
+        let compressedBlob = null;
+        let batchFiles = [];
+        let batchResultsArray = []; // Renamed to avoid conflict with DOM element
+        let processingQueue = [];
+        let currentBatchIndex = 0;
+
+        // DOM elements
+        const uploadArea = document.getElementById('uploadArea');
+        const imageInput = document.getElementById('imageInput');
+        const batchInfo = document.getElementById('batchInfo');
+        const batchCount = document.getElementById('batchCount');
+        const settingsPanel = document.getElementById('settingsPanel');
+        const previewSection = document.getElementById('previewSection');
+        const singlePreview = document.getElementById('singlePreview');
+        const batchResultsContainer = document.getElementById('batchResultsContainer');
+        const loadingSection = document.getElementById('loadingSection');
+        const loadingProgress = document.getElementById('loadingProgress');
+        const loadingProgressBar = document.getElementById('loadingProgressBar');
+        const qualitySlider = document.getElementById('qualitySlider');
+        const qualityValue = document.getElementById('qualityValue');
+        const qualityDescription = document.getElementById('qualityDescription');
+        const outputFormat = document.getElementById('outputFormat');
+        const compressBtn = document.getElementById('compressBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const downloadAllBtn = document.getElementById('downloadAllBtn');
+        const newImageBtn = document.getElementById('newImageBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const advancedToggle = document.getElementById('advancedToggle');
+        const advancedIcon = document.getElementById('advancedIcon');
+        const advancedSettings = document.getElementById('advancedSettings');
+        const resizeToggle = document.getElementById('resizeToggle');
+        const resizeOptions = document.getElementById('resizeOptions');
+        const resizeWidth = document.getElementById('resizeWidth');
+        const resizeHeight = document.getElementById('resizeHeight');
+        const maintainAspectRatio = document.getElementById('maintainAspectRatio');
+        const optimizationLevel = document.getElementById('optimizationLevel');
+        const metadataHandling = document.getElementById('metadataHandling');
+        const analyticsDashboard = document.getElementById('analyticsDashboard');
+        const step1Circle = document.getElementById('step1Circle');
+        const step2Circle = document.getElementById('step2Circle');
+        const step3Circle = document.getElementById('step3Circle');
+        const progressIndicator = document.getElementById('progressIndicator');
+
+        // Initialize event listeners
+        function initializeEventListeners() {
+            uploadArea.addEventListener('dragover', handleDragOver);
+            uploadArea.addEventListener('drop', handleDrop);
+            uploadArea.addEventListener('dragleave', handleDragLeave);
+            uploadArea.addEventListener('click', () => imageInput.click());
+
+            imageInput.addEventListener('change', handleFileSelect);
+            qualitySlider.addEventListener('input', updateQualityValue);
+            compressBtn.addEventListener('click', startCompression);
+            newImageBtn.addEventListener('click', resetTool);
+            cancelBtn.addEventListener('click', resetTool);
+            advancedToggle.addEventListener('click', toggleAdvancedSettings);
+            resizeToggle.addEventListener('change', toggleResizeOptions);
+            downloadAllBtn.addEventListener('click', downloadAllCompressed);
+
+            // Initialize FAQ toggles
+            document.querySelectorAll('.faq-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const target = document.getElementById(this.getAttribute('data-target'));
+                    const icon = this.querySelector('i');
+
+                    if (target.classList.contains('hidden')) {
+                        target.classList.remove('hidden');
+                        icon.classList.add('rotate-180');
+                    } else {
+                        target.classList.add('hidden');
+                        icon.classList.remove('rotate-180');
+                    }
+                });
+            });
+        }
+
+        function toggleAdvancedSettings() {
+            if (advancedSettings.classList.contains('hidden')) {
+                advancedSettings.classList.remove('hidden');
+                advancedIcon.classList.add('fa-chevron-down');
+                advancedIcon.classList.remove('fa-chevron-right');
+            } else {
+                advancedSettings.classList.add('hidden');
+                advancedIcon.classList.add('fa-chevron-right');
+                advancedIcon.classList.remove('fa-chevron-down');
+            }
+        }
+
+        function toggleResizeOptions() {
+            resizeOptions.classList.toggle('hidden', !resizeToggle.checked);
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadArea.querySelector('.dropzone').classList.add('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadArea.querySelector('.dropzone').classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                processFiles(files);
+            }
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadArea.querySelector('.dropzone').classList.remove('dragover');
+        }
+
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                processFiles(files);
+            }
+        }
+
+        function processFiles(files) {
+            // Reset
+            batchFiles = [];
+            batchResultsArray = [];
+
+            // Filter image files and validate size
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+
+                // Check if it's an image file
+                if (!file.type.startsWith('image/')) {
+                    console.warn(`Skipping non-image file: ${file.name}`);
+                    continue;
+                }
+
+                // Check file size (20MB limit)
+                if (file.size >10 * 1024 * 1024) {
+                    console.warn(`Skipping oversized file: ${file.name}`);
+                    continue;
+                }
+
+                batchFiles.push(file);
+            }
+
+            if (batchFiles.length === 0) {
+                alert('Please select valid image files (less than 20MB each).');
+                return;
+            }
+
+            // Update progress indicators
+            progressIndicator.style.width = '33%';
+            step1Circle.classList.remove('bg-primary-500');
+            step1Circle.classList.add('bg-green-500');
+            step2Circle.classList.remove('bg-gray-300', 'text-gray-600');
+            step2Circle.classList.add('bg-primary-500', 'text-white');
+
+            // Handle batch or single file
+            if (batchFiles.length > 1) {
+                // Batch processing mode
+                originalFile = null;
+                batchCount.textContent = batchFiles.length;
+                batchInfo.classList.remove('hidden');
+                uploadArea.classList.add('hidden');
+                settingsPanel.classList.remove('hidden');
+                previewSection.classList.add('hidden');
+            } else {
+                // Single file mode
+                originalFile = batchFiles[0];
+                batchInfo.classList.add('hidden');
+                displayOriginalPreview(originalFile);
+                uploadArea.classList.add('hidden');
+                settingsPanel.classList.remove('hidden');
+                previewSection.classList.add('hidden');
+            }
+
+            // Reset compression results
+            compressedBlob = null;
+            downloadBtn.disabled = true;
+            document.getElementById('compressionBadge').classList.add('hidden');
+        }
+
+        function displayOriginalPreview(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    document.getElementById('originalPreview').src = e.target.result;
+                    document.getElementById('originalSize').textContent = formatFileSize(file.size);
+                    document.getElementById('originalDimensions').textContent = `${img.width} × ${img.height}`;
+                    document.getElementById('originalFormat').textContent = file.type.split('/')[1].toUpperCase();
+
+                    // Set resize input placeholders based on original dimensions
+                    resizeWidth.placeholder = img.width;
+                    resizeHeight.placeholder = img.height;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateQualityValue() {
+            const quality = parseInt(qualitySlider.value);
+            qualityValue.textContent = quality + '%';
+
+            // Update quality description
+            if (quality <= 30) {
+                qualityDescription.textContent = 'Maximum compression (lower quality)';
+            } else if (quality <= 60) {
+                qualityDescription.textContent = 'High compression';
+            } else if (quality <= 80) {
+                qualityDescription.textContent = 'Balanced compression (recommended)';
+            } else {
+                qualityDescription.textContent = 'Minimal compression (higher quality)';
+            }
+        }
+
+        function startCompression() {
+            // Update progress indicators
+            progressIndicator.style.width = '66%';
+            step2Circle.classList.remove('bg-primary-500');
+            step2Circle.classList.add('bg-green-500');
+            step3Circle.classList.remove('bg-gray-300', 'text-gray-600');
+            step3Circle.classList.add('bg-primary-500', 'text-white');
+
+            if (batchFiles.length > 1) {
+                // Prepare batch processing
+                processingQueue = [...batchFiles];
+                batchResultsArray = [];
+                currentBatchIndex = 0;
+
+                // Clear previous results
+                document.getElementById('batchResultsTable').innerHTML = '';
+
+                // Show loading
+                loadingSection.classList.remove('hidden');
+                settingsPanel.classList.add('hidden');
+
+                // Start batch processing
+                processBatchQueue();
+            } else if (originalFile) {
+                // Process single file
+                compressImage(originalFile);
+            } else {
+                alert('Please select an image to compress.');
+            }
+        }
+
+        function processBatchQueue() {
+            if (processingQueue.length === 0 || currentBatchIndex >= processingQueue.length) {
+                // Batch processing complete
+                finalizeBatchProcess();
+                return;
+            }
+
+            // Update progress
+            const progress = Math.round((currentBatchIndex / processingQueue.length) * 100);
+            loadingProgress.textContent = `Processing ${currentBatchIndex + 1} of ${processingQueue.length} (${progress}%)`;
+            loadingProgressBar.style.width = `${progress}%`;
+
+            // Process current file
+            compressImage(processingQueue[currentBatchIndex], true);
+        }
+
+        function finalizeBatchProcess() {
+            // Update progress indicators
+            progressIndicator.style.width = '100%';
+            step3Circle.classList.remove('bg-primary-500');
+            step3Circle.classList.add('bg-green-500');
+
+            // Hide loading
+            loadingSection.classList.add('hidden');
+
+            // Show batch results
+            previewSection.classList.remove('hidden');
+            singlePreview.classList.add('hidden');
+            batchResultsContainer.classList.remove('hidden');
+
+            // Show analytics
+            updateAnalytics();
+            analyticsDashboard.classList.remove('hidden');
+        }
+
+        function updateAnalytics() {
+            // Calculate total savings and percentages
+            let totalOriginalSize = 0;
+            let totalCompressedSize = 0;
+            let totalSaved = 0;
+
+            batchResultsArray.forEach(result => {
+                totalOriginalSize += result.originalSize;
+                totalCompressedSize += result.compressedSize;
+            });
+
+            totalSaved = totalOriginalSize - totalCompressedSize;
+            const avgSavedPercent = totalOriginalSize > 0 ?
+                Math.round((totalSaved / totalOriginalSize) * 100) : 0;
+
+            // Update analytics UI
+            document.getElementById('totalSavedPercent').textContent = avgSavedPercent;
+            document.getElementById('totalSavedSize').textContent = formatFileSize(totalSaved);
+            document.getElementById('totalFiles').textContent = batchResultsArray.length;
+
+            // Create compression chart
+            createCompressionChart();
+        }
+
+        function createCompressionChart() {
+            const canvas = document.getElementById('compressionChart');
+            const ctx = canvas.getContext('2d');
+
+            // Clear any existing chart
+            if (window.compressionChartInstance) {
+                window.compressionChartInstance.destroy();
+            }
+
+            // Prepare data
+            const labels = batchResultsArray.map(r => {
+                const name = r.fileName;
+                return name.length > 15 ? name.substring(0, 12) + '...' : name;
+            });
+
+            const originalSizes = batchResultsArray.map(r => r.originalSize / 1024); // KB
+            const compressedSizes = batchResultsArray.map(r => r.compressedSize / 1024); // KB
+
+            // Create chart
+            window.compressionChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Original Size (KB)',
+                            data: originalSizes,
+                            backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                            borderColor: 'rgb(54, 162, 235)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Compressed Size (KB)',
+                            data: compressedSizes,
+                            backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                            borderColor: 'rgb(75, 192, 192)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Compression Results'
+                        },
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Size (KB)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        async function compressImage(file, isBatch = false) {
+            if (!file) return;
+
+            if (!isBatch) {
+                loadingSection.classList.remove('hidden');
+                settingsPanel.classList.add('hidden');
+                previewSection.classList.add('hidden');
+            }
+
+            const formData = new FormData();
+            formData.append('image', file);
+            formData.append('quality', qualitySlider.value);
+
+            // Add advanced options
+            formData.append('output_format', outputFormat.value);
+            formData.append('optimization_level', optimizationLevel.value);
+            formData.append('metadata', metadataHandling.value);
+
+            // Handle resize options
+            if (resizeToggle.checked) {
+                formData.append('resize', 'true');
+                formData.append('width', resizeWidth.value || '0');
+                formData.append('height', resizeHeight.value || '0');
+                formData.append('maintain_ratio', maintainAspectRatio.checked ? 'true' : 'false');
+            }
+
+            try {
+                const response = await fetch(window.location.pathname, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': getCSRFToken()
+                    }
+                });
+
+                if (response.ok) {
+                    const compressedBlob = await response.blob();
+
+                    if (isBatch) {
+                        // Store batch result
+                        processCompletedBatchItem(file, compressedBlob);
+                    } else {
+                        // Single file result
+                        displayCompressedPreview(compressedBlob);
+                    }
+                } else {
+                    const errorData = await response.json().catch(() => ({ error: 'Unknown error occurred' }));
+
+                    if (isBatch) {
+                        console.error('Batch compression error for ' + file.name + ': ' + errorData.error);
+                        currentBatchIndex++;
+                        processBatchQueue();
+                    } else {
+                        alert('Error: ' + errorData.error);
+                        loadingSection.classList.add('hidden');
+                        settingsPanel.classList.remove('hidden');
+                    }
+                }
+            } catch (error) {
+                console.error('Compression error:', error);
+
+                if (isBatch) {
+                    currentBatchIndex++;
+                    processBatchQueue();
+                } else {
+                    alert('Error compressing image: ' + error.message);
+                    loadingSection.classList.add('hidden');
+                    settingsPanel.classList.remove('hidden');
+                }
+            }
+        }
+
+        function processCompletedBatchItem(originalFile, compressedBlob) {
+            // Create result object
+            const result = {
+                fileName: originalFile.name,
+                originalSize: originalFile.size,
+                compressedSize: compressedBlob.size,
+                originalFile: originalFile,
+                compressedBlob: compressedBlob
+            };
+
+            // Add to results array
+            batchResultsArray.push(result);
+
+            // Add to table
+            addBatchResultRow(result);
+
+            // Process next item
+            currentBatchIndex++;
+            processBatchQueue();
+        }
+
+        function addBatchResultRow(result) {
+            const table = document.getElementById('batchResultsTable');
+            const row = document.createElement('tr');
+
+            const savedBytes = result.originalSize - result.compressedSize;
+            const reduction = Math.round((savedBytes / result.originalSize) * 100);
+
+            row.innerHTML = `
+            <td class="px-6 py-4 whitespace-nowrap">
+                <div class="flex items-center">
+                    <span class="font-medium text-gray-900 dark:text-gray-100 truncate max-w-xs">
+                        ${escapeHtml(result.fileName)}
+                    </span>
+                </div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
+                ${formatFileSize(result.originalSize)}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
+                ${formatFileSize(result.compressedSize)}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+                <span class="text-green-600 dark:text-green-400 font-medium">
+                    ${reduction}% (${formatFileSize(savedBytes)})
+                </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm">
+                <button class="btn-primary btn-sm batch-download p-2 rounded-md" data-index="${batchResultsArray.length - 1}">
+                    <i class="fas fa-download"></i>
+                </button>
+            </td>
+        `;
+
+            // Add download event
+            const downloadBtn = row.querySelector('.batch-download');
+            downloadBtn.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-index'));
+                if (index >= 0 && index < batchResultsArray.length) {
+                    downloadCompressedBatch(batchResultsArray[index]);
+                }
+            });
+
+            table.appendChild(row);
+        }
+
+        function downloadCompressedBatch(result) {
+            const url = URL.createObjectURL(result.compressedBlob);
+            const a = document.createElement('a');
+            a.href = url;
+
+            // Preserve original extension or update based on compression
+            const originalName = result.fileName;
+            const nameWithoutExt = originalName.substring(0, originalName.lastIndexOf('.'));
+            const extension = originalName.substring(originalName.lastIndexOf('.'));
+
+            a.download = `compressed_${nameWithoutExt}${extension}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        async function downloadAllCompressed() {
+            if (batchResultsArray.length === 0) return;
+
+            try {
+                // Show loading
+                loadingProgress.textContent = 'Preparing ZIP file...';
+                loadingProgressBar.style.width = '0%';
+                loadingSection.classList.remove('hidden');
+
+                // Create zip
+                const zip = new JSZip();
+
+                // Add files to zip
+                for (let i = 0; i < batchResultsArray.length; i++) {
+                    const result = batchResultsArray[i];
+                    const originalName = result.fileName;
+                    const nameWithoutExt = originalName.substring(0, originalName.lastIndexOf('.'));
+                    const extension = originalName.substring(originalName.lastIndexOf('.'));
+
+                    zip.file(`compressed_${nameWithoutExt}${extension}`, result.compressedBlob);
+                }
+
+                // Generate zip file
+                const zipBlob = await zip.generateAsync({
+                    type: 'blob',
+                    compression: 'DEFLATE',
+                    compressionOptions: { level: 6 }
+                }, (metadata) => {
+                    loadingProgress.textContent = `Creating ZIP: ${Math.round(metadata.percent)}% complete`;
+                    loadingProgressBar.style.width = `${Math.round(metadata.percent)}%`;
+                });
+
+                // Download zip
+                const url = URL.createObjectURL(zipBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'compressed_images.zip';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+            } catch (error) {
+                console.error('Error creating ZIP:', error);
+                alert('Error creating ZIP file: ' + error.message);
+            } finally {
+                loadingSection.classList.add('hidden');
+            }
+        }
+
+        function displayCompressedPreview(compressedBlob) {
+            // Update progress indicators
+            progressIndicator.style.width = '100%';
+            step3Circle.classList.remove('bg-primary-500');
+            step3Circle.classList.add('bg-green-500');
+
+            const url = URL.createObjectURL(compressedBlob);
+            document.getElementById('compressedPreview').src = url;
+            document.getElementById('compressedSize').textContent = formatFileSize(compressedBlob.size);
+
+            const savedBytes = originalFile.size - compressedBlob.size;
+            const reduction = ((savedBytes) / originalFile.size * 100).toFixed(1);
+
+            document.getElementById('savedSize').textContent = formatFileSize(savedBytes);
+            document.getElementById('compressionPercent').textContent = reduction;
+            document.getElementById('compressionBadge').classList.remove('hidden');
+
+            downloadBtn.disabled = false;
+            downloadBtn.onclick = () => downloadCompressed(compressedBlob);
+
+            loadingSection.classList.add('hidden');
+            previewSection.classList.remove('hidden');
+            singlePreview.classList.remove('hidden');
+            batchResultsContainer.classList.add('hidden');
+
+            // Store compressed blob globally
+            compressedBlob = compressedBlob;
+
+            // Update analytics for single file
+            updateSingleFileAnalytics(originalFile.size, compressedBlob.size);
+        }
+
+        function updateSingleFileAnalytics(originalSize, compressedSize) {
+            const savedBytes = originalSize - compressedSize;
+            const reduction = Math.round((savedBytes / originalSize) * 100);
+
+            document.getElementById('totalSavedPercent').textContent = reduction;
+            document.getElementById('totalSavedSize').textContent = formatFileSize(savedBytes);
+            document.getElementById('totalFiles').textContent = '1';
+
+            analyticsDashboard.classList.remove('hidden');
+
+            // Create simple chart
+            const canvas = document.getElementById('compressionChart');
+            const ctx = canvas.getContext('2d');
+
+            // Clear any existing chart
+            if (window.compressionChartInstance) {
+                window.compressionChartInstance.destroy();
+            }
+
+            window.compressionChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['File Size'],
+                    datasets: [
+                        {
+                            label: 'Original Size (KB)',
+                            data: [originalSize / 1024], // KB
+                            backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                            borderColor: 'rgb(54, 162, 235)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Compressed Size (KB)',
+                            data: [compressedSize / 1024], // KB
+                            backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                            borderColor: 'rgb(75, 192, 192)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Compression Results'
+                        },
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Size (KB)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function downloadCompressed(blob) {
+            if (!blob || !originalFile) return;
+
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+
+            // Preserve original extension or use format from selection
+            const originalName = originalFile.name;
+            const nameWithoutExt = originalName.substring(0, originalName.lastIndexOf('.'));
+            let extension = originalName.substring(originalName.lastIndexOf('.'));
+
+            // If user selected a specific format, use that extension
+            if (outputFormat.value !== 'auto') {
+                extension = '.' + outputFormat.value;
+            }
+
+            a.download = `compressed_${nameWithoutExt}${extension}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function resetTool() {
+            // Reset all states
+            originalFile = null;
+            compressedBlob = null;
+            batchFiles = [];
+            batchResultsArray = [];
+            processingQueue = [];
+            currentBatchIndex = 0;
+
+            // Reset UI
+            uploadArea.classList.remove('hidden');
+            settingsPanel.classList.add('hidden');
+            previewSection.classList.add('hidden');
+            loadingSection.classList.add('hidden');
+            batchInfo.classList.add('hidden');
+            analyticsDashboard.classList.add('hidden');
+
+            // Reset progress indicators
+            progressIndicator.style.width = '0%';
+            step1Circle.classList.remove('bg-green-500');
+            step1Circle.classList.add('bg-primary-500');
+            step2Circle.classList.remove('bg-green-500', 'bg-primary-500', 'text-white');
+            step2Circle.classList.add('bg-gray-300', 'text-gray-600', 'dark:bg-gray-600', 'dark:text-gray-400');
+            step3Circle.classList.remove('bg-green-500', 'bg-primary-500', 'text-white');
+            step3Circle.classList.add('bg-gray-300', 'text-gray-600', 'dark:bg-gray-600', 'dark:text-gray-400');
+
+            // Reset form
+            imageInput.value = '';
+            qualitySlider.value = 80;
+            outputFormat.value = 'auto';
+            resizeToggle.checked = false;
+            resizeOptions.classList.add('hidden');
+            resizeWidth.value = '';
+            resizeHeight.value = '';
+            maintainAspectRatio.checked = true;
+            optimizationLevel.value = 'standard';
+            metadataHandling.value = 'keep-essential';
+            updateQualityValue();
+
+            // Hide advanced settings
+            advancedSettings.classList.add('hidden');
+            advancedIcon.classList.add('fa-chevron-right');
+            advancedIcon.classList.remove('fa-chevron-down');
+
+            // Clear previews
+            document.getElementById('originalPreview').src = '';
+            document.getElementById('compressedPreview').src = '';
+
+            // Reset buttons
+            downloadBtn.disabled = true;
+            document.getElementById('compressionBadge').classList.add('hidden');
+
+            // Clear batch results table
+            document.getElementById('batchResultsTable').innerHTML = '';
+
+            // Destroy chart if it exists
+            if (window.compressionChartInstance) {
+                window.compressionChartInstance.destroy();
+                window.compressionChartInstance = null;
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function getCSRFToken() {
+            // First try to get from meta tag or form input
+            const tokenElement = document.querySelector('[name=csrfmiddlewaretoken]');
+            if (tokenElement) {
+                return tokenElement.value;
+            }
+
+            // Alternative method to get CSRF token from cookies
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                const [name, value] = cookie.trim().split('=');
+                if (name === 'csrftoken') {
+                    return value;
+                }
+            }
+
+            // Try getting from meta tag (if set in base template)
+            const metaToken = document.querySelector('meta[name="csrf-token"]');
+            if (metaToken) {
+                return metaToken.getAttribute('content');
+            }
+
+            console.error('CSRF token not found');
+            return '';
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeEventListeners();
+            updateQualityValue();
+
+            // Add error handling for missing elements
+            const requiredElements = [
+                'uploadArea', 'imageInput', 'qualitySlider', 'compressBtn'
+            ];
+
+            for (const elementId of requiredElements) {
+                if (!document.getElementById(elementId)) {
+                    console.error(`Required element not found: ${elementId}`);
+                }
+            }
+        });
+    </script>
+{% endblock %}

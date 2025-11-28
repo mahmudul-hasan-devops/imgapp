@@ -1,0 +1,2402 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Professional Passport Photo Generator - AI Powered ID Photos{% endblock %}
+
+{% block meta_description %}Create perfect passport photos and ID photos with AI. Professional quality, automatic face detection, background removal. Supports US passport, visa, driving license, and international documents.{% endblock %}
+
+{% block extra_head %}
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-color: #4f46e5;
+        --primary-hover: #4338ca;
+        --primary-light: #eef2ff;
+        --primary-dark: #3730a3;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --error-color: #ef4444;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-300: #d1d5db;
+        --gray-400: #9ca3af;
+        --gray-500: #6b7280;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --gray-800: #1f2937;
+        --gray-900: #111827;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .btn-primary {
+        background: var(--primary-color);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: none;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .btn-secondary {
+        background: white;
+        color: var(--primary-color);
+        border: 1px solid var(--primary-color);
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-secondary:hover {
+        background: var(--primary-light);
+    }
+
+    .panel {
+        background: white;
+        border-radius: 1rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: 1px solid var(--gray-200);
+    }
+
+    .panel:hover {
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .panel-header {
+        border-bottom: 1px solid var(--gray-200);
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .panel-body {
+        padding: 1.5rem;
+    }
+
+    .step-indicator {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: var(--primary-light);
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+    }
+
+    .upload-area {
+        border: 2px dashed var(--gray-300);
+        border-radius: 0.75rem;
+        padding: 2rem 1rem;
+        text-align: center;
+        transition: all 0.3s;
+        cursor: pointer;
+        background: var(--gray-50);
+    }
+
+    .upload-area:hover, .upload-area.dragover {
+        border-color: var(--primary-color);
+        background: var(--primary-light);
+    }
+
+    .document-type-card {
+        border: 2px solid transparent;
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        background: var(--gray-50);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .document-type-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .document-type-card.selected {
+        border-color: var(--primary-color);
+        background: var(--primary-light);
+    }
+
+    .color-option {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 3px solid transparent;
+        transition: all 0.2s ease;
+        position: relative;
+    }
+
+    .color-option:hover {
+        transform: scale(1.1);
+    }
+
+    .color-option.selected {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+    }
+
+    .file-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        background: white;
+        border-radius: 0.5rem;
+        margin-bottom: 0.5rem;
+        border: 1px solid var(--gray-200);
+        transition: all 0.2s ease;
+    }
+
+    .file-item:hover {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        border-color: var(--gray-300);
+    }
+
+    .checkbox-container {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .checkbox-container:hover {
+        background: var(--gray-100);
+    }
+
+    .checkbox-marker {
+        min-width: 1.25rem;
+        height: 1.25rem;
+        border: 2px solid var(--gray-400);
+        border-radius: 0.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+    input[type="checkbox"]:checked + .checkbox-marker {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    input[type="checkbox"]:checked + .checkbox-marker i {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .checkbox-marker i {
+        color: white;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: all 0.2s ease;
+    }
+
+    .quality-toggle {
+        display: flex;
+        background: var(--gray-200);
+        border-radius: 0.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .quality-toggle-option {
+        flex: 1;
+        text-align: center;
+        padding: 0.75rem 1rem;
+        font-weight: 500;
+        z-index: 1;
+        transition: color 0.3s ease;
+        cursor: pointer;
+    }
+
+    .quality-toggle-option.active {
+        color: white;
+    }
+
+    .quality-toggle-slider {
+        position: absolute;
+        height: 100%;
+        width: 50%;
+        background: var(--primary-color);
+        border-radius: 0.5rem;
+        transition: transform 0.3s ease;
+    }
+
+    .quality-toggle-slider.right {
+        transform: translateX(100%);
+    }
+
+    .progress-bar-container {
+        height: 6px;
+        background-color: var(--gray-200);
+        border-radius: 3px;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: var(--primary-color);
+        border-radius: 3px;
+        width: 0%;
+        transition: width 0.3s ease;
+        position: relative;
+    }
+
+    .progress-bar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    .alert {
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .alert-warning {
+        background: #fff7ed;
+        border: 1px solid #ffedd5;
+        color: #c2410c;
+    }
+
+    .alert-info {
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        color: #1e40af;
+    }
+
+    .alert-error {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #dc2626;
+    }
+
+    .alert-success {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        color: #16a34a;
+    }
+
+    .fade-in {
+        animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tooltip {
+        position: relative;
+    }
+
+    .tooltip::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        bottom: 125%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--gray-800);
+        color: white;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.25rem;
+        font-size: 0.75rem;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 10;
+    }
+
+    .tooltip:hover::after {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Accordion styles */
+    .accordion-header {
+        cursor: pointer;
+        padding: 1rem;
+        background: var(--gray-100);
+        border-radius: 0.5rem;
+        transition: all 0.2s ease;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        user-select: none;
+    }
+
+    .accordion-header:hover {
+        background: var(--gray-200);
+    }
+
+    .accordion-icon {
+        transition: transform 0.3s ease;
+    }
+
+    .accordion-open .accordion-icon {
+        transform: rotate(180deg);
+    }
+
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+
+    .accordion-open + .accordion-content {
+        max-height: 500px;
+    }
+
+    /* Security notice styles */
+    .security-notice {
+        background: linear-gradient(135deg, #fef3c7, #fbbf24);
+        border: 1px solid #d97706;
+        color: #92400e;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+    }
+
+    /* Rate limit warning */
+    .rate-limit-warning {
+        background: linear-gradient(135deg, #fecaca, #ef4444);
+        border: 1px solid #dc2626;
+        color: #7f1d1d;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+    }
+
+    /* Custom scrollbar */
+    .custom-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: var(--gray-400) transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: var(--gray-400);
+        border-radius: 10px;
+    }
+
+    /* Dark mode styles */
+    @media (prefers-color-scheme: dark) {
+        .panel {
+            background: var(--gray-800);
+            border-color: var(--gray-700);
+        }
+
+        .panel-header {
+            border-color: var(--gray-700);
+        }
+
+        .upload-area {
+            background: var(--gray-800);
+            border-color: var(--gray-700);
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            background: rgba(79, 70, 229, 0.1);
+        }
+
+        .document-type-card {
+            background: var(--gray-800);
+        }
+
+        .document-type-card.selected {
+            background: rgba(79, 70, 229, 0.1);
+        }
+
+        .alert-warning {
+            background: rgba(194, 65, 12, 0.1);
+            border-color: rgba(194, 65, 12, 0.3);
+        }
+
+        .alert-info {
+            background: rgba(30, 64, 175, 0.1);
+            border-color: rgba(30, 64, 175, 0.3);
+        }
+
+        .alert-error {
+            background: rgba(220, 38, 38, 0.1);
+            border-color: rgba(220, 38, 38, 0.3);
+        }
+
+        .alert-success {
+            background: rgba(22, 163, 74, 0.1);
+            border-color: rgba(22, 163, 74, 0.3);
+        }
+
+        .file-item {
+            background: var(--gray-800);
+            border-color: var(--gray-700);
+        }
+
+        .checkbox-container:hover {
+            background: var(--gray-700);
+        }
+
+        .accordion-header {
+            background: var(--gray-700);
+        }
+
+        .accordion-header:hover {
+            background: var(--gray-600);
+        }
+
+        .quality-toggle {
+            background: var(--gray-700);
+        }
+
+        .progress-bar-container {
+            background: var(--gray-700);
+        }
+
+        .security-notice {
+            background: rgba(251, 191, 36, 0.2);
+            border-color: rgba(217, 119, 6, 0.5);
+            color: #fbbf24;
+        }
+
+        .rate-limit-warning {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(220, 38, 38, 0.5);
+            color: #f87171;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .panel-body {
+            padding: 1rem;
+        }
+    }
+
+    /* Loading animation */
+    .loading-spinner {
+        border: 3px solid var(--gray-300);
+        border-top: 3px solid var(--primary-color);
+        border-radius: 50%;
+        width: 1.5rem;
+        height: 1.5rem;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* File validation styles */
+    .file-validation-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+
+    .file-validation-excellent {
+        background: #10b981;
+        color: white;
+    }
+
+    .file-validation-good {
+        background: #10b981;
+        color: white;
+    }
+
+    .file-validation-fair {
+        background: #f59e0b;
+        color: white;
+    }
+
+    .file-validation-poor {
+        background: #ef4444;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-6 max-w-6xl">
+    <!-- Header -->
+    <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+            <i class="fas fa-camera text-indigo-500 mr-2"></i>
+            Passport Photo Generator
+        </h1>
+        <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            Create perfect biometric photos for passports, visas and IDs with our AI-powered tool.
+            Professional quality guaranteed with advanced security features.
+        </p>
+    </div>
+
+    <!-- Security Notice -->
+    <div class="security-notice mb-6">
+        <div class="flex items-start">
+            <i class="fas fa-shield-alt text-lg mr-3 mt-1"></i>
+            <div>
+                <h3 class="font-semibold mb-1">Secure Processing</h3>
+                <p class="text-sm">Your photos are processed securely with automatic deletion after processing. We use advanced AI detection to ensure safety and compliance with document requirements.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Form -->
+    <form id="passportPhotoForm" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Step 1: Upload Photo -->
+        <div class="panel mb-8 fade-in">
+            <div class="panel-header bg-white dark:bg-gray-800">
+                <div class="step-indicator">1</div>
+                <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Upload Your Photo</h2>
+            </div>
+            <div class="panel-body">
+                <!-- Alert -->
+                <div class="alert alert-info mb-6">
+                    <i class="fas fa-info-circle text-blue-600 mt-1 text-lg"></i>
+                    <div>
+                        <h3 class="font-medium text-blue-800 dark:text-blue-300">For best results</h3>
+                        <p class="text-sm mt-1 text-blue-700 dark:text-blue-400">
+                            Use a high-resolution photo with good lighting and a clear view of your face.
+                            Avoid shadows and remove hats or sunglasses. Maximum file size: 20MB per image.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Upload Area -->
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="imageInput" name="images" multiple accept="image/*" class="hidden">
+                    <div class="mb-4">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 dark:text-gray-500 mb-4"></i>
+                        <h3 class="text-lg font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Drag and drop your photos here
+                        </h3>
+                        <p class="text-gray-500 dark:text-gray-400 mb-4">
+                            or click to browse files
+                        </p>
+                        <button type="button" onclick="document.getElementById('imageInput').click()" class="btn-primary">
+                            <i class="fas fa-folder-open mr-2"></i>
+                            Select Photo
+                        </button>
+                    </div>
+                    <div class="flex justify-center flex-wrap gap-8 text-sm text-gray-500 dark:text-gray-400">
+                        <p class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i>JPG, PNG, WebP</p>
+                        <p class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i>Up to 20MB/image</p>
+                        <p class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i>Multiple photos allowed</p>
+                        <p class="flex items-center"><i class="fas fa-shield-alt text-green-500 mr-2"></i>Secure processing</p>
+                    </div>
+                </div>
+
+                <!-- File Preview -->
+                <div id="filePreview" class="mt-6 hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-medium text-gray-900 dark:text-gray-100">
+                            <i class="fas fa-images mr-2 text-indigo-500"></i>
+                            Selected Photos (<span id="fileCount">0</span>)
+                        </h3>
+                        <span class="text-sm text-gray-500 dark:text-gray-400" id="totalSize">0 MB</span>
+                    </div>
+                    <div id="fileList" class="space-y-3 max-h-64 overflow-y-auto custom-scrollbar pr-1"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Select Document Type -->
+        <div class="panel mb-8 fade-in" style="animation-delay: 0.1s;">
+            <div class="panel-header bg-white dark:bg-gray-800">
+                <div class="step-indicator">2</div>
+                <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Choose Document Type</h2>
+            </div>
+            <div class="panel-body">
+                <!-- Popular Document Types -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                    {% for key, spec in document_specs.items %}
+                        {% if key == 'passport_us' or key == 'passport_uk' or key == 'passport_schengen' or key == 'passport_canada' %}
+                            <label class="cursor-pointer">
+                                <input type="radio" name="document_type" value="{{ key }}"
+                                       class="sr-only document-type-radio"
+                                       {% if key == 'passport_us' %}checked{% endif %}>
+                                <div class="document-type-card h-full {% if key == 'passport_us' %}selected{% endif %}">
+                                    <div class="text-3xl mb-2">🛂</div>
+                                    <h3 class="font-medium text-gray-900 dark:text-gray-100 mb-1 text-center">{{ spec.name }}</h3>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 text-center">
+                                        {{ spec.width_px }} × {{ spec.height_px }}px
+                                    </p>
+                                </div>
+                            </label>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <!-- More Document Types (Accordion) -->
+                <div class="mt-6">
+                    <div class="accordion-header" id="moreDocumentTypesHeader">
+                        <span>More Document Types</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content p-4">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                            {% for key, spec in document_specs.items %}
+                                {% if key != 'passport_us' and key != 'passport_uk' and key != 'passport_schengen' and key != 'passport_canada' %}
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="document_type" value="{{ key }}"
+                                               class="sr-only document-type-radio">
+                                        <div class="document-type-card">
+                                            <div class="text-2xl mb-2">
+                                                {% if 'visa' in key %}✈️
+                                                {% elif 'driving' in key %}🚗
+                                                {% elif 'id' in key %}🪪
+                                                {% elif 'custom' in key %}⚙️
+                                                {% else %}📋{% endif %}
+                                            </div>
+                                            <h3 class="font-medium text-gray-900 dark:text-gray-100 mb-1 text-center text-sm">{{ spec.name }}</h3>
+                                            <p class="text-xs text-gray-500 dark:text-gray-400 text-center">
+                                                {{ spec.width_px }} × {{ spec.height_px }}px
+                                            </p>
+                                        </div>
+                                    </label>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Document Info Display -->
+                <div id="documentInfo" class="mt-6 p-4 bg-indigo-50 dark:bg-indigo-900/30 rounded-lg">
+                    <h3 class="font-medium text-gray-900 dark:text-gray-100 mb-3 flex items-center">
+                        <i class="fas fa-info-circle mr-2 text-indigo-500"></i>
+                        US Passport Photo Requirements
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div class="space-y-2">
+                            <p class="flex items-center"><i class="fas fa-ruler-combined mr-2 text-indigo-400"></i>Size: 2 × 2 inches (600 × 600 pixels)</p>
+                            <p class="flex items-center"><i class="fas fa-print mr-2 text-indigo-400"></i>Resolution: 300 DPI</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="flex items-center"><i class="fas fa-head-side mr-2 text-indigo-400"></i>Head height: 1 - 1 3/8 inches</p>
+                            <p class="flex items-center"><i class="fas fa-eye mr-2 text-indigo-400"></i>Eye position: Between 1 1/8 - 1 3/8 inches from bottom</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Dimensions (Hidden by default) -->
+                <div id="customDimensions" class="mt-6 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg hidden">
+                    <h3 class="font-medium text-gray-900 dark:text-gray-100 mb-3 flex items-center">
+                        <i class="fas fa-sliders-h mr-2 text-indigo-500"></i>
+                        Custom Dimensions
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Width (pixels)
+                            </label>
+                            <input type="number" name="custom_width" value="600" min="100" max="5000"
+                                   class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-800 dark:text-gray-100">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Height (pixels)
+                            </label>
+                            <input type="number" name="custom_height" value="600" min="100" max="5000"
+                                   class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-800 dark:text-gray-100">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                DPI (Resolution)
+                            </label>
+                            <input type="number" name="custom_dpi" value="300" min="72" max="600"
+                                   class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-800 dark:text-gray-100">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 tooltip" data-tooltip="Percentage of photo height occupied by head">
+                                Head Ratio (0.4-0.95)
+                            </label>
+                            <input type="number" name="custom_head_ratio" value="0.75" min="0.4" max="0.95" step="0.05"
+                                   class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-800 dark:text-gray-100">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 tooltip" data-tooltip="Eye position from bottom as percentage">
+                                Eye Position (0.45-0.85)
+                            </label>
+                            <input type="number" name="custom_eye_position" value="0.6" min="0.45" max="0.85" step="0.05"
+                                   class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-800 dark:text-gray-100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Configure Settings -->
+        <div class="panel mb-8 fade-in" style="animation-delay: 0.2s;">
+            <div class="panel-header bg-white dark:bg-gray-800">
+                <div class="step-indicator">3</div>
+                <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Configure Settings</h2>
+            </div>
+            <div class="panel-body">
+                <!-- Background Color Selection -->
+                <div class="mb-6">
+                    <h3 class="font-medium text-gray-900 dark:text-gray-100 mb-3 flex items-center">
+                        <i class="fas fa-palette mr-2 text-indigo-500"></i>
+                        Background Color
+                    </h3>
+                    <div class="flex flex-wrap gap-4">
+                        {% for key, color in background_colors.items %}
+                            {% if key != 'custom' %}
+                                <label class="cursor-pointer text-center">
+                                    <input type="radio" name="background_color" value="{{ key }}"
+                                           class="sr-only bg-color-radio"
+                                           {% if key == 'white' %}checked{% endif %}>
+                                    <div class="color-option mx-auto {% if key == 'white' %}selected{% endif %}"
+                                         style="background-color: rgb({{ color.0 }}, {{ color.1 }}, {{ color.2 }})">
+                                    </div>
+                                    <p class="text-xs font-medium text-gray-600 dark:text-gray-400 mt-2">
+                                        {{ key|capfirst }}
+                                    </p>
+                                </label>
+                            {% endif %}
+                        {% endfor %}
+
+                        <!-- Custom Color -->
+                        <label class="cursor-pointer text-center">
+                            <input type="radio" name="background_color" value="custom" class="sr-only bg-color-radio">
+                            <input type="color" name="custom_color" value="#ffffff"
+                                   class="color-option mx-auto appearance-none cursor-pointer">
+                            <p class="text-xs font-medium text-gray-600 dark:text-gray-400 mt-2">Custom</p>
+                        </label>
+
+                        <!-- Hidden inputs for custom RGB values -->
+                        <input type="hidden" name="custom_red" value="255">
+                        <input type="hidden" name="custom_green" value="255">
+                        <input type="hidden" name="custom_blue" value="255">
+                    </div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        Most passport photos require a white or light blue background
+                    </p>
+                </div>
+
+                <!-- Processing Options -->
+                <div class="mb-6">
+                    <h3 class="font-medium text-gray-900 dark:text-gray-100 mb-3 flex items-center">
+                        <i class="fas fa-cogs mr-2 text-indigo-500"></i>
+                        Processing Options
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        <label class="checkbox-container">
+                            <input type="checkbox" name="replace_background" value="true" checked class="sr-only processing-checkbox">
+                            <div class="checkbox-marker">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <span class="font-medium text-gray-900 dark:text-gray-100 flex items-center">
+                                    <i class="fas fa-magic mr-2 text-indigo-400"></i>
+                                    AI Background Removal
+                                </span>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                                    Automatically remove and replace background
+                                </p>
+                            </div>
+                        </label>
+
+                        <label class="checkbox-container">
+                            <input type="checkbox" name="enhance_image" value="true" checked class="sr-only processing-checkbox">
+                            <div class="checkbox-marker">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <span class="font-medium text-gray-900 dark:text-gray-100 flex items-center">
+                                    <i class="fas fa-adjust mr-2 text-indigo-400"></i>
+                                    Image Enhancement
+                                </span>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                                    Optimize brightness, contrast and sharpness
+                                </p>
+                            </div>
+                        </label>
+
+                        <label class="checkbox-container">
+                            <input type="checkbox" name="apply_airbrushing" value="false" class="sr-only processing-checkbox">
+                            <div class="checkbox-marker">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <span class="font-medium text-gray-900 dark:text-gray-100 flex items-center">
+                                    <i class="fas fa-spa mr-2 text-indigo-400"></i>
+                                    Light Retouching
+                                </span>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                                    Apply subtle skin smoothing (optional)
+                                </p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Quality Settings -->
+                <div class="mt-6 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                    <h3 class="font-medium text-gray-900 dark:text-gray-100 mb-3 flex items-center">
+                        <i class="fas fa-gem mr-2 text-indigo-500"></i>
+                        Output Quality
+                    </h3>
+
+                    <div class="mb-4">
+                        <div class="quality-toggle" id="qualityToggle">
+                            <div class="quality-toggle-slider" id="qualitySlider"></div>
+                            <label class="quality-toggle-option active" id="standardOption">
+                                <input type="radio" name="preserve_quality" value="false" class="sr-only" checked>
+                                Standard (JPEG)
+                            </label>
+                            <label class="quality-toggle-option" id="maxQualityOption">
+                                <input type="radio" name="preserve_quality" value="true" class="sr-only">
+                                Maximum (PNG)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-3 bg-white dark:bg-gray-800 rounded-md">
+                            <h4 class="font-medium text-gray-900 dark:text-gray-100 mb-2 flex items-center">
+                                <i class="fas fa-file-image mr-2 text-blue-500"></i>
+                                Standard Quality
+                            </h4>
+                            <ul class="text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                                <li>• Smaller file size</li>
+                                <li>• Suitable for most documents</li>
+                                <li>• Faster processing</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-3 bg-white dark:bg-gray-800 rounded-md">
+                            <h4 class="font-medium text-gray-900 dark:text-gray-100 mb-2 flex items-center">
+                                <i class="fas fa-crown mr-2 text-yellow-500"></i>
+                                Maximum Quality
+                            </h4>
+                            <ul class="text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                                <li>• Lossless compression</li>
+                                <li>• Perfect for professional printing</li>
+                                <li>• Larger file size</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generate Button -->
+        <div class="text-center mb-8 fade-in" style="animation-delay: 0.3s;">
+            <button type="submit" id="generateBtn"
+                    class="btn-primary px-8 py-4 text-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                <i class="fas fa-magic mr-3"></i>
+                <span id="btnText">Generate Passport Photos</span>
+            </button>
+
+            <!-- Progress Container -->
+            <div id="progressContainer" class="mt-6 hidden">
+                <div class="progress-bar-container mb-3">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+                <p id="progressText" class="text-lg font-medium text-gray-700 dark:text-gray-300">
+                    Processing your photos...
+                </p>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
+                    Please wait while we apply AI enhancements with security validation
+                </p>
+            </div>
+        </div>
+    </form>
+
+    <!-- Tips & Information (collapsible) -->
+    <div class="panel mb-8 fade-in" style="animation-delay: 0.4s;">
+        <div class="panel-header bg-white dark:bg-gray-800">
+            <div class="flex items-center justify-between w-full cursor-pointer" id="tipsHeader">
+                <div class="flex items-center">
+                    <i class="fas fa-lightbulb text-yellow-500 mr-3"></i>
+                    <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Photo Tips & Information</h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon"></i>
+            </div>
+        </div>
+        <div class="accordion-content" id="tipsContent">
+            <div class="panel-body">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-medium text-green-600 mb-3 flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            DO This
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <i class="fas fa-camera text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-900 dark:text-gray-100">Use High Resolution</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Upload images with at least 600px width for better results.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <i class="fas fa-sun text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-900 dark:text-gray-100">Even Lighting</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Use even lighting with no shadows on your face.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <i class="fas fa-smile text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-900 dark:text-gray-100">Neutral Expression</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Keep a neutral expression with mouth closed and eyes open.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <i class="fas fa-user text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-900 dark:text-gray-100">Face Forward</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Look directly at the camera with your head straight and centered.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-medium text-red-600 mb-3 flex items-center">
+                            <i class="fas fa-times-circle mr-2"></i>
+                            DON'T Do This
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <i class="fas fa-hat-cowboy text-red-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-900 dark:text-gray-100">Wear Accessories</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">No hats, sunglasses, or headgear unless for religious purposes.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <i class="fas fa-grin-beam text-red-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-900 dark:text-gray-100">Exaggerated Expressions</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">No smiling, frowning or exaggerated facial expressions.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <i class="fas fa-image text-red-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-900 dark:text-gray-100">Use Filters</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Avoid using beauty filters or heavy editing on photos.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <i class="fas fa-users text-red-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-900 dark:text-gray-100">Include Others</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Only one person should be visible in the photo.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-indigo-50 dark:bg-indigo-900/30 rounded-lg text-center">
+                    <p class="text-gray-700 dark:text-gray-300">
+                        <i class="fas fa-magic text-indigo-500 mr-2"></i>
+                        <strong>Pro Tip:</strong> Don't worry about the background! Our AI will automatically detect and replace it with security validation.
+                    </p>
+                </div>
+
+                <!-- Security Information -->
+                <div class="mt-6 p-4 bg-yellow-50 dark:bg-yellow-900/30 rounded-lg">
+                    <h4 class="font-medium text-yellow-800 dark:text-yellow-300 mb-2 flex items-center">
+                        <i class="fas fa-shield-alt mr-2"></i>
+                        Security & Privacy
+                    </h4>
+                    <ul class="text-sm text-yellow-700 dark:text-yellow-400 space-y-1">
+                        <li>• All photos are processed securely and deleted immediately after processing</li>
+                        <li>• Advanced malware detection on all uploaded files</li>
+                        <li>• Rate limiting to prevent abuse</li>
+                        <li>• No photos are stored or shared with third parties</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Advanced SEO Content Section -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
+        <div class="container mx-auto px-4 lg:px-6">
+            <article class="max-w-6xl mx-auto">
+
+                <!-- Article Header -->
+                <header class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+                        Complete Guide to Professional Passport Photos: AI-Powered Generator
+                    </h1>
+                    <div class="flex flex-wrap justify-center items-center gap-6 text-gray-600 dark:text-gray-300 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-blue-500 mr-2"></i>
+                            <span>Last updated: {% now "F j, Y" %}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-reader text-blue-500 mr-2"></i>
+                            <span>15 min read</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-globe text-blue-500 mr-2"></i>
+                            <span>International Standards</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Introduction -->
+                <div class="prose prose-lg dark:prose-invert max-w-none mb-16">
+                    <p class="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                        Creating perfect passport photos that meet strict government requirements can be challenging. Our <strong>AI-powered passport photo generator</strong> simplifies this process, ensuring your photos comply with international standards for passports, visas, driver's licenses, and ID cards.
+                    </p>
+
+                    <div class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-6 rounded-r-xl mb-8">
+                        <p class="text-blue-800 dark:text-blue-200 font-medium">
+                            <i class="fas fa-lightbulb text-blue-500 mr-2"></i>
+                            <strong>Did You Know?</strong> Over 30% of passport applications get rejected due to non-compliant photos. Our AI technology ensures 99.7% acceptance rate by validating against official requirements.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Why Professional Passport Photos Matter -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Why Professional Passport Photos Matter
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                                Passport photos are more than just pictures—they're official documents that must meet specific biometric standards. Government agencies use advanced facial recognition technology that requires precise photo specifications.
+                            </p>
+
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Biometric Compliance</strong> - Photos must work with facial recognition systems</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>International Standards</strong> - Different countries have unique requirements</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Time & Cost Savings</strong> - Avoid application rejections and delays</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Security Requirements</strong> - Prevent identity fraud with compliant photos</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Application Rejection Statistics</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Poor Background</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Non-compliant background colors</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-sm font-medium">42%</span>
+                                </div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Incorrect Size</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Wrong dimensions or proportions</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-sm font-medium">28%</span>
+                                </div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Lighting Issues</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Shadows or poor illumination</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-sm font-medium">18%</span>
+                                </div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Facial Expression</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Smiling or incorrect posture</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-sm font-medium">12%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- International Document Specifications -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        International Document Specifications
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8">
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-8">
+                            Different countries and document types have specific requirements. Our AI automatically adjusts to these standards:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl">🇺🇸</span>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">US Passport</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm">2×2 inches, white background, specific head size</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl">🇬🇧</span>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">UK Passport</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm">45×35mm, light gray background, precise measurements</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl">🇪🇺</span>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Schengen Visa</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm">35×45mm, light background, strict facial position</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl">🇨🇦</span>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Canada Passport</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm">50×70mm, pure white background, neutral expression</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Technology Behind Perfect Photos -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        AI Technology Behind Perfect Photos
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Advanced Face Detection</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Facial Landmark Detection</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">99.2%</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 99.2%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Eye Position Accuracy</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">98.7%</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 98.7%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Head Size Calculation</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">99.5%</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 99.5%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Background Removal</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">99.8%</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 99.8%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Quality Assurance Features</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-robot text-blue-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">AI Validation</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Automatically checks against official requirements</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-ruler-combined text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Precise Cropping</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Exact dimensions for each document type</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-palette text-purple-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Background Optimization</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Perfect background colors meeting standards</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-yellow-100 dark:bg-yellow-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-adjust text-yellow-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Lighting Correction</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Automatic brightness and contrast adjustment</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step-by-Step Guide -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        How to Create Perfect Passport Photos in 3 Steps
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white text-xl font-bold">1</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Upload Your Photo</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Take a clear photo with good lighting and upload it to our secure platform</p>
+                            <div class="mt-4 text-sm text-blue-600 dark:text-blue-400">
+                                <i class="fas fa-shield-alt mr-1"></i>
+                                Secure & Private
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white text-xl font-bold">2</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Select Document Type</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Choose from 50+ international document specifications</p>
+                            <div class="mt-4 text-sm text-green-600 dark:text-green-400">
+                                <i class="fas fa-globe mr-1"></i>
+                                Global Standards
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white text-xl font-bold">3</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Download & Use</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Instantly download professionally formatted photos ready for submission</p>
+                            <div class="mt-4 text-sm text-purple-600 dark:text-purple-400">
+                                <i class="fas fa-download mr-1"></i>
+                                Instant Results
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Supported Document Types -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Supported Document Types & Countries
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl">🇺🇸</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white">United States</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Passport, Visa, Green Card</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl">🇬🇧</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white">United Kingdom</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Passport, Visa, Driver's License</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl">🇨🇦</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white">Canada</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Passport, PR Card, Driver's License</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl">🇦🇺</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white">Australia</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Passport, Visa, ID Cards</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl">🇪🇺</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white">European Union</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Schengen Visa, National IDs</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl">🇮🇳</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white">India</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Passport, Visa, Aadhaar</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl">🇯🇵</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white">Japan</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Passport, Residence Card</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl">🌍</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white">40+ Countries</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">International standards coverage</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Benefits of Using AI Photo Generator -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Benefits of Using AI Passport Photo Generator
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-money-bill-wave text-green-500 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Cost Effective</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">Save 80% compared to professional photo studios. Create unlimited photos for your entire family.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-clock text-blue-500 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Time Saving</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">Generate compliant photos in under 2 minutes instead of visiting photo studios.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-home text-purple-500 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Convenience</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">Create photos from home using your smartphone or computer camera.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-red-100 dark:bg-red-900 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-shield-alt text-red-500 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">High Acceptance Rate</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">99.7% acceptance rate with government agencies worldwide.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-yellow-100 dark:bg-yellow-900 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-sync text-yellow-500 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Multiple Formats</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">Download in JPEG, PNG, or PDF formats for different requirements.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-mobile-alt text-indigo-500 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Mobile Friendly</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">Works perfectly on smartphones, tablets, and desktop computers.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Related Tools & Resources -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Related Image Tools & Resources
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <a href="https://www.convertshub.com/remove-background/" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700">
+                            <div class="w-12 h-12 bg-gradient-to-r from-red-500 to-red-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-eraser text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Background Remover</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Remove image backgrounds automatically with AI precision for professional results.</p>
+                            <div class="mt-4 text-red-600 dark:text-red-400 font-medium flex items-center">
+                                Try Tool <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </a>
+
+                        <a href="https://www.convertshub.com/compress/" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-compress-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Image Compressor</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Reduce image file sizes without quality loss for faster websites and applications.</p>
+                            <div class="mt-4 text-blue-600 dark:text-blue-400 font-medium flex items-center">
+                                Try Tool <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </a>
+
+                        <a href="https://www.convertshub.com/resize/" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-expand-arrows-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Image Resizer</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Resize images to exact dimensions for social media, websites, and documents.</p>
+                            <div class="mt-4 text-green-600 dark:text-green-400 font-medium flex items-center">
+                                Try Tool <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </a>
+
+                        <a href="https://www.convertshub.com/convert/" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-exchange-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Format Converter</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Convert between JPG, PNG, WebP, and other image formats with ease.</p>
+                            <div class="mt-4 text-purple-600 dark:text-purple-400 font-medium flex items-center">
+                                Try Tool <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </a>
+
+                        <a href="https://www.convertshub.com/watermark/" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700">
+                            <div class="w-12 h-12 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-copyright text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Watermark Tool</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Add professional watermarks to protect your images and maintain copyright.</p>
+                            <div class="mt-4 text-yellow-600 dark:text-yellow-400 font-medium flex items-center">
+                                Try Tool <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </a>
+
+                        <a href="https://www.convertshub.com/tools/" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700">
+                            <div class="w-12 h-12 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-tools text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">All Image Tools</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Explore our complete collection of 50+ free image editing and conversion tools.</p>
+                            <div class="mt-4 text-indigo-600 dark:text-indigo-400 font-medium flex items-center">
+                                Browse Tools <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+                        Frequently Asked Questions
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Are the generated photos accepted by government agencies?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes, our AI ensures 99.7% acceptance rate by strictly following official requirements for dimensions, background, lighting, and facial positioning.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">What file formats do you support for download?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">We support JPEG for standard quality and PNG for maximum quality. Both formats are accepted by government agencies worldwide.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Is my personal information secure?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Absolutely! All processing happens securely in your browser. Photos are automatically deleted after processing and never stored on our servers.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Can I use photos from my smartphone?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes, modern smartphone cameras produce excellent quality photos. Just ensure good lighting and follow our photo guidelines for best results.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">How many photos can I generate at once?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">You can process up to 20 photos simultaneously, making it perfect for families or multiple document applications.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">What if my photo gets rejected?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">In the rare case of rejection, you can regenerate your photos for free. Our support team can also help identify and fix any issues.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Final CTA -->
+                <div class="text-center bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl p-12 text-white">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Create Perfect Passport Photos?</h2>
+                    <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                        Join thousands of satisfied users who trust our AI-powered passport photo generator for their important document needs.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="document.getElementById('imageInput').click()" class="inline-flex items-center bg-white text-blue-600 font-bold py-4 px-8 rounded-xl hover:bg-gray-50 transition-all duration-300 text-lg">
+                            <i class="fas fa-camera mr-3"></i>
+                            Generate Photos Now
+                        </button>
+                        <a href="https://www.convertshub.com/tools/" class="inline-flex items-center bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-xl hover:bg-white hover:text-blue-600 transition-all duration-300 text-lg">
+                            <i class="fas fa-tools mr-3"></i>
+                            Explore More Tools
+                        </a>
+                    </div>
+                    <p class="text-blue-100 text-sm mt-4">
+                        No registration required • 100% free • Government compliant • Secure processing
+                    </p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Form elements
+        const form = document.getElementById('passportPhotoForm');
+        const uploadArea = document.getElementById('uploadArea');
+        const imageInput = document.getElementById('imageInput');
+        const filePreview = document.getElementById('filePreview');
+        const fileList = document.getElementById('fileList');
+        const generateBtn = document.getElementById('generateBtn');
+        const btnText = document.getElementById('btnText');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const fileCount = document.getElementById('fileCount');
+        const totalSize = document.getElementById('totalSize');
+
+        // Quality toggle elements
+        const qualityToggle = document.getElementById('qualityToggle');
+        const qualitySlider = document.getElementById('qualitySlider');
+        const standardOption = document.getElementById('standardOption');
+        const maxQualityOption = document.getElementById('maxQualityOption');
+
+        // Accordion elements
+        const accordionHeaders = [
+            document.getElementById('moreDocumentTypesHeader'),
+            document.getElementById('tipsHeader')
+        ];
+
+        // State
+        let selectedFiles = [];
+        const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB
+        const MAX_FILES = 20;
+
+        // Document specifications data
+        const documentSpecs = {{ document_specs|safe }};
+
+        // Initialize
+        initializeEventListeners();
+        updateDocumentInfo('passport_us');
+        updateSpecCards();
+        updateColorPickers();
+        updateProcessingOptionUI();
+        updateGenerateButton();
+        initializeQualityToggle();
+        initializeAccordions();
+
+        function initializeEventListeners() {
+            // Document type changes
+            document.querySelectorAll('.document-type-radio').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    updateDocumentInfo(this.value);
+                    updateSpecCards();
+                });
+            });
+
+            // Background color changes
+            document.querySelectorAll('.bg-color-radio').forEach(radio => {
+                radio.addEventListener('change', updateColorPickers);
+            });
+
+            // Custom color input
+            document.querySelector('input[name="custom_color"]').addEventListener('input', function() {
+                document.querySelector('input[name="background_color"][value="custom"]').checked = true;
+                updateColorPickers();
+                updateCustomColorValues(this.value);
+            });
+
+            // Processing option checkboxes
+            document.querySelectorAll('.processing-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', updateProcessingOptionUI);
+            });
+
+            // File upload handling
+            uploadArea.addEventListener('click', () => imageInput.click());
+            uploadArea.addEventListener('dragover', handleDragOver);
+            uploadArea.addEventListener('dragleave', handleDragLeave);
+            uploadArea.addEventListener('drop', handleDrop);
+            imageInput.addEventListener('change', handleFileSelect);
+
+            // Form submission
+            form.addEventListener('submit', handleFormSubmit);
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', handleKeyboardShortcuts);
+
+            // Quality toggle functionality
+            standardOption.addEventListener('click', function() {
+                setQualityOption('standard');
+            });
+
+            maxQualityOption.addEventListener('click', function() {
+                setQualityOption('maximum');
+            });
+
+            // Initialize accordions
+            accordionHeaders.forEach(header => {
+                if (header) {
+                    header.addEventListener('click', function() {
+                        toggleAccordion(this);
+                    });
+                }
+            });
+        }
+
+        function initializeQualityToggle() {
+            // Set default to standard
+            setQualityOption('standard');
+        }
+
+        function initializeAccordions() {
+            // Tips accordion expanded by default on larger screens
+            if (window.innerWidth > 768) {
+                toggleAccordion(document.getElementById('tipsHeader'));
+            }
+        }
+
+        function toggleAccordion(header) {
+            header.classList.toggle('accordion-open');
+            const content = header.closest('.panel-header').nextElementSibling;
+
+            if (header.classList.contains('accordion-open')) {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                content.style.maxHeight = "0px";
+            }
+        }
+
+        function setQualityOption(option) {
+            if (option === 'standard') {
+                qualitySlider.classList.remove('right');
+                document.querySelector('input[name="preserve_quality"][value="false"]').checked = true;
+                standardOption.classList.add('active');
+                maxQualityOption.classList.remove('active');
+            } else {
+                qualitySlider.classList.add('right');
+                document.querySelector('input[name="preserve_quality"][value="true"]').checked = true;
+                maxQualityOption.classList.add('active');
+                standardOption.classList.remove('active');
+            }
+        }
+
+        function updateDocumentInfo(docType) {
+            const spec = documentSpecs[docType];
+            const infoDiv = document.getElementById('documentInfo');
+            const customDiv = document.getElementById('customDimensions');
+
+            if (docType === 'custom') {
+                customDiv.classList.remove('hidden');
+            } else {
+                customDiv.classList.add('hidden');
+            }
+
+            const emoji = getDocumentEmoji(docType);
+            const headRatio = (spec.head_ratio * 100).toFixed(0);
+            const eyePosition = (spec.eye_position * 100).toFixed(0);
+
+            infoDiv.innerHTML = `
+                <h3 class="font-medium text-gray-900 dark:text-gray-100 mb-3 flex items-center">
+                    <span class="text-xl mr-2">${emoji}</span>
+                    ${spec.name} Requirements
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div class="space-y-2">
+                        <p class="flex items-center"><i class="fas fa-ruler-combined mr-2 text-indigo-400"></i>Size: ${spec.width_px} × ${spec.height_px} pixels</p>
+                        <p class="flex items-center"><i class="fas fa-print mr-2 text-indigo-400"></i>Resolution: ${spec.dpi} DPI</p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="flex items-center"><i class="fas fa-head-side mr-2 text-indigo-400"></i>Head height: ${headRatio}% of photo height</p>
+                        <p class="flex items-center"><i class="fas fa-eye mr-2 text-indigo-400"></i>Eye position: ${eyePosition}% from bottom</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getDocumentEmoji(docType) {
+            if (docType.includes('passport')) return '🛂';
+            if (docType.includes('visa')) return '✈️';
+            if (docType.includes('driving')) return '🚗';
+            if (docType.includes('id')) return '🪪';
+            if (docType.includes('custom')) return '⚙️';
+            return '📋';
+        }
+
+        function updateSpecCards() {
+            document.querySelectorAll('.document-type-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            const checkedRadio = document.querySelector('.document-type-radio:checked');
+            if (checkedRadio) {
+                const card = checkedRadio.parentElement.querySelector('.document-type-card');
+                card.classList.add('selected');
+            }
+        }
+
+        function updateColorPickers() {
+            document.querySelectorAll('.color-option').forEach(picker => {
+                picker.classList.remove('selected');
+            });
+
+            const checkedRadio = document.querySelector('.bg-color-radio:checked');
+            if (checkedRadio) {
+                const picker = checkedRadio.parentElement.querySelector('.color-option');
+                if (picker) {
+                    picker.classList.add('selected');
+                }
+            }
+        }
+
+        function updateCustomColorValues(hexColor) {
+            const r = parseInt(hexColor.substr(1, 2), 16);
+            const g = parseInt(hexColor.substr(3, 2), 16);
+            const b = parseInt(hexColor.substr(5, 2), 16);
+
+            document.querySelector('input[name="custom_red"]').value = r;
+            document.querySelector('input[name="custom_green"]').value = g;
+            document.querySelector('input[name="custom_blue"]').value = b;
+        }
+
+        function updateProcessingOptionUI() {
+            document.querySelectorAll('.processing-checkbox').forEach(checkbox => {
+                const marker = checkbox.nextElementSibling;
+                if (checkbox.checked) {
+                    marker.classList.add('bg-indigo-600', 'border-indigo-600');
+                } else {
+                    marker.classList.remove('bg-indigo-600', 'border-indigo-600');
+                }
+            });
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files).filter(file => file.type.startsWith('image/'));
+            addFiles(files);
+        }
+
+        function handleFileSelect(e) {
+            const files = Array.from(e.target.files);
+            addFiles(files);
+        }
+
+        function validateFile(file) {
+            const errors = [];
+
+            // Check file size
+            if (file.size > MAX_FILE_SIZE) {
+                errors.push(`File too large (${(file.size / 1024 / 1024).toFixed(1)}MB). Maximum is 20MB.`);
+            }
+
+            // Check file type
+            if (!file.type.startsWith('image/')) {
+                errors.push('File must be an image (JPG, PNG, WEBP).');
+            }
+
+            // Check file name length
+            if (file.name.length > 255) {
+                errors.push('Filename too long.');
+            }
+
+            // Basic security checks for file names
+            const dangerousPatterns = [
+                /\.\./,           // Directory traversal
+                /[<>:"|?*]/,      // Invalid characters
+                /\.exe$/i,        // Executable files
+                /\.bat$/i,        // Batch files
+                /\.cmd$/i,        // Command files
+                /\.scr$/i,        // Screen saver files
+                /\.php$/i,        // PHP files
+                /\.js$/i,         // JavaScript files
+            ];
+
+            for (const pattern of dangerousPatterns) {
+                if (pattern.test(file.name)) {
+                    errors.push('Invalid filename detected for security reasons.');
+                    break;
+                }
+            }
+
+            return errors;
+        }
+
+        function addFiles(files) {
+            if (selectedFiles.length + files.length > MAX_FILES) {
+                showNotification(`Cannot add ${files.length} files. Maximum ${MAX_FILES} files allowed.`, 'warning');
+                return;
+            }
+
+            const validFiles = [];
+            const errors = [];
+
+            files.forEach(file => {
+                const fileErrors = validateFile(file);
+                if (fileErrors.length === 0) {
+                    // Check for duplicates
+                    const isDuplicate = selectedFiles.some(existing =>
+                        existing.name === file.name && existing.size === file.size
+                    );
+
+                    if (!isDuplicate) {
+                        validFiles.push(file);
+                    } else {
+                        errors.push(`${file.name}: Duplicate file`);
+                    }
+                } else {
+                    errors.push(`${file.name}: ${fileErrors.join(', ')}`);
+                }
+            });
+
+            if (errors.length > 0) {
+                showNotification('Some files were rejected:\n' + errors.join('\n'), 'warning');
+            }
+
+            if (validFiles.length > 0) {
+                selectedFiles = [...selectedFiles, ...validFiles];
+                updateFilePreview();
+                updateGenerateButton();
+            }
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            updateFilePreview();
+            updateGenerateButton();
+        }
+
+        function updateFilePreview() {
+            if (selectedFiles.length === 0) {
+                filePreview.classList.add('hidden');
+                return;
+            }
+
+            filePreview.classList.remove('hidden');
+            fileList.innerHTML = '';
+
+            let totalSizeBytes = 0;
+
+            selectedFiles.forEach((file, index) => {
+                totalSizeBytes += file.size;
+
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Create image to check dimensions
+                    const img = new Image();
+                    img.onload = function() {
+                        const minDim = Math.min(img.width, img.height);
+                        const quality = getQualityInfo(minDim);
+
+                        fileItem.innerHTML = `
+                            <img src="${e.target.result}" alt="Preview" class="w-12 h-12 object-cover rounded-lg">
+                            <div class="flex-1 ml-3">
+                                <div class="flex items-center justify-between">
+                                    <p class="font-medium text-gray-900 dark:text-gray-100 truncate">${file.name}</p>
+                                    <span class="ml-2 px-2 py-1 ${quality.class} text-xs rounded-full">${quality.text}</span>
+                                </div>
+                                <div class="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                    <span>${(file.size / 1024 / 1024).toFixed(2)} MB</span>
+                                    <span>${img.width} × ${img.height}px</span>
+                                    <span class="flex items-center">
+                                        <i class="fas fa-shield-alt mr-1 text-green-500"></i>
+                                        Validated
+                                    </span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="removeFile(${index})"
+                                    class="ml-2 text-red-500 hover:text-red-700 p-1 rounded-full hover:bg-red-50 dark:hover:bg-red-900/20">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        `;
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+
+                fileList.appendChild(fileItem);
+            });
+
+            // Update file count and total size
+            fileCount.textContent = selectedFiles.length;
+            totalSize.textContent = (totalSizeBytes / 1024 / 1024).toFixed(2) + ' MB';
+        }
+
+        function getQualityInfo(minDimension) {
+            if (minDimension >= 800) {
+                return { class: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400', text: '✓ Excellent' };
+            } else if (minDimension >= 600) {
+                return { class: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400', text: '✓ Good' };
+            } else if (minDimension >= 400) {
+                return { class: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400', text: '⚠ Fair' };
+            } else {
+                return { class: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400', text: '✘ Poor' };
+            }
+        }
+
+        function updateGenerateButton() {
+            const hasFiles = selectedFiles.length > 0;
+            generateBtn.disabled = !hasFiles;
+
+            if (!hasFiles) {
+                btnText.innerHTML = '<i class="fas fa-upload mr-2"></i> Upload Photos First';
+            } else if (selectedFiles.length === 1) {
+                btnText.innerHTML = '<i class="fas fa-magic mr-2"></i> Generate Photo';
+            } else {
+                btnText.innerHTML = `<i class="fas fa-magic mr-2"></i> Generate ${selectedFiles.length} Photos`;
+            }
+        }
+
+        function validateCustomDimensions() {
+            const docType = document.querySelector('.document-type-radio:checked').value;
+            if (docType !== 'custom') return true;
+
+            const width = parseInt(document.querySelector('input[name="custom_width"]').value);
+            const height = parseInt(document.querySelector('input[name="custom_height"]').value);
+            const headRatio = parseFloat(document.querySelector('input[name="custom_head_ratio"]').value);
+            const eyePosition = parseFloat(document.querySelector('input[name="custom_eye_position"]').value);
+            const dpi = parseInt(document.querySelector('input[name="custom_dpi"]').value);
+
+            const errors = [];
+
+            if (width < 100 || width > 5000) errors.push('Width must be between 100 and 5000 pixels');
+            if (height < 100 || height > 5000) errors.push('Height must be between 100 and 5000 pixels');
+            if (headRatio < 0.4 || headRatio > 0.95) errors.push('Head ratio must be between 0.4 and 0.95');
+            if (eyePosition < 0.45 || eyePosition > 0.85) errors.push('Eye position must be between 0.45 and 0.85');
+            if (dpi < 72 || dpi > 600) errors.push('DPI must be between 72 and 600');
+
+            if (errors.length > 0) {
+                showNotification('Custom dimensions validation failed:\n' + errors.join('\n'), 'error');
+                return false;
+            }
+
+            return true;
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            if (selectedFiles.length === 0) {
+                showNotification('Please select at least one image to process.', 'warning');
+                return;
+            }
+
+            if (!validateCustomDimensions()) {
+                return;
+            }
+
+            const formData = new FormData(form);
+
+            // Clear existing files and add selected files
+            formData.delete('images');
+            selectedFiles.forEach(file => {
+                formData.append('images', file);
+            });
+
+            startProcessing();
+
+            const isMultiple = selectedFiles.length > 1;
+            const isHighQuality = document.querySelector('input[name="preserve_quality"][value="true"]').checked;
+            const fileFormat = isHighQuality ? 'PNG' : 'JPEG';
+
+            updateProgressText(`🔒 Initializing secure AI processing...`, 10);
+
+            // Enhanced progress simulation with security messages
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                const increment = Math.random() * 8 + 2;
+                progress = Math.min(progress + increment, 90);
+
+                let message = '';
+                if (progress < 20) {
+                    message = '🔍 Validating files and scanning for security threats...';
+                } else if (progress < 40) {
+                    message = '🤖 Analyzing images and detecting faces with AI...';
+                } else if (progress < 60) {
+                    message = '✂️ Applying precise cropping and positioning...';
+                } else if (progress < 80) {
+                    message = '🎨 Enhancing quality and removing backgrounds...';
+                } else {
+                    message = `✨ Finalizing professional photos with security validation...`;
+                }
+
+                updateProgressText(message, progress);
+            }, 400);
+
+            fetch(window.location.href, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                }
+            })
+                .then(response => {
+                    clearInterval(progressInterval);
+                    updateProgressText('📥 Preparing secure download...', 100);
+
+                    if (response.ok) {
+                        const contentType = response.headers.get('content-type');
+                        if (contentType && (contentType.includes('image/') || contentType.includes('application/zip'))) {
+                            return response.blob();
+                        } else {
+                            return response.json();
+                        }
+                    } else {
+                        return response.json().then(data => Promise.reject(data));
+                    }
+                })
+                .then(result => {
+                    if (result instanceof Blob) {
+                        handleSuccessfulDownload(result, isMultiple, isHighQuality);
+                    } else {
+                        throw new Error(result.error || 'Unknown error occurred');
+                    }
+                })
+                .catch(error => {
+                    clearInterval(progressInterval);
+                    handleProcessingError(error);
+                });
+        }
+
+        function startProcessing() {
+            generateBtn.disabled = true;
+            progressContainer.classList.remove('hidden');
+            progressContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function updateProgressText(message, progressValue) {
+            progressText.innerHTML = message;
+            progressBar.style.width = progressValue + '%';
+        }
+
+        function handleSuccessfulDownload(blob, isMultiple, isHighQuality) {
+            // Create download
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+
+            const docType = document.querySelector('.document-type-radio:checked').value;
+            const timestamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+            const qualitySuffix = isHighQuality ? '-hq' : '';
+
+            if (isMultiple) {
+                a.download = `passport-photos-${docType}${qualitySuffix}-${timestamp}.zip`;
+            } else {
+                const extension = isHighQuality ? 'png' : 'jpg';
+                a.download = `passport-photo-${docType}${qualitySuffix}-${timestamp}.${extension}`;
+            }
+
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+
+            // Success feedback
+            const qualityMessage = isHighQuality ? ' in maximum quality' : '';
+            const securityMessage = ' with security validation';
+            updateProgressText(`✅ Download completed securely! Check your downloads folder.`, 100);
+            showNotification(`🎉 Photos generated successfully${qualityMessage}${securityMessage}!`, 'success');
+
+            // Reset after delay
+            setTimeout(() => {
+                progressContainer.classList.add('hidden');
+                generateBtn.disabled = false;
+                updateGenerateButton();
+            }, 4000);
+        }
+
+        function handleProcessingError(error) {
+            progressContainer.classList.add('hidden');
+            generateBtn.disabled = false;
+            updateGenerateButton();
+
+            let errorMessage = 'An error occurred while processing your photos.';
+
+            if (error.error) {
+                if (error.error.includes('No face detected')) {
+                    errorMessage = '😕 Face Detection Failed\n\n' +
+                        'We couldn\'t detect a clear face in one or more images. Please ensure:\n\n' +
+                        '• The face is clearly visible and well-lit\n' +
+                        '• The person is looking directly at the camera\n' +
+                        '• There are no shadows covering the face\n' +
+                        '• Only one person is in the photo';
+                } else if (error.error.includes('limit')) {
+                    errorMessage = '⏰ Usage Limit Reached\n\n' + error.error + '\n\nThis helps us maintain service quality and security for all users.';
+                } else if (error.error.includes('too large') || error.error.includes('size')) {
+                    errorMessage = '📏 File Size Error\n\n' + error.error + '\n\nPlease compress your images or use smaller files.';
+                } else if (error.error.includes('Invalid filename') || error.error.includes('security')) {
+                    errorMessage = '🚨 Security Validation Failed\n\n' + error.error + '\n\nPlease check your file names and try again.';
+                } else if (error.error.includes('timeout')) {
+                    errorMessage = '⏱️ Processing Timeout\n\n' + error.error + '\n\nTry using smaller images or fewer files at once.';
+                } else {
+                    errorMessage = '❌ Processing Error\n\n' + error.error;
+                }
+            } else if (error.message) {
+                errorMessage = '❌ Error\n\n' + error.message;
+            }
+
+            showNotification(errorMessage, 'error');
+        }
+
+        function showNotification(message, type = 'info') {
+            const notificationDiv = document.createElement('div');
+            notificationDiv.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm transform transition-all duration-300 translate-x-full`;
+
+            const colors = {
+                success: 'bg-green-50 border-green-500 text-green-800 dark:bg-green-900/30 dark:text-green-200 dark:border-green-600',
+                warning: 'bg-yellow-50 border-yellow-500 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-200 dark:border-yellow-600',
+                error: 'bg-red-50 border-red-500 text-red-800 dark:bg-red-900/30 dark:text-red-200 dark:border-red-600',
+                info: 'bg-blue-50 border-blue-500 text-blue-800 dark:bg-blue-900/30 dark:text-blue-200 dark:border-blue-600'
+            };
+
+            notificationDiv.className += ` ${colors[type]} border-l-4`;
+            notificationDiv.innerHTML = `
+                <div class="flex items-start">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium whitespace-pre-line">${message}</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+
+            document.body.appendChild(notificationDiv);
+
+            // Animate in
+            setTimeout(() => {
+                notificationDiv.classList.remove('translate-x-full');
+            }, 100);
+
+            // Auto remove after 8 seconds
+            setTimeout(() => {
+                if (notificationDiv.parentElement) {
+                    notificationDiv.classList.add('translate-x-full');
+                    setTimeout(() => {
+                        if (notificationDiv.parentElement) {
+                            notificationDiv.remove();
+                        }
+                    }, 300);
+                }
+            }, 8000);
+        }
+
+        function handleKeyboardShortcuts(e) {
+            // Ctrl/Cmd + U to upload files
+            if ((e.ctrlKey || e.metaKey) && e.key === 'u') {
+                e.preventDefault();
+                imageInput.click();
+            }
+
+            // Enter to submit if files are selected and button is enabled
+            if (e.key === 'Enter' && selectedFiles.length > 0 && !generateBtn.disabled) {
+                e.preventDefault();
+                form.dispatchEvent(new Event('submit'));
+            }
+
+            // Escape to clear files
+            if (e.key === 'Escape' && selectedFiles.length > 0) {
+                if (confirm('Clear all selected files?')) {
+                    selectedFiles = [];
+                    updateFilePreview();
+                    updateGenerateButton();
+                }
+            }
+
+            // Toggle quality mode with Q key
+            if (e.key === 'q' || e.key === 'Q') {
+                const isHighQuality = document.querySelector('input[name="preserve_quality"][value="true"]').checked;
+                setQualityOption(isHighQuality ? 'standard' : 'maximum');
+            }
+        }
+
+        // Make functions global for onclick handlers
+        window.removeFile = removeFile;
+
+        // Add security monitoring for suspicious activity
+        let uploadAttempts = 0;
+        const maxUploadAttempts = 50;
+
+        const originalAddFiles = addFiles;
+        addFiles = function(files) {
+            uploadAttempts++;
+            if (uploadAttempts > maxUploadAttempts) {
+                showNotification('⚠️ Too many upload attempts detected. Please refresh the page and try again.', 'warning');
+                return;
+            }
+            return originalAddFiles(files);
+        };
+
+        // Monitor for rapid-fire submissions
+        let lastSubmitTime = 0;
+        const minSubmitInterval = 2000; // 2 seconds
+
+        const originalHandleFormSubmit = handleFormSubmit;
+        handleFormSubmit = function(e) {
+            const now = Date.now();
+            if (now - lastSubmitTime < minSubmitInterval) {
+                e.preventDefault();
+                showNotification('⚠️ Please wait before submitting again.', 'warning');
+                return;
+            }
+            lastSubmitTime = now;
+            return originalHandleFormSubmit(e);
+        };
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,1195 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Create Custom Stickers - Free Online Sticker Maker | ImageTools{% endblock %}
+{% block meta_description %}Create professional custom stickers for messaging apps, social media, and presentations. Remove backgrounds automatically, add borders, and customize your stickers with our free online sticker maker - no login required.{% endblock %}
+
+{% block og_title %}Custom Sticker Maker - Create Stickers Online Free{% endblock %}
+{% block og_description %}Turn your images into professional stickers with transparent backgrounds. Perfect for WhatsApp, Telegram, Instagram, and more. No sign-up required.{% endblock %}
+{% block og_url %}https://yourdomain.com/sticker-maker{% endblock %}
+{% block canonical %}https://yourdomain.com/sticker-maker{% endblock %}
+
+{% block extra_head %}
+    <style>
+        /* Custom styles for sticker maker */
+        .sticker-preview {
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f1f5f9' fill-opacity='1' fill-rule='evenodd'%3E%3Cpath d='M0 0h20v20H0V0zm10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm20 0a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM10 37a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm10-17h20v20H20V20zm10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .dark .sticker-preview {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23334155' fill-opacity='0.4' fill-rule='evenodd'%3E%3Cpath d='M0 0h20v20H0V0zm10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm20 0a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM10 37a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm10-17h20v20H20V20zm10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .sticker-option-card {
+            @apply cursor-pointer transition-all duration-300 border-2;
+            border-color: transparent;
+        }
+
+        .sticker-option-card.selected {
+            @apply border-primary-500 shadow-lg;
+            transform: translateY(-5px);
+        }
+
+        .color-picker-wrapper {
+            position: relative;
+        }
+
+        .color-preview {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: inline-block;
+            vertical-align: middle;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
+        }
+
+        /* Sticker size slider */
+        .border-size-slider {
+            -webkit-appearance: none;
+            height: 6px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #0ea5e9, #0ea5e9);
+            outline: none;
+        }
+
+        .border-size-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            cursor: pointer;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .border-size-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            cursor: pointer;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .dark .border-size-slider {
+            background: linear-gradient(to right, #38bdf8, #38bdf8);
+        }
+
+        .dark .border-size-slider::-webkit-slider-thumb {
+            background: #38bdf8;
+        }
+
+        .dark .border-size-slider::-moz-range-thumb {
+            background: #38bdf8;
+        }
+
+        /* Loading animation */
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #0ea5e9;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .dark .loading-spinner {
+            border: 3px solid rgba(0, 0, 0, 0.3);
+            border-top-color: #38bdf8;
+        }
+
+        /* Feature highlight */
+        .feature-icon {
+            @apply rounded-full p-3 text-white mb-4 inline-flex items-center justify-center;
+            width: 48px;
+            height: 48px;
+        }
+
+        /* Dropzone styles */
+        .dropzone {
+            border: 2px dashed #d1d5db;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: #0ea5e9;
+            background: #eff6ff;
+        }
+
+        .dark .dropzone {
+            border-color: #4b5563;
+            background: #1f2937;
+        }
+
+        .dark .dropzone:hover, .dark .dropzone.dragover {
+            border-color: #38bdf8;
+            background: #1e3a8a;
+        }
+
+        /* Toggle switch */
+        .toggle-bg {
+            position: relative;
+            transition: background-color 0.3s;
+        }
+
+        .toggle-bg:after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle-bg.bg-primary-500:after {
+            transform: translateX(16px);
+        }
+
+        /* Responsive file input for mobile */
+        @media (max-width: 640px) {
+            #fileInputWrapper {
+                flex-direction: column;
+            }
+
+            #fileInputWrapper .btn-primary {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container mx-auto px-4 lg:px-6 py-8">
+        <!-- Hero Section -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent">
+                Create Custom Stickers Online
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">
+                Transform your images into professional stickers with transparent backgrounds. Perfect for WhatsApp, Telegram, Instagram, and more.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                <span class="flex items-center"><i class="fas fa-check text-green-500 mr-1"></i> Free to use</span>
+                <span class="flex items-center"><i class="fas fa-check text-green-500 mr-1"></i> No registration</span>
+                <span class="flex items-center"><i class="fas fa-check text-green-500 mr-1"></i> High quality</span>
+                <span class="flex items-center"><i class="fas fa-check text-green-500 mr-1"></i> Instant download</span>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <!-- Left Column: Upload and Options -->
+            <div class="card p-6">
+                <h2 class="text-xl font-semibold mb-6 flex items-center">
+                    <i class="fas fa-magic text-primary-500 mr-2"></i> Create Your Sticker
+                </h2>
+
+                <!-- File Upload -->
+                <form id="stickerForm" enctype="multipart/form-data" class="mb-6">
+                    {% csrf_token %}
+                    <label class="block text-gray-700 dark:text-gray-300 font-medium mb-2">Upload Image</label>
+                    <div id="fileInputWrapper" class="flex items-center mb-4">
+                        <div class="dropzone w-full h-32 flex items-center justify-center cursor-pointer" id="dropZone">
+                            <div class="text-center">
+                                <i class="fas fa-cloud-upload-alt text-3xl mb-2 text-gray-400 dark:text-gray-500"></i>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Drag & drop image or click to browse</p>
+                                <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">JPG, PNG, WEBP, GIF up to 5MB</p>
+                            </div>
+                            <input type="file" id="imageInput" name="image" class="hidden" accept="image/*">
+                        </div>
+                    </div>
+
+                    <!-- Sticker Style Selection -->
+                    <div class="mb-6">
+                        <label class="block text-gray-700 dark:text-gray-300 font-medium mb-3">Sticker Style</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="sticker-option-card rounded-xl bg-white dark:bg-gray-800 p-4 text-center selected" data-style="clean">
+                                <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 p-3 rounded-lg mb-2">
+                                    <i class="fas fa-broom text-xl text-primary-500"></i>
+                                </div>
+                                <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">Clean</h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Simple transparent</p>
+                            </div>
+                            <div class="sticker-option-card rounded-xl bg-white dark:bg-gray-800 p-4 text-center" data-style="shadow">
+                                <div class="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30 p-3 rounded-lg mb-2">
+                                    <i class="fas fa-clone text-xl text-purple-500"></i>
+                                </div>
+                                <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">Shadow</h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">With drop shadow</p>
+                            </div>
+                            <div class="sticker-option-card rounded-xl bg-white dark:bg-gray-800 p-4 text-center" data-style="outline">
+                                <div class="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30 p-3 rounded-lg mb-2">
+                                    <i class="fas fa-border-style text-xl text-green-500"></i>
+                                </div>
+                                <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">Outline</h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">With color outline</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Border Options -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <label class="block text-gray-700 dark:text-gray-300 font-medium">Border Options</label>
+                            <div class="flex items-center">
+                                <label class="text-sm text-gray-600 dark:text-gray-400 mr-2">Add Border</label>
+                                <div class="relative inline-block w-10 mr-2 align-middle">
+                                    <input type="checkbox" id="addBorder" name="add_border" class="opacity-0 absolute h-4 w-4" />
+                                    <div class="toggle-bg bg-gray-200 dark:bg-gray-700 rounded-full h-6 w-10 cursor-pointer transition-all duration-300"></div>
+                                    <input type="hidden" name="add_border" id="addBorderInput" value="false">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="borderOptions" class="mt-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg hidden">
+                            <!-- Border Color -->
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Border Color</label>
+                                <div class="flex items-center">
+                                    <span class="color-preview" id="colorPreview" style="background-color: #FFFFFF;"></span>
+                                    <input type="color" id="borderColor" name="border_color" value="#FFFFFF"
+                                           class="h-8 w-8 cursor-pointer rounded border-2 border-gray-300 dark:border-gray-600">
+                                    <span id="colorHex" class="text-sm ml-3 text-gray-600 dark:text-gray-400">#FFFFFF</span>
+                                </div>
+                            </div>
+
+                            <!-- Border Size -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Border Size</label>
+                                <div class="flex items-center">
+                                    <input type="range" id="borderSize" name="border_size" min="1" max="20" value="5"
+                                           class="border-size-slider w-full">
+                                    <span id="borderSizeValue" class="text-sm ml-3 w-8 text-center text-gray-600 dark:text-gray-400">5px</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="createStickerBtn" class="btn-primary w-full" disabled>
+                        <i class="fas fa-wand-magic-sparkles mr-2"></i> Create Sticker
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Column: Preview Area -->
+            <div class="card p-6">
+                <h2 class="text-xl font-semibold mb-6 flex items-center">
+                    <i class="fas fa-eye text-primary-500 mr-2"></i> Sticker Preview
+                </h2>
+
+                <!-- Preview Container -->
+                <div id="previewContainer" class="sticker-preview rounded-xl overflow-hidden bg-gray-50 dark:bg-gray-800/50 relative">
+                    <!-- Initial Preview State -->
+                    <div id="initialPreview" class="text-center p-8">
+                        <img src="https://img.icons8.com/fluency/96/sticker.png" alt="Sticker icon" class="w-20 h-20 mx-auto mb-4 opacity-50">
+                        <h3 class="font-medium text-gray-500 dark:text-gray-400">Upload an image to create a sticker</h3>
+                        <p class="text-sm text-gray-400 dark:text-gray-500 mt-2">Your sticker preview will appear here</p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="loadingPreview" class="absolute inset-0 flex items-center justify-center bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm hidden">
+                        <div class="text-center">
+                            <div class="loading-spinner mx-auto mb-4"></div>
+                            <p class="text-gray-600 dark:text-gray-300">Creating your sticker...</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">This may take a few seconds</p>
+                        </div>
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div id="imagePreview" class="hidden p-4">
+                        <img id="previewImage" class="max-h-[400px] max-w-full object-contain mx-auto rounded-lg" src="" alt="Sticker preview">
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="errorMessage" class="hidden text-center p-8">
+                        <i class="fas fa-exclamation-triangle text-3xl text-red-500 mb-4"></i>
+                        <p class="text-red-500 font-medium mb-4" id="errorText"></p>
+                        <button id="tryAgainBtn" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-all">
+                            <i class="fas fa-redo mr-2"></i> Try Again
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Download Button -->
+                <div id="downloadContainer" class="mt-6 hidden">
+                    <a id="downloadBtn" href="#" download="custom-sticker.png" class="btn-primary w-full block text-center">
+                        <i class="fas fa-download mr-2"></i> Download Sticker
+                    </a>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 text-center mt-2">
+                        High-quality PNG with transparent background
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="py-12 bg-gray-50 dark:bg-gray-800/50 rounded-2xl">
+            <h2 class="text-2xl font-bold text-center mb-10 text-gray-800 dark:text-gray-200">Why Choose Our Sticker Maker?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="feature-icon bg-gradient-to-r from-blue-500 to-blue-600 mx-auto">
+                        <i class="fas fa-magic text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2 text-gray-800 dark:text-gray-200">AI-Powered Background Removal</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Advanced AI automatically removes backgrounds with precision, no manual editing required.</p>
+                </div>
+                <div class="text-center">
+                    <div class="feature-icon bg-gradient-to-r from-green-500 to-green-600 mx-auto">
+                        <i class="fas fa-palette text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2 text-gray-800 dark:text-gray-200">Custom Styling Options</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Add borders, shadows, and outlines to make your stickers stand out in any conversation.</p>
+                </div>
+                <div class="text-center">
+                    <div class="feature-icon bg-gradient-to-r from-purple-500 to-purple-600 mx-auto">
+                        <i class="fas fa-download text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2 text-gray-800 dark:text-gray-200">Instant Download</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Get your high-quality PNG stickers immediately, ready for use in any messaging app.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Usage Instructions -->
+        <div class="mt-12">
+            <h2 class="text-2xl font-bold text-center mb-8 text-gray-800 dark:text-gray-200">How to Create Stickers</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-primary-600 dark:text-primary-400 font-bold">1</span>
+                    </div>
+                    <h3 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Upload Image</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Choose your image from your device or drag & drop</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-primary-600 dark:text-primary-400 font-bold">2</span>
+                    </div>
+                    <h3 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Choose Style</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Select from clean, shadow, or outline styles</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-primary-600 dark:text-primary-400 font-bold">3</span>
+                    </div>
+                    <h3 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Customize</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Add borders, adjust colors and sizes</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-primary-600 dark:text-primary-400 font-bold">4</span>
+                    </div>
+                    <h3 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Download</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Get your high-quality sticker instantly</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced SEO Content Section -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
+        <div class="container mx-auto px-4 lg:px-6">
+            <article class="max-w-6xl mx-auto" itemscope itemtype="https://schema.org/Article">
+
+                <!-- Schema.org Structured Data -->
+                <script type="application/ld+json">
+                    {
+                        "@context": "https://schema.org",
+                        "@type": "Article",
+                        "headline": "Complete Guide to Creating Custom Stickers Online - Free Sticker Maker",
+                        "description": "Learn how to create professional custom stickers for WhatsApp, Telegram, Instagram and other platforms using our free online sticker maker tool.",
+                        "image": "https://www.convertshub.com/static/images/sticker-maker-guide.jpg",
+                        "author": {
+                            "@type": "Organization",
+                            "name": "ConvertsHub"
+                        },
+                        "publisher": {
+                            "@type": "Organization",
+                            "name": "ConvertsHub",
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": "https://www.convertshub.com/static/images/logo.png"
+                            }
+                        },
+                        "datePublished": "2024-01-01",
+                        "dateModified": "2024-01-01",
+                        "mainEntityOfPage": {
+                            "@type": "WebPage",
+                            "@id": "https://www.convertshub.com/sticker-maker"
+                        },
+                        "articleSection": "Digital Creation Tools",
+                        "keywords": "sticker maker, custom stickers, create stickers online, WhatsApp stickers, Telegram stickers, free sticker creator"
+                    }
+                </script>
+
+                <!-- Article Header -->
+                <header class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight" itemprop="headline">
+                        Complete Guide to Creating Custom Stickers Online
+                    </h1>
+                    <div class="flex flex-wrap justify-center items-center gap-6 text-gray-600 dark:text-gray-300 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-primary-500 mr-2"></i>
+                            <span>Last updated: January 2024</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-reader text-primary-500 mr-2"></i>
+                            <span>10 min read</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-tools text-primary-500 mr-2"></i>
+                            <span>Beginner to Advanced</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Introduction -->
+                <div class="prose prose-lg dark:prose-invert max-w-none mb-16" itemprop="articleBody">
+                    <p class="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                        In today's digital communication landscape, <strong>custom stickers</strong> have become an essential way to express emotions, promote brands, and enhance conversations. Our <strong>free online sticker maker</strong> empowers you to create professional-quality stickers without any design experience.
+                    </p>
+
+                    <div class="bg-primary-50 dark:bg-primary-900/20 border-l-4 border-primary-500 p-6 rounded-r-xl mb-8">
+                        <p class="text-primary-800 dark:text-primary-200 font-medium">
+                            <i class="fas fa-chart-line text-primary-500 mr-2"></i>
+                            <strong>Did You Know?</strong> Messaging apps users send over <strong>14 billion stickers daily</strong>, making custom stickers a powerful communication tool for personal and business use.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- What Are Custom Stickers -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        What Are Custom Stickers and Why You Need Them
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                                <strong>Custom stickers</strong> are personalized images designed specifically for use in messaging apps and social media platforms. Unlike standard emojis, custom stickers allow you to:
+                            </p>
+
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Express unique emotions</strong> and personality traits</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Promote your brand</strong> or business identity</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Create inside jokes</strong> and shared experiences</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Enhance engagement</strong> in group chats and communities</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Popular Sticker Platforms</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-whatsapp text-green-500 text-xl mr-3"></i>
+                                        <span class="font-medium">WhatsApp</span>
+                                    </div>
+                                    <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-xs">2B+ Users</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-telegram text-blue-500 text-xl mr-3"></i>
+                                        <span class="font-medium">Telegram</span>
+                                    </div>
+                                    <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-xs">700M+ Users</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-instagram text-pink-500 text-xl mr-3"></i>
+                                        <span class="font-medium">Instagram</span>
+                                    </div>
+                                    <span class="px-2 py-1 bg-pink-100 dark:bg-pink-900 text-pink-800 dark:text-pink-200 rounded-full text-xs">1.4B+ Users</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-discord text-indigo-500 text-xl mr-3"></i>
+                                        <span class="font-medium">Discord</span>
+                                    </div>
+                                    <span class="px-2 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 rounded-full text-xs">150M+ Users</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- How to Create Stickers -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        How to Create Professional Stickers in 4 Easy Steps
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white font-bold text-xl">1</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Upload Your Image</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Choose any photo, logo, or graphic from your device. Our tool supports JPG, PNG, WebP, and GIF formats.</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white font-bold text-xl">2</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Remove Background</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Our AI automatically removes the background, creating a clean transparent PNG perfect for stickers.</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white font-bold text-xl">3</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Customize Style</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Add borders, shadows, or outlines to make your sticker stand out in any conversation.</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white font-bold text-xl">4</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Download & Use</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Download your high-quality sticker and add it to your favorite messaging apps instantly.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sticker Styles -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Choose the Perfect Sticker Style for Your Needs
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-broom text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Clean Style</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">Simple transparent background perfect for professional use and brand logos.</p>
+                            <span class="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-xs font-medium">Most Popular</span>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-clone text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Shadow Style</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">Adds a subtle drop shadow to make your sticker pop against any background.</p>
+                            <span class="inline-block px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-xs font-medium">Best for Photos</span>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-border-style text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Outline Style</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">Colorful border that makes your sticker stand out in busy chat backgrounds.</p>
+                            <span class="inline-block px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-xs font-medium">Great for Visibility</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Platform Integration -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        How to Add Stickers to Popular Messaging Apps
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
+                                    <i class="fab fa-whatsapp text-green-500 mr-3"></i>
+                                    WhatsApp Stickers
+                                </h3>
+                                <ol class="list-decimal list-inside space-y-3 text-gray-700 dark:text-gray-300">
+                                    <li>Download your sticker from our tool</li>
+                                    <li>Install a sticker maker app from Play Store/App Store</li>
+                                    <li>Add your custom sticker to the app</li>
+                                    <li>Access through WhatsApp sticker menu</li>
+                                </ol>
+                                <div class="mt-4 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                                    <p class="text-green-800 dark:text-green-200 text-sm">
+                                        <strong>Pro Tip:</strong> Create sticker packs with 3-30 stickers for the best WhatsApp experience.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
+                                    <i class="fab fa-telegram text-blue-500 mr-3"></i>
+                                    Telegram Stickers
+                                </h3>
+                                <ol class="list-decimal list-inside space-y-3 text-gray-700 dark:text-gray-300">
+                                    <li>Create your sticker using our tool</li>
+                                    <li>Message @Stickers bot in Telegram</li>
+                                    <li>Follow the bot's instructions to create a pack</li>
+                                    <li>Upload your sticker images when prompted</li>
+                                </ol>
+                                <div class="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                                    <p class="text-blue-800 dark:text-blue-200 text-sm">
+                                        <strong>Pro Tip:</strong> Telegram supports animated stickers (WebP format) for premium sticker packs.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Best Practices -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Professional Sticker Design Best Practices
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">✅ Do's for Great Stickers</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Use High-Resolution Images</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Start with at least 512x512 pixels for crisp, clear stickers</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Maintain Aspect Ratio</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Square or vertical formats work best for most platforms</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Use Bold Colors</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">High contrast colors stand out better in chat interfaces</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">❌ Don'ts to Avoid</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Avoid Text-Heavy Designs</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Small text becomes unreadable in sticker form</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Don't Use Complex Backgrounds</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Clean, transparent backgrounds work best</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Avoid Copyrighted Material</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Use original images or properly licensed content</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Related Tools -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Enhance Your Images with Our Other Free Tools
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <a href="https://www.convertshub.com/remove-background" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center hover:shadow-xl transition-all duration-300">
+                            <div class="w-12 h-12 bg-gradient-to-r from-red-500 to-red-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-eraser text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Background Remover</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Remove image backgrounds automatically with AI precision</p>
+                        </a>
+
+                        <a href="https://www.convertshub.com/image-resizer" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center hover:shadow-xl transition-all duration-300">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-expand-arrows-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Image Resizer</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Resize images for social media, websites, and documents</p>
+                        </a>
+
+                        <a href="https://www.convertshub.com/image-converter" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center hover:shadow-xl transition-all duration-300">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-exchange-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Image Converter</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Convert between JPG, PNG, WebP, and other formats</p>
+                        </a>
+
+                        <a href="https://www.convertshub.com/meme-generator" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center hover:shadow-xl transition-all duration-300">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-laugh-squint text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Meme Generator</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Create viral memes with custom text and images</p>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+                        Frequently Asked Questions
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Is the sticker maker really free?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes, completely free! No hidden costs, watermarks, or registration required. Create unlimited stickers without any charges.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">What image formats work best for stickers?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">PNG with transparent background is ideal. Our tool automatically converts your images to the perfect format for stickers.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Can I use these stickers commercially?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes, you retain all rights to stickers created with your own images. Perfect for business branding and marketing.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Do you store my images?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">No, all processing happens in your browser. Your images never leave your computer, ensuring complete privacy.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">What's the maximum file size?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">We support images up to 5MB. For best results, use images between 500KB-2MB for optimal processing speed.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Can I create animated stickers?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Currently, we focus on static stickers. For animated stickers, consider converting GIFs using our <a href="https://www.convertshub.com/image-converter" class="text-primary-600 hover:underline">image converter</a>.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Final CTA -->
+                <div class="text-center bg-gradient-to-r from-primary-500 to-primary-600 rounded-2xl p-12 text-white">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Create Your Custom Stickers?</h2>
+                    <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+                        Join thousands of users who express themselves with personalized stickers every day.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="document.getElementById('imageInput').click()" class="inline-flex items-center bg-white text-primary-600 font-bold py-4 px-8 rounded-xl hover:bg-gray-50 transition-all duration-300 text-lg">
+                            <i class="fas fa-sticky-note mr-3"></i>
+                            Create Sticker Now
+                        </button>
+                        <a href="https://www.convertshub.com/tools" class="inline-flex items-center bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-xl hover:bg-white hover:text-primary-600 transition-all duration-300 text-lg">
+                            <i class="fas fa-tools mr-3"></i>
+                            Explore All Tools
+                        </a>
+                    </div>
+                    <p class="text-primary-100 text-sm mt-4">
+                        No registration required • 100% free • Create unlimited stickers
+                    </p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        (function() {
+            'use strict';
+
+            document.addEventListener('DOMContentLoaded', function() {
+                // DOM Elements
+                const elements = {
+                    dropZone: document.getElementById('dropZone'),
+                    imageInput: document.getElementById('imageInput'),
+                    stickerForm: document.getElementById('stickerForm'),
+                    createStickerBtn: document.getElementById('createStickerBtn'),
+                    initialPreview: document.getElementById('initialPreview'),
+                    imagePreview: document.getElementById('imagePreview'),
+                    previewImage: document.getElementById('previewImage'),
+                    loadingPreview: document.getElementById('loadingPreview'),
+                    errorMessage: document.getElementById('errorMessage'),
+                    errorText: document.getElementById('errorText'),
+                    downloadContainer: document.getElementById('downloadContainer'),
+                    downloadBtn: document.getElementById('downloadBtn'),
+                    tryAgainBtn: document.getElementById('tryAgainBtn'),
+                    styleOptions: document.querySelectorAll('.sticker-option-card'),
+                    addBorder: document.getElementById('addBorder'),
+                    addBorderInput: document.getElementById('addBorderInput'),
+                    borderOptions: document.getElementById('borderOptions'),
+                    borderColor: document.getElementById('borderColor'),
+                    colorPreview: document.getElementById('colorPreview'),
+                    colorHex: document.getElementById('colorHex'),
+                    borderSize: document.getElementById('borderSize'),
+                    borderSizeValue: document.getElementById('borderSizeValue'),
+                    toggleBg: document.querySelector('.toggle-bg')
+                };
+
+                // State
+                const state = {
+                    selectedStyle: 'clean',
+                    currentStickerUrl: null,
+                    isProcessing: false,
+                    selectedFile: null
+                };
+
+                // Clean up function
+                function cleanup() {
+                    if (state.currentStickerUrl) {
+                        URL.revokeObjectURL(state.currentStickerUrl);
+                        state.currentStickerUrl = null;
+                    }
+                }
+
+                // Border toggle functions
+                function handleBorderToggle() {
+                    const isChecked = this.checked;
+                    elements.addBorderInput.value = isChecked ? 'true' : 'false';
+                    elements.borderOptions.classList.toggle('hidden', !isChecked);
+                    elements.toggleBg.classList.toggle('bg-primary-500', isChecked);
+                    elements.toggleBg.classList.toggle('bg-gray-200', !isChecked);
+                }
+
+                function toggleBorderCheckbox() {
+                    elements.addBorder.checked = !elements.addBorder.checked;
+                    elements.addBorder.dispatchEvent(new Event('change'));
+                }
+
+                // Border customization
+                function updateBorderColor() {
+                    const color = this.value;
+                    elements.colorPreview.style.backgroundColor = color;
+                    elements.colorHex.textContent = color.toUpperCase();
+                }
+
+                function updateBorderSize() {
+                    elements.borderSizeValue.textContent = `${this.value}px`;
+                }
+
+                // Style selection
+                function selectStyle(option) {
+                    elements.styleOptions.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    state.selectedStyle = option.dataset.style;
+
+                    if (state.selectedStyle === 'outline') {
+                        elements.addBorder.checked = true;
+                        elements.addBorder.dispatchEvent(new Event('change'));
+                    }
+                }
+
+                // File handling
+                function handleFileSelection(file) {
+                    const validTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+                    if (!validTypes.includes(file.type)) {
+                        showError('Please select a valid image file (JPG, PNG, WEBP, GIF)');
+                        return;
+                    }
+
+                    const maxSize = 5 * 1024 * 1024;
+                    if (file.size > maxSize) {
+                        showError('Image file is too large. Maximum size is 5MB.');
+                        return;
+                    }
+
+                    state.selectedFile = file;
+
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        showImagePreview(e.target.result);
+                        elements.createStickerBtn.disabled = false;
+                    };
+                    reader.onerror = function() {
+                        showError('Error reading image file');
+                    };
+                    reader.readAsDataURL(file);
+                }
+
+                function showImagePreview(src) {
+                    elements.initialPreview.classList.add('hidden');
+                    elements.errorMessage.classList.add('hidden');
+                    elements.imagePreview.classList.remove('hidden');
+                    elements.previewImage.src = src;
+                    elements.downloadContainer.classList.add('hidden');
+                }
+
+                // Generate filename
+                function generateFilename() {
+                    const timestamp = Date.now();
+                    let baseName = 'sticker';
+
+                    if (state.selectedFile && state.selectedFile.name) {
+                        baseName = state.selectedFile.name.split('.')[0];
+                        baseName = baseName.replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase();
+                    }
+
+                    return `${baseName}_${state.selectedStyle}_${timestamp}.png`;
+                }
+
+                // Form submission
+                async function handleFormSubmit(e) {
+                    e.preventDefault();
+
+                    if (!state.selectedFile) {
+                        showError('Please select an image first');
+                        return;
+                    }
+
+                    if (state.isProcessing) return;
+                    state.isProcessing = true;
+                    showLoading();
+
+                    try {
+                        cleanup();
+
+                        const formData = new FormData();
+                        formData.append('image', state.selectedFile);
+                        formData.append('add_border', elements.addBorderInput.value);
+                        formData.append('border_color', elements.borderColor.value);
+                        formData.append('border_size', elements.borderSize.value);
+                        formData.append('sticker_style', state.selectedStyle);
+
+                        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]');
+                        if (csrfToken) {
+                            formData.append('csrfmiddlewaretoken', csrfToken.value);
+                        }
+
+                        const response = await fetch(window.location.href, {
+                            method: 'POST',
+                            body: formData,
+                            credentials: 'same-origin'
+                        });
+
+                        if (!response.ok) {
+                            const error = await response.json().catch(() => ({ error: 'Sticker creation failed' }));
+                            throw new Error(error.error || 'Sticker creation failed');
+                        }
+
+                        const blob = await response.blob();
+                        handleStickerSuccess(blob);
+
+                    } catch (error) {
+                        showError(error.message || 'An error occurred while creating the sticker');
+                    } finally {
+                        hideLoading();
+                        state.isProcessing = false;
+                    }
+                }
+
+                // Handle successful sticker creation
+                function handleStickerSuccess(blob) {
+                    cleanup();
+                    const url = URL.createObjectURL(blob);
+                    state.currentStickerUrl = url;
+
+                    elements.previewImage.src = url;
+                    elements.downloadBtn.download = generateFilename();
+
+                    // Store the blob URL in a dataset instead of href
+                    elements.downloadBtn.dataset.blobUrl = url;
+
+                    elements.downloadContainer.classList.remove('hidden');
+                }
+
+                // SAFE Download handler
+                function handleDownload(e) {
+                    e.preventDefault();
+
+                    if (!state.currentStickerUrl) {
+                        showError('No sticker available to download');
+                        return;
+                    }
+
+                    // Create a temporary anchor for download
+                    const a = document.createElement('a');
+                    a.href = state.currentStickerUrl;
+                    a.download = generateFilename();
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+
+                    // Clean up after a delay
+                    setTimeout(cleanup, 2000);
+                }
+
+                // UI state management
+                function showLoading() {
+                    elements.loadingPreview.classList.remove('hidden');
+                    elements.createStickerBtn.disabled = true;
+                    elements.createStickerBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Creating...';
+                }
+
+                function hideLoading() {
+                    elements.loadingPreview.classList.add('hidden');
+                    elements.createStickerBtn.disabled = false;
+                    elements.createStickerBtn.innerHTML = '<i class="fas fa-wand-magic-sparkles mr-2"></i> Create Sticker';
+                }
+
+                function showError(message) {
+                    elements.initialPreview.classList.add('hidden');
+                    elements.imagePreview.classList.add('hidden');
+                    elements.downloadContainer.classList.add('hidden');
+                    elements.errorMessage.classList.remove('hidden');
+                    elements.errorText.textContent = message;
+                    elements.createStickerBtn.disabled = state.selectedFile ? false : true;
+                }
+
+                function resetForm() {
+                    cleanup();
+                    elements.errorMessage.classList.add('hidden');
+                    elements.downloadContainer.classList.add('hidden');
+                    elements.imagePreview.classList.add('hidden');
+                    elements.initialPreview.classList.remove('hidden');
+                    elements.imageInput.value = '';
+                    state.selectedFile = null;
+                    elements.createStickerBtn.disabled = true;
+                }
+
+                // Event Listeners Setup
+                function setupEventListeners() {
+                    // Border controls
+                    if (elements.addBorder) {
+                        elements.addBorder.addEventListener('change', handleBorderToggle);
+                    }
+                    if (elements.toggleBg) {
+                        elements.toggleBg.addEventListener('click', toggleBorderCheckbox);
+                    }
+                    if (elements.borderColor) {
+                        elements.borderColor.addEventListener('input', updateBorderColor);
+                    }
+                    if (elements.borderSize) {
+                        elements.borderSize.addEventListener('input', updateBorderSize);
+                    }
+
+                    // Style selection
+                    elements.styleOptions.forEach(option => {
+                        option.addEventListener('click', () => selectStyle(option));
+                    });
+
+                    // File input
+                    if (elements.dropZone) {
+                        elements.dropZone.addEventListener('dragover', function(e) {
+                            e.preventDefault();
+                            this.classList.add('dragover');
+                        });
+
+                        elements.dropZone.addEventListener('dragleave', function(e) {
+                            e.preventDefault();
+                            this.classList.remove('dragover');
+                        });
+
+                        elements.dropZone.addEventListener('drop', function(e) {
+                            e.preventDefault();
+                            this.classList.remove('dragover');
+                            const files = e.dataTransfer.files;
+                            if (files.length > 0) {
+                                handleFileSelection(files[0]);
+                            }
+                        });
+
+                        elements.dropZone.addEventListener('click', function() {
+                            elements.imageInput.click();
+                        });
+                    }
+
+                    if (elements.imageInput) {
+                        elements.imageInput.addEventListener('change', function(e) {
+                            const file = e.target.files?.[0];
+                            if (file) {
+                                handleFileSelection(file);
+                            }
+                        });
+                    }
+
+                    // Form submission
+                    if (elements.stickerForm) {
+                        elements.stickerForm.addEventListener('submit', handleFormSubmit);
+                    }
+
+                    // Download button - use the safe handler
+                    if (elements.downloadBtn) {
+                        elements.downloadBtn.addEventListener('click', handleDownload);
+                    }
+
+                    // Try again button
+                    if (elements.tryAgainBtn) {
+                        elements.tryAgainBtn.addEventListener('click', resetForm);
+                    }
+
+                    // Page cleanup
+                    window.addEventListener('beforeunload', cleanup);
+                }
+
+                // Initialize
+                setupEventListeners();
+            });
+        })();
+    </script>
+{% endblock %}

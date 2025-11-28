@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %}About ImageTools - Free Online Image Editor{% endblock %}
+{% block meta_description %}Learn about ImageTools, the free online image editing platform. No login required, secure processing, and professional-quality results for all your image needs.{% endblock %}
+
+{% block content %}
+    <div class="container mx-auto px-4 lg:px-6 py-12">
+        <!-- Hero Section -->
+        <div class="text-center mb-16">
+            <h1 class="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent mb-6">
+                About ImageTools
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                Professional image editing tools that work instantly in your browser. No uploads to servers, no watermarks, completely free to use.
+            </p>
+        </div>
+
+        <!-- Mission Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">Our Mission</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400 mb-4">
+                    We believe that powerful image editing tools should be accessible to everyone, regardless of technical expertise or budget. That's why we created ImageTools - a comprehensive suite of professional-grade image processing capabilities that run entirely in your browser.
+                </p>
+                <p class="text-lg text-gray-600 dark:text-gray-400">
+                    Our goal is to democratize image editing by providing tools that are fast, secure, and free, while maintaining the highest quality standards expected by professionals.
+                </p>
+            </div>
+            <div class="card p-8 bg-gradient-to-br from-primary-50 to-blue-50 dark:from-primary-900/20 dark:to-blue-900/20">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-primary-500 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-heart text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100">Our Values</h3>
+                </div>
+                <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-primary-500 mt-1 mr-3"></i>
+                        <span>Privacy and security first</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-primary-500 mt-1 mr-3"></i>
+                        <span>Accessibility for everyone</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-primary-500 mt-1 mr-3"></i>
+                        <span>Professional quality results</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-primary-500 mt-1 mr-3"></i>
+                        <span>No hidden costs or limitations</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-gray-900 dark:text-gray-100 mb-12">Why Choose ImageTools?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="card p-6 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">100% Secure</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        All processing happens in your browser. Your images never leave your device, ensuring complete privacy and security.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="card p-6 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bolt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Lightning Fast</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Instant processing with no upload wait times. Advanced algorithms optimized for speed and quality.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card p-6 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tools text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Professional Tools</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Comprehensive suite of editing tools including compression, resizing, format conversion, and more.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="card p-6 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Works Everywhere</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Responsive design works perfectly on desktop, tablet, and mobile devices. No apps to download.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="card p-6 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-star text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Premium Quality</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Advanced algorithms ensure the highest quality output with minimal quality loss during processing.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="card p-6 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Always Free</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        No subscriptions, no hidden fees, no watermarks. All features are completely free to use forever.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Section -->
+        <div class="card p-8 mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6 text-center">Powered by Modern Technology</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Client-Side Processing</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        Our tools leverage the power of modern web browsers and JavaScript to process images directly on your device. This approach ensures:
+                    </p>
+                    <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            Complete privacy - your images never leave your device
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            Instant processing with no upload delays
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            No server costs, keeping the service free
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            Works offline once the page is loaded
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Advanced Algorithms</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        We use state-of-the-art image processing algorithms to deliver professional results:
+                    </p>
+                    <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-cog text-blue-500 mt-1 mr-3"></i>
+                            Lanczos resampling for high-quality resizing
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-cog text-blue-500 mt-1 mr-3"></i>
+                            Perceptual color space processing
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-cog text-blue-500 mt-1 mr-3"></i>
+                            Edge-preserving compression algorithms
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-cog text-blue-500 mt-1 mr-3"></i>
+                            AI-powered background removal
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">Built by Databit IT Solutions</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8">
+                ImageTools is developed and maintained by Databit IT Solutions, a team of passionate developers and designers committed to creating exceptional web applications that solve real-world problems.
+            </p>
+            <div class="card p-8 max-w-2xl mx-auto">
+                <div class="flex items-center justify-center mb-4">
+                    <div class="w-16 h-16 bg-gradient-to-r from-primary-500 to-primary-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-code text-white text-2xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Our Expertise</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    With years of experience in web development, image processing, and user experience design, we're dedicated to providing tools that are both powerful and easy to use. We continuously improve our platform based on user feedback and the latest technological advances.
+                </p>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="text-center card p-8 bg-gradient-to-r from-primary-50 to-blue-50 dark:from-primary-900/20 dark:to-blue-900/20">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">Ready to Get Started?</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
+                Try our powerful image editing tools today. No registration required!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/tools" class="btn-primary">
+                    <i class="fas fa-tools mr-2"></i>
+                    Explore All Tools
+                </a>
+                <a href="/contact" class="btn-secondary">
+                    <i class="fas fa-envelope mr-2"></i>
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,1288 @@
+{#{% extends "base.html" %}#}
+{#{% load static %}#}
+{##}
+{#{% block title %}All Image Tools - Complete Photo Editing Suite | ImageToolsPro{% endblock %}#}
+{##}
+{#{% block meta_description %}Browse our complete collection of 50+ free image editing tools. Compress, resize, convert, edit and enhance your photos with professional results. No registration required.{% endblock %}#}
+{##}
+{#{% block keywords %}image tools, photo editor, compress image, resize image, convert image, edit photos online, free image tools{% endblock %}#}
+{##}
+{#{% block og_title %}Complete Image Tool Suite - 50+ Free Online Photo Editors{% endblock %}#}
+{##}
+{#{% block og_description %}Professional image editing tools for every need. All free, secure, and lightning-fast. Compress, resize, convert, edit images online.{% endblock %}#}
+{##}
+{#{% block content %}#}
+{##}
+{##}
+{#    <!-- Popular Tools -->#}
+{#    {% if popular_tools %}#}
+{#        <section class="section-popular" style="padding: 3rem 0; background: rgba(99, 102, 241, 0.05);">#}
+{#            <div class="container">#}
+{#                <h2 class="section-title text-center">#}
+{#                    <i class="fas fa-star" style="color: #f59e0b; margin-right: 0.5rem;"></i>#}
+{#                    Most Popular Tools#}
+{#                </h2>#}
+{#                <div class="tools-grid">#}
+{#                    {% for tool in popular_tools %}#}
+{#                        <a href="{{ tool.url }}" class="tool-card">#}
+{#                            <div class="tool-icon-wrapper" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">#}
+{#                                <i class="{{ tool.icon }}"></i>#}
+{#                            </div>#}
+{#                            <div class="tool-content">#}
+{#                                <h3 class="tool-name">{{ tool.name }}</h3>#}
+{#                                <p class="tool-description">{{ tool.description }}</p>#}
+{#                                <div class="tool-cta">#}
+{#                                    Use now <i class="fas fa-arrow-right"></i>#}
+{#                                </div>#}
+{#                            </div>#}
+{#                        </a>#}
+{#                    {% endfor %}#}
+{#                </div>#}
+{#            </div>#}
+{#        </section>#}
+{#    {% endif %}#}
+{##}
+{#    <!-- SEO Content Section -->#}
+{#    <section class="seo-content" style="padding: 3rem 0;">#}
+{#        <div class="container">#}
+{#            <article class="blog-style-content">#}
+{#                <h2>Complete Guide to Our Free Online Image Editing Tools</h2>#}
+{##}
+{#                <p>Welcome to ImageToolsPro, your ultimate destination for professional-grade image editing tools that are completely free to use. Whether you're a social media manager, photographer, blogger, or just someone who needs to edit images occasionally, we have the perfect tools for your needs.</p>#}
+{##}
+{#                <h3>Why Choose Our Image Tools?</h3>#}
+{#                <p>Our comprehensive suite of image editing tools offers several advantages over traditional software:</p>#}
+{##}
+{#                <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">#}
+{#                    <div class="feature-item">#}
+{#                        <i class="fas fa-bolt" style="color: var(--success-color); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>#}
+{#                        <h4>Lightning Fast Processing</h4>#}
+{#                        <p>All tools process your images directly in your browser for maximum speed and efficiency.</p>#}
+{#                    </div>#}
+{#                    <div class="feature-item">#}
+{#                        <i class="fas fa-shield-alt" style="color: var(--primary-color); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>#}
+{#                        <h4>100% Secure & Private</h4>#}
+{#                        <p>Your images never leave your computer. We process everything locally in your browser.</p>#}
+{#                    </div>#}
+{#                    <div class="feature-item">#}
+{#                        <i class="fas fa-money-bill-wave" style="color: var(--success-color); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>#}
+{#                        <h4>Completely Free</h4>#}
+{#                        <p>No hidden costs, no watermarks, no registration required. Use all tools for free, forever.</p>#}
+{#                    </div>#}
+{#                    <div class="feature-item">#}
+{#                        <i class="fas fa-desktop" style="color: var(--secondary-color); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>#}
+{#                        <h4>Works on All Devices</h4>#}
+{#                        <p>Optimized for desktop, tablet, and mobile devices. Edit images anywhere, anytime.</p>#}
+{#                    </div>#}
+{#                </div>#}
+{##}
+{#                <h3>Comprehensive Tool Categories</h3>#}
+{#                <p>Our tools are organized into intuitive categories to help you find exactly what you need:</p>#}
+{#            </article>#}
+{#        </div>#}
+{#    </section>#}
+{##}
+{#    <!-- All Tools by Category -->#}
+{#    <section class="section-categories" style="padding: 2rem 0;">#}
+{#        <div class="container">#}
+{#            {% for category, tools in categories.items %}#}
+{#                <div class="category-section" style="margin-bottom: 3rem;">#}
+{#                    <h2 class="category-title">#}
+{#                        {% if category == 'optimization' %}<i class="fas fa-tachometer-alt" style="color: #3b82f6; margin-right: 1rem;"></i>Image Optimization{% endif %}#}
+{#                        {% if category == 'transformation' %}<i class="fas fa-magic" style="color: #8b5cf6; margin-right: 1rem;"></i>Image Transformation{% endif %}#}
+{#                        {% if category == 'conversion' %}<i class="fas fa-exchange-alt" style="color: #10b981; margin-right: 1rem;"></i>Format Conversion{% endif %}#}
+{#                        {% if category == 'editing' %}<i class="fas fa-edit" style="color: #ef4444; margin-right: 1rem;"></i>Advanced Editing{% endif %}#}
+{#                        {% if category == 'protection' %}<i class="fas fa-shield-alt" style="color: #f59e0b; margin-right: 1rem;"></i>Image Protection{% endif %}#}
+{#                        {% if category == 'analysis' %}<i class="fas fa-chart-bar" style="color: #6366f1; margin-right: 1rem;"></i>Image Analysis{% endif %}#}
+{#                        {% if category == 'privacy' %}<i class="fas fa-user-secret" style="color: #6b7280; margin-right: 1rem;"></i>Privacy Tools{% endif %}#}
+{#                        {% if category == 'creation' %}<i class="fas fa-plus-circle" style="color: #ec4899; margin-right: 1rem;"></i>Content Creation{% endif %}#}
+{#                        {% if category == 'official' %}<i class="fas fa-certificate" style="color: #2563eb; margin-right: 1rem;"></i>Official Documents{% endif %}#}
+{#                    </h2>#}
+{##}
+{#                    <div class="tools-grid">#}
+{#                        {% for tool in tools %}#}
+{#                            <a href="{{ tool.url }}" class="tool-card">#}
+{#                                <div class="tool-icon-wrapper#}
+{#                        {% if category == 'optimization' %}bg-blue{% endif %}#}
+{#                        {% if category == 'transformation' %}bg-purple{% endif %}#}
+{#                        {% if category == 'conversion' %}bg-green{% endif %}#}
+{#                        {% if category == 'editing' %}bg-red{% endif %}#}
+{#                        {% if category == 'protection' %}bg-yellow{% endif %}#}
+{#                        {% if category == 'analysis' %}bg-indigo{% endif %}#}
+{#                        {% if category == 'privacy' %}bg-gray{% endif %}#}
+{#                        {% if category == 'creation' %}bg-pink{% endif %}#}
+{#                        {% if category == 'official' %}bg-blue-dark{% endif %}">#}
+{#                                    <i class="{{ tool.icon }}"></i>#}
+{#                                </div>#}
+{#                                <div class="tool-content">#}
+{#                                    <div class="tool-header">#}
+{#                                        <h3 class="tool-name">{{ tool.name }}</h3>#}
+{#                                        {% if tool.popular %}#}
+{#                                            <span class="popular-badge">Popular</span>#}
+{#                                        {% endif %}#}
+{#                                    </div>#}
+{#                                    <p class="tool-description">{{ tool.description }}</p>#}
+{#                                    <div class="tool-cta">#}
+{#                                        Try now <i class="fas fa-arrow-right"></i>#}
+{#                                    </div>#}
+{#                                </div>#}
+{#                            </a>#}
+{#                        {% endfor %}#}
+{#                    </div>#}
+{#                </div>#}
+{#            {% endfor %}#}
+{#        </div>#}
+{#    </section>#}
+{##}
+{#    <!-- Advanced SEO Content -->#}
+{#    <section class="advanced-seo" style="padding: 3rem 0; background: var(--card-bg);">#}
+{#        <div class="container">#}
+{#            <article class="blog-content">#}
+{#                <h2>Optimize Your Workflow with Professional Image Tools</h2>#}
+{##}
+{#                <h3>Image Optimization for Web Performance</h3>#}
+{#                <p>In today's digital landscape, website performance is crucial for user experience and SEO rankings. Our image optimization tools help you:</p>#}
+{#                <ul>#}
+{#                    <li>Reduce image file sizes by up to 80% without noticeable quality loss</li>#}
+{#                    <li>Improve website loading speeds and Core Web Vitals scores</li>#}
+{#                    <li>Optimize images for different screen sizes and resolutions</li>#}
+{#                    <li>Maintain visual quality while minimizing bandwidth usage</li>#}
+{#                </ul>#}
+{##}
+{#                <h3>Social Media Image Preparation</h3>#}
+{#                <p>Create perfectly sized images for every social media platform with our specialized tools:</p>#}
+{#                <div class="social-platforms" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0;">#}
+{#                    <div class="platform">#}
+{#                        <i class="fab fa-instagram" style="color: #E4405F; font-size: 1.25rem;"></i>#}
+{#                        <strong>Instagram:</strong> Square posts, stories, reels#}
+{#                    </div>#}
+{#                    <div class="platform">#}
+{#                        <i class="fab fa-facebook" style="color: #1877F2; font-size: 1.25rem;"></i>#}
+{#                        <strong>Facebook:</strong> Cover photos, posts, ads#}
+{#                    </div>#}
+{#                    <div class="platform">#}
+{#                        <i class="fab fa-twitter" style="color: #1DA1F2; font-size: 1.25rem;"></i>#}
+{#                        <strong>Twitter:</strong> Header images, tweet cards#}
+{#                    </div>#}
+{#                    <div class="platform">#}
+{#                        <i class="fab fa-linkedin" style="color: #0A66C2; font-size: 1.25rem;"></i>#}
+{#                        <strong>LinkedIn:</strong> Company pages, profile banners#}
+{#                    </div>#}
+{#                </div>#}
+{##}
+{#                <h3>Professional Image Editing Made Simple</h3>#}
+{#                <p>Our advanced editing tools bring professional capabilities to everyone:</p>#}
+{#                <ul>#}
+{#                    <li><strong>Background Removal:</strong> AI-powered automatic background removal</li>#}
+{#                    <li><strong>Batch Processing:</strong> Edit multiple images simultaneously</li>#}
+{#                    <li><strong>Format Conversion:</strong> Convert between 20+ image formats</li>#}
+{#                    <li><strong>Metadata Management:</strong> Protect your privacy by removing EXIF data</li>#}
+{#                </ul>#}
+{#            </article>#}
+{#        </div>#}
+{#    </section>#}
+{##}
+{#    <!-- CTA Section -->#}
+{#    <section class="cta-section" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%); padding: 4rem 0; text-align: center;">#}
+{#        <div class="container">#}
+{#            <h2 style="color: white; font-size: 2.5rem; margin-bottom: 1rem;">Need Help Choosing?</h2>#}
+{#            <p style="color: rgba(255,255,255,0.9); font-size: 1.25rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">#}
+{#                Not sure which tool is right for your project? Check out our tutorials and guides.#}
+{#            </p>#}
+{#            <div class="cta-buttons" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">#}
+{#                <a href="/tutorials" class="btn btn-light">#}
+{#                    <i class="fas fa-graduation-cap"></i>#}
+{#                    View Tutorials#}
+{#                </a>#}
+{#                <a href="/contact" class="btn btn-outline-light">#}
+{#                    <i class="fas fa-question-circle"></i>#}
+{#                    Get Help#}
+{#                </a>#}
+{#            </div>#}
+{#        </div>#}
+{#    </section>#}
+{#{% endblock %}#}
+{##}
+{#{% block extra_css %}#}
+{#    <style>#}
+{#        /* Hero Section */#}
+{#        .hero-section {#}
+{#            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);#}
+{#            padding: 4rem 0;#}
+{#            position: relative;#}
+{#        }#}
+{##}
+{#        .hero-title {#}
+{#            font-size: clamp(2.5rem, 5vw, 3.5rem);#}
+{#            font-weight: 800;#}
+{#            color: white;#}
+{#            margin-bottom: 1rem;#}
+{#            text-align: center;#}
+{#        }#}
+{##}
+{#        .hero-subtitle {#}
+{#            font-size: 1.25rem;#}
+{#            color: rgba(255, 255, 255, 0.9);#}
+{#            text-align: center;#}
+{#            max-width: 600px;#}
+{#            margin: 0 auto;#}
+{#        }#}
+{##}
+{#        .max-width-800 {#}
+{#            max-width: 800px;#}
+{#        }#}
+{##}
+{#        /* Section Styles */#}
+{#        .section-title {#}
+{#            font-size: 2.5rem;#}
+{#            font-weight: 700;#}
+{#            color: var(--text-color);#}
+{#            margin-bottom: 3rem;#}
+{#            text-align: center;#}
+{#        }#}
+{##}
+{#        .category-title {#}
+{#            font-size: 2rem;#}
+{#            font-weight: 700;#}
+{#            color: var(--text-color);#}
+{#            margin-bottom: 2rem;#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#        }#}
+{##}
+{#        /* Tools Grid */#}
+{#        .tools-grid {#}
+{#            display: grid;#}
+{#            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));#}
+{#            gap: 1.5rem;#}
+{#            margin-bottom: 2rem;#}
+{#        }#}
+{##}
+{#        @media (max-width: 768px) {#}
+{#            .tools-grid {#}
+{#                grid-template-columns: 1fr;#}
+{#                gap: 1rem;#}
+{#            }#}
+{#        }#}
+{##}
+{#        /* Tool Card */#}
+{#        .tool-card {#}
+{#            background: var(--card-bg);#}
+{#            border-radius: 12px;#}
+{#            padding: 1.5rem;#}
+{#            box-shadow: var(--shadow-md);#}
+{#            transition: all var(--transition-speed);#}
+{#            display: flex;#}
+{#            align-items: flex-start;#}
+{#            gap: 1rem;#}
+{#            text-decoration: none;#}
+{#            border: 1px solid var(--border-color);#}
+{#        }#}
+{##}
+{#        .tool-card:hover {#}
+{#            transform: translateY(-5px);#}
+{#            box-shadow: var(--shadow-xl);#}
+{#            border-color: var(--primary-color);#}
+{#        }#}
+{##}
+{#        .tool-icon-wrapper {#}
+{#            width: 60px;#}
+{#            height: 60px;#}
+{#            border-radius: 12px;#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            justify-content: center;#}
+{#            flex-shrink: 0;#}
+{#            transition: transform var(--transition-speed);#}
+{#        }#}
+{##}
+{#        .tool-card:hover .tool-icon-wrapper {#}
+{#            transform: scale(1.1);#}
+{#        }#}
+{##}
+{#        .tool-icon-wrapper i {#}
+{#            color: white;#}
+{#            font-size: 1.5rem;#}
+{#        }#}
+{##}
+{#        /* Color Variants for Categories */#}
+{#        .bg-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }#}
+{#        .bg-purple { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }#}
+{#        .bg-green { background: linear-gradient(135deg, #10b981, #059669); }#}
+{#        .bg-red { background: linear-gradient(135deg, #ef4444, #dc2626); }#}
+{#        .bg-yellow { background: linear-gradient(135deg, #f59e0b, #d97706); }#}
+{#        .bg-indigo { background: linear-gradient(135deg, #6366f1, #4f46e5); }#}
+{#        .bg-gray { background: linear-gradient(135deg, #6b7280, #4b5563); }#}
+{#        .bg-pink { background: linear-gradient(135deg, #ec4899, #db2777); }#}
+{#        .bg-blue-dark { background: linear-gradient(135deg, #2563eb, #1d4ed8); }#}
+{##}
+{#        .tool-content {#}
+{#            flex: 1;#}
+{#        }#}
+{##}
+{#        .tool-header {#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            gap: 0.5rem;#}
+{#            margin-bottom: 0.5rem;#}
+{#        }#}
+{##}
+{#        .tool-name {#}
+{#            font-size: 1.25rem;#}
+{#            font-weight: 600;#}
+{#            color: var(--text-color);#}
+{#            margin: 0;#}
+{#        }#}
+{##}
+{#        .tool-description {#}
+{#            color: var(--text-secondary);#}
+{#            font-size: 0.95rem;#}
+{#            margin-bottom: 1rem;#}
+{#            line-height: 1.5;#}
+{#        }#}
+{##}
+{#        .tool-cta {#}
+{#            color: var(--primary-color);#}
+{#            font-weight: 600;#}
+{#            font-size: 0.9rem;#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            gap: 0.5rem;#}
+{#            transition: gap var(--transition-speed);#}
+{#        }#}
+{##}
+{#        .tool-card:hover .tool-cta {#}
+{#            gap: 0.75rem;#}
+{#        }#}
+{##}
+{#        /* Popular Badge */#}
+{#        .popular-badge {#}
+{#            background: #fef3c7;#}
+{#            color: #92400e;#}
+{#            padding: 0.25rem 0.75rem;#}
+{#            border-radius: 9999px;#}
+{#            font-size: 0.75rem;#}
+{#            font-weight: 600;#}
+{#        }#}
+{##}
+{#        body.dark-mode .popular-badge {#}
+{#            background: #451a03;#}
+{#            color: #fef3c7;#}
+{#        }#}
+{##}
+{#        /* Blog Content Styles */#}
+{#        .blog-style-content {#}
+{#            max-width: 800px;#}
+{#            margin: 0 auto;#}
+{#        }#}
+{##}
+{#        .blog-style-content h2 {#}
+{#            font-size: 2rem;#}
+{#            color: var(--text-color);#}
+{#            margin-bottom: 1.5rem;#}
+{#        }#}
+{##}
+{#        .blog-style-content h3 {#}
+{#            font-size: 1.5rem;#}
+{#            color: var(--text-color);#}
+{#            margin: 2rem 0 1rem 0;#}
+{#        }#}
+{##}
+{#        .blog-style-content p {#}
+{#            color: var(--text-secondary);#}
+{#            line-height: 1.7;#}
+{#            margin-bottom: 1.5rem;#}
+{#        }#}
+{##}
+{#        .blog-style-content ul {#}
+{#            color: var(--text-secondary);#}
+{#            margin-bottom: 1.5rem;#}
+{#            padding-left: 1.5rem;#}
+{#        }#}
+{##}
+{#        .blog-style-content li {#}
+{#            margin-bottom: 0.5rem;#}
+{#            line-height: 1.6;#}
+{#        }#}
+{##}
+{#        /* Feature Items */#}
+{#        .feature-item {#}
+{#            background: var(--card-bg);#}
+{#            padding: 1.5rem;#}
+{#            border-radius: 12px;#}
+{#            text-align: center;#}
+{#            box-shadow: var(--shadow-sm);#}
+{#            transition: transform var(--transition-speed);#}
+{#        }#}
+{##}
+{#        .feature-item:hover {#}
+{#            transform: translateY(-3px);#}
+{#        }#}
+{##}
+{#        .feature-item h4 {#}
+{#            color: var(--text-color);#}
+{#            margin-bottom: 0.5rem;#}
+{#            font-size: 1.1rem;#}
+{#        }#}
+{##}
+{#        .feature-item p {#}
+{#            color: var(--text-secondary);#}
+{#            font-size: 0.9rem;#}
+{#            margin: 0;#}
+{#        }#}
+{##}
+{#        /* Social Platforms */#}
+{#        .platform {#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            gap: 0.5rem;#}
+{#            padding: 0.75rem;#}
+{#            background: var(--card-bg);#}
+{#            border-radius: 8px;#}
+{#            font-size: 0.9rem;#}
+{#        }#}
+{##}
+{#        /* CTA Buttons */#}
+{#        .btn-light {#}
+{#            background: white;#}
+{#            color: var(--primary-color);#}
+{#            padding: 0.75rem 1.5rem;#}
+{#            border-radius: 8px;#}
+{#            font-weight: 600;#}
+{#            text-decoration: none;#}
+{#            display: inline-flex;#}
+{#            align-items: center;#}
+{#            gap: 0.5rem;#}
+{#            transition: all var(--transition-speed);#}
+{#        }#}
+{##}
+{#        .btn-light:hover {#}
+{#            transform: translateY(-2px);#}
+{#            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);#}
+{#        }#}
+{##}
+{#        .btn-outline-light {#}
+{#            border: 2px solid white;#}
+{#            color: white;#}
+{#            background: transparent;#}
+{#            padding: 0.75rem 1.5rem;#}
+{#            border-radius: 8px;#}
+{#            font-weight: 600;#}
+{#            text-decoration: none;#}
+{#            display: inline-flex;#}
+{#            align-items: center;#}
+{#            gap: 0.5rem;#}
+{#            transition: all var(--transition-speed);#}
+{#        }#}
+{##}
+{#        .btn-outline-light:hover {#}
+{#            background: white;#}
+{#            color: var(--primary-color);#}
+{#            transform: translateY(-2px);#}
+{#        }#}
+{##}
+{#        /* Performance Optimizations */#}
+{#        .tool-card {#}
+{#            will-change: transform;#}
+{#        }#}
+{##}
+{#        .tool-icon-wrapper {#}
+{#            will-change: transform;#}
+{#        }#}
+{##}
+{#        /* Loading States */#}
+{#        .tools-grid {#}
+{#            opacity: 1;#}
+{#            transition: opacity 0.3s ease;#}
+{#        }#}
+{##}
+{#        .tools-grid.loading {#}
+{#            opacity: 0.6;#}
+{#        }#}
+{##}
+{#        /* Print Styles */#}
+{#        @media print {#}
+{#            .tool-card {#}
+{#                break-inside: avoid;#}
+{#                border: 1px solid #ddd;#}
+{#            }#}
+{##}
+{#            .cta-section {#}
+{#                display: none;#}
+{#            }#}
+{#        }#}
+{#    </style>#}
+{#{% endblock %}#}
+{##}
+{#{% block extra_js %}#}
+{#    <script>#}
+{#        // Performance optimization: Lazy load images#}
+{#        document.addEventListener('DOMContentLoaded', function() {#}
+{#            // Add loading state#}
+{#            const toolsGrid = document.querySelector('.tools-grid');#}
+{#            if (toolsGrid) {#}
+{#                toolsGrid.classList.add('loading');#}
+{##}
+{#                // Simulate loading completion#}
+{#                setTimeout(() => {#}
+{#                    toolsGrid.classList.remove('loading');#}
+{#                }, 500);#}
+{#            }#}
+{##}
+{#            // Intersection Observer for lazy loading#}
+{#            if ('IntersectionObserver' in window) {#}
+{#                const observer = new IntersectionObserver((entries) => {#}
+{#                    entries.forEach(entry => {#}
+{#                        if (entry.isIntersecting) {#}
+{#                            const card = entry.target;#}
+{#                            card.style.opacity = '1';#}
+{#                            observer.unobserve(card);#}
+{#                        }#}
+{#                    });#}
+{#                });#}
+{##}
+{#                document.querySelectorAll('.tool-card').forEach(card => {#}
+{#                    card.style.opacity = '0';#}
+{#                    card.style.transition = 'opacity 0.5s ease';#}
+{#                    observer.observe(card);#}
+{#                });#}
+{#            }#}
+{##}
+{#            // Smooth scroll for anchor links#}
+{#            document.querySelectorAll('a[href^="#"]').forEach(anchor => {#}
+{#                anchor.addEventListener('click', function (e) {#}
+{#                    e.preventDefault();#}
+{#                    const target = document.querySelector(this.getAttribute('href'));#}
+{#                    if (target) {#}
+{#                        target.scrollIntoView({#}
+{#                            behavior: 'smooth',#}
+{#                            block: 'start'#}
+{#                        });#}
+{#                    }#}
+{#                });#}
+{#            });#}
+{#        });#}
+{##}
+{#        // Track tool clicks for analytics#}
+{#        document.querySelectorAll('.tool-card').forEach(card => {#}
+{#            card.addEventListener('click', function() {#}
+{#                const toolName = this.querySelector('.tool-name').textContent;#}
+{#                // Here you can integrate with your analytics platform#}
+{#                console.log('Tool clicked:', toolName);#}
+{#            });#}
+{#        });#}
+{#    </script>#}
+{#{% endblock %}#}
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}All Image Tools - Complete Photo Editing Suite{% endblock %}
+
+{% block meta_description %}Browse our complete collection of free image editing tools. Compress, resize, convert, edit and enhance your photos with professional results.{% endblock %}
+
+{% block content %}
+    <!-- Header -->
+    <section class="py-16 bg-gradient-to-r from-primary-50 to-primary-100 dark:from-gray-800 dark:to-gray-700">
+        <div class="container mx-auto px-4 lg:px-6">
+            <div class="text-center max-w-3xl mx-auto">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                    Complete Image Tool Suite
+                </h1>
+                <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Professional image editing tools for every need. All free, secure, and lightning-fast.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Tools -->
+    {% if popular_tools %}
+        <section class="py-12 bg-white/50 dark:bg-gray-800/50">
+            <div class="container mx-auto px-4 lg:px-6">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8 text-center">
+                    <i class="fas fa-star text-yellow-500 mr-2"></i>
+                    Most Popular
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for tool in popular_tools %}
+                        <a href="{{ tool.url }}" class="card p-6 group">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-primary-500 to-primary-600 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="{{ tool.icon }} text-white text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">{{ tool.name }}</h3>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">{{ tool.description }}</p>
+                                    <div class="flex items-center text-primary-600 dark:text-primary-400 text-sm font-medium">
+                                        Use now <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    {% endif %}
+
+    <!-- All Tools by Category -->
+    <section class="py-12">
+        <div class="container mx-auto px-4 lg:px-6">
+            {% for category, tools in categories.items %}
+                <div class="mb-16 last:mb-0">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8 capitalize">
+                        {% if category == 'optimization' %}<i class="fas fa-tachometer-alt text-blue-500 mr-3"></i>Optimization{% endif %}
+                        {% if category == 'transformation' %}<i class="fas fa-magic text-purple-500 mr-3"></i>Transformation{% endif %}
+                        {% if category == 'conversion' %}<i class="fas fa-exchange-alt text-green-500 mr-3"></i>Conversion{% endif %}
+                        {% if category == 'editing' %}<i class="fas fa-edit text-red-500 mr-3"></i>Editing{% endif %}
+                        {% if category == 'protection' %}<i class="fas fa-shield-alt text-yellow-500 mr-3"></i>Protection{% endif %}
+                        {% if category == 'analysis' %}<i class="fas fa-chart-bar text-indigo-500 mr-3"></i>Analysis{% endif %}
+                        {% if category == 'privacy' %}<i class="fas fa-user-secret text-gray-500 mr-3"></i>Privacy{% endif %}
+                        {% if category == 'creation' %}<i class="fas fa-plus-circle text-pink-500 mr-3"></i>Creation{% endif %}
+                        {% if category == 'official' %}<i class="fas fa-certificate text-blue-600 mr-3"></i>Official{% endif %}
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {% for tool in tools %}
+                            <a href="{{ tool.url }}" class="card p-6 group">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r
+                            {% if category == 'optimization' %}from-blue-500 to-blue-600{% endif %}
+                            {% if category == 'transformation' %}from-purple-500 to-purple-600{% endif %}
+                            {% if category == 'conversion' %}from-green-500 to-green-600{% endif %}
+                            {% if category == 'editing' %}from-red-500 to-red-600{% endif %}
+                            {% if category == 'protection' %}from-yellow-500 to-yellow-600{% endif %}
+                            {% if category == 'analysis' %}from-indigo-500 to-indigo-600{% endif %}
+                            {% if category == 'privacy' %}from-gray-500 to-gray-600{% endif %}
+                            {% if category == 'creation' %}from-pink-500 to-pink-600{% endif %}
+                            {% if category == 'official' %}from-blue-600 to-blue-700{% endif %}
+                            rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                        <i class="{{ tool.icon }} text-white text-xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center space-x-2 mb-2">
+                                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ tool.name }}</h3>
+                                            {% if tool.popular %}
+                                                <span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs font-medium rounded-full">Popular</span>
+                                            {% endif %}
+                                        </div>
+                                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">{{ tool.description }}</p>
+                                        <div class="flex items-center text-primary-600 dark:text-primary-400 text-sm font-medium">
+                                            Try now <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-700 dark:to-primary-800">
+        <div class="container mx-auto px-4 lg:px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+                Need Help Choosing?
+            </h2>
+            <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+                Not sure which tool is right for your project? Check out our tutorials and guides.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/tutorials" class="inline-flex items-center bg-white text-primary-600 font-semibold py-3 px-6 rounded-xl hover:bg-gray-50 transition-all duration-300">
+                    <i class="fas fa-graduation-cap mr-2"></i>
+                    View Tutorials
+                </a>
+                <a href="/contact" class="inline-flex items-center bg-transparent border-2 border-white text-white font-semibold py-3 px-6 rounded-xl hover:bg-white hover:text-primary-600 transition-all duration-300">
+                    <i class="fas fa-question-circle mr-2"></i>
+                    Get Help
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Advanced SEO Content Section -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
+        <div class="container mx-auto px-4 lg:px-6">
+            <article class="max-w-6xl mx-auto">
+                <!-- Main Header -->
+                <header class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+                        Complete Guide to Free Online Image Editing Tools
+                    </h1>
+                    <div class="flex flex-wrap justify-center items-center gap-4 text-gray-600 dark:text-gray-300 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-primary-500 mr-2"></i>
+                            <span>Last updated: {% now "F j, Y" %}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-reader text-primary-500 mr-2"></i>
+                            <span>15 min read</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-tools text-primary-500 mr-2"></i>
+                            <span>50+ Tools Covered</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Table of Contents -->
+                <nav class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 mb-12 sticky top-24 z-10">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center">
+                        <i class="fas fa-list-ul text-primary-500 mr-3"></i>
+                        Table of Contents
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <a href="#why-choose" class="flex items-center text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>
+                            Why Choose Our Tools
+                        </a>
+                        <a href="#optimization" class="flex items-center text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>
+                            Image Optimization
+                        </a>
+                        <a href="#social-media" class="flex items-center text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>
+                            Social Media Tools
+                        </a>
+                        <a href="#advanced-editing" class="flex items-center text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>
+                            Advanced Editing
+                        </a>
+                        <a href="#formats" class="flex items-center text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>
+                            Format Conversion
+                        </a>
+                        <a href="#best-practices" class="flex items-center text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>
+                            Best Practices
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- Introduction -->
+                <div class="prose prose-lg dark:prose-invert max-w-none mb-16">
+                    <p class="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                        Welcome to <strong>ImageToolsPro</strong>, your ultimate destination for professional-grade image editing tools that are completely free to use. In today's digital landscape, compelling visuals are no longer optional—they're essential for engaging your audience and driving results.
+                    </p>
+
+                    <div class="bg-primary-50 dark:bg-primary-900/20 border-l-4 border-primary-500 p-6 rounded-r-xl mb-8">
+                        <p class="text-primary-800 dark:text-primary-200 font-medium">
+                            <i class="fas fa-lightbulb text-primary-500 mr-2"></i>
+                            <strong>Did You Know?</strong> Websites with optimized images load 2x faster and have 40% lower bounce rates. Our tools help you achieve this effortlessly.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Why Choose Section -->
+                <section id="why-choose" class="mb-16 scroll-mt-24">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 flex items-center">
+                        <i class="fas fa-trophy text-primary-500 mr-4"></i>
+                        Why Choose Our Image Tools?
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-bolt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Lightning Fast Processing</h3>
+                            <p class="text-gray-600 dark:text-gray-300">All tools process images directly in your browser using WebAssembly technology for maximum speed and efficiency.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-shield-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">100% Secure & Private</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Your images never leave your computer. We process everything locally with zero server uploads required.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-money-bill-wave text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Completely Free Forever</h3>
+                            <p class="text-gray-600 dark:text-gray-300">No hidden costs, no watermarks, no registration required. Access all 50+ tools for free, forever.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700">
+                            <div class="w-12 h-12 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-mobile-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Universal Compatibility</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Optimized for all devices and browsers. Edit images anywhere, anytime with consistent results.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Image Optimization Section -->
+                <section id="optimization" class="mb-16 scroll-mt-24">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 flex items-center">
+                        <i class="fas fa-tachometer-alt text-blue-500 mr-4"></i>
+                        Image Optimization for Web Performance
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8">
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                            In the era of Core Web Vitals and mobile-first indexing, image optimization has become critical for SEO and user experience. Our comprehensive optimization tools help you:
+                        </p>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
+                                    <i class="fas fa-chart-line text-green-500 mr-3"></i>
+                                    Performance Benefits
+                                </h3>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Reduce file sizes by up to 80%</strong> without noticeable quality loss</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Improve LCP scores</strong> by optimizing largest contentful paint images</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Decrease bounce rates</strong> with faster loading times</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Save bandwidth</strong> and reduce hosting costs</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
+                                    <i class="fas fa-cogs text-blue-500 mr-3"></i>
+                                    Technical Features
+                                </h3>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Smart compression algorithms</strong> with quality control</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Automatic format selection</strong> (WebP, AVIF, JPEG XL)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Responsive image generation</strong> for multiple screen sizes</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Progressive loading</strong> for better perceived performance</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Social Media Section -->
+                <section id="social-media" class="mb-16 scroll-mt-24">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 flex items-center">
+                        <i class="fas fa-hashtag text-purple-500 mr-4"></i>
+                        Social Media Image Preparation
+                    </h2>
+
+                    <p class="text-lg text-gray-700 dark:text-gray-300 mb-8">
+                        Each social media platform has unique image requirements. Our specialized tools ensure your visuals look perfect everywhere:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-pink-500 to-red-500 rounded-2xl p-6 text-white">
+                            <i class="fab fa-instagram text-2xl mb-4"></i>
+                            <h3 class="text-xl font-semibold mb-3">Instagram</h3>
+                            <ul class="text-sm space-y-2">
+                                <li>Square posts (1080x1080)</li>
+                                <li>Stories (1080x1920)</li>
+                                <li>Reels (1080x1920)</li>
+                                <li>Profile pictures (320x320)</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white">
+                            <i class="fab fa-facebook text-2xl mb-4"></i>
+                            <h3 class="text-xl font-semibold mb-3">Facebook</h3>
+                            <ul class="text-sm space-y-2">
+                                <li>Cover photos (820x312)</li>
+                                <li>Shared posts (1200x630)</li>
+                                <li>Event covers (1920x1080)</li>
+                                <li>Profile pictures (170x170)</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-blue-400 to-blue-500 rounded-2xl p-6 text-white">
+                            <i class="fab fa-twitter text-2xl mb-4"></i>
+                            <h3 class="text-xl font-semibold mb-3">Twitter</h3>
+                            <ul class="text-sm space-y-2">
+                                <li>Header (1500x500)</li>
+                                <li>Tweet cards (1200x628)</li>
+                                <li>Profile pictures (400x400)</li>
+                                <li>Moment covers (1280x720)</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-6 text-white">
+                            <i class="fab fa-linkedin text-2xl mb-4"></i>
+                            <h3 class="text-xl font-semibold mb-3">LinkedIn</h3>
+                            <ul class="text-sm space-y-2">
+                                <li>Company banner (1128x191)</li>
+                                <li>Profile banner (1584x396)</li>
+                                <li>Shared posts (1200x627)</li>
+                                <li>Article covers (1200x644)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Advanced Editing Section -->
+                <section id="advanced-editing" class="mb-16 scroll-mt-24">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 flex items-center">
+                        <i class="fas fa-magic text-red-500 mr-4"></i>
+                        Professional Image Editing Made Simple
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">AI-Powered Tools</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-eraser text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Background Removal</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">AI-powered automatic background removal with edge detection</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-robot text-purple-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Smart Enhancement</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Automatic color correction and quality improvement</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-bolt text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Batch Processing</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Edit multiple images simultaneously with consistent results</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Creative Features</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-palette text-blue-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Color Grading</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Professional color adjustment and filter application</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-yellow-100 dark:bg-yellow-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-crop-alt text-yellow-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Precision Editing</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Pixel-perfect cropping, resizing, and transformation</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-indigo-100 dark:bg-indigo-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-font text-indigo-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Text & Graphics</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Add text, shapes, and graphic elements to images</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Format Conversion Section -->
+                <section id="formats" class="mb-16 scroll-mt-24">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 flex items-center">
+                        <i class="fas fa-exchange-alt text-green-500 mr-4"></i>
+                        Comprehensive Format Conversion
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                            Convert between 20+ image formats with perfect quality preservation. Each format serves specific purposes:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-camera text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">JPEG</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Best for photographs with millions of colors</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-file-image text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">PNG</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Ideal for graphics with transparency</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fab fa-chrome text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">WebP</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Modern format with superior compression</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-vector-square text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">SVG</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Scalable vector graphics for logos</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Best Practices Section -->
+                <section id="best-practices" class="mb-16 scroll-mt-24">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 flex items-center">
+                        <i class="fas fa-graduation-cap text-yellow-500 mr-4"></i>
+                        Image Optimization Best Practices
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl p-8 text-white">
+                            <h3 class="text-2xl font-semibold mb-6">Technical Guidelines</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <span class="text-sm font-bold">1</span>
+                                    </div>
+                                    <p><strong>Choose the right format:</strong> Use WebP for web, JPEG for photos, PNG for transparency</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <span class="text-sm font-bold">2</span>
+                                    </div>
+                                    <p><strong>Optimize file sizes:</strong> Aim for images under 100KB for web use</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <span class="text-sm font-bold">3</span>
+                                    </div>
+                                    <p><strong>Use responsive images:</strong> Serve different sizes for different devices</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <span class="text-sm font-bold">4</span>
+                                    </div>
+                                    <p><strong>Implement lazy loading:</strong> Load images only when needed</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6">Quality & SEO Tips</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-search text-primary-500 text-xs"></i>
+                                    </div>
+                                    <p class="text-gray-700 dark:text-gray-300"><strong>Use descriptive filenames:</strong> Help search engines understand your images</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-tag text-primary-500 text-xs"></i>
+                                    </div>
+                                    <p class="text-gray-700 dark:text-gray-300"><strong>Add alt text:</strong> Essential for accessibility and SEO</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-sitemap text-primary-500 text-xs"></i>
+                                    </div>
+                                    <p class="text-gray-700 dark:text-gray-300"><strong>Optimize image sitemaps:</strong> Include images in your XML sitemap</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-mobile text-primary-500 text-xs"></i>
+                                    </div>
+                                    <p class="text-gray-700 dark:text-gray-300"><strong>Mobile-first optimization:</strong> Prioritize mobile image performance</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+                        Frequently Asked Questions
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Are my images secure?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Absolutely! All processing happens locally in your browser. Your images never leave your computer or get stored on our servers.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Is there any quality loss?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Our tools use advanced algorithms to minimize quality loss. You can adjust quality settings to find the perfect balance.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">What file formats do you support?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">We support 20+ formats including JPEG, PNG, WebP, GIF, SVG, BMP, TIFF, and more modern formats.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Do I need to create an account?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">No account required! All tools are completely free to use without any registration or login.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Final CTA -->
+                <div class="text-center bg-gradient-to-r from-primary-500 to-primary-600 rounded-2xl p-12 text-white">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Transform Your Images?</h2>
+                    <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+                        Join thousands of professionals who trust our tools for their daily image editing needs.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="/tools" class="inline-flex items-center bg-white text-primary-600 font-bold py-4 px-8 rounded-xl hover:bg-gray-50 transition-all duration-300 text-lg">
+                            <i class="fas fa-rocket mr-3"></i>
+                            Explore All Tools
+                        </a>
+                        <a href="/tutorials" class="inline-flex items-center bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-xl hover:bg-white hover:text-primary-600 transition-all duration-300 text-lg">
+                            <i class="fas fa-book mr-3"></i>
+                            View Tutorials
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <style>
+        /* Smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scroll margin for fixed header */
+        section[id] {
+            scroll-margin-top: 6rem;
+        }
+
+        /* Sticky table of contents */
+        .sticky {
+            position: sticky;
+        }
+
+        /* Prose styling for better readability */
+        .prose {
+            line-height: 1.75;
+        }
+
+        .prose p {
+            margin-bottom: 1.5em;
+        }
+
+        .prose ul, .prose ol {
+            margin-bottom: 1.5em;
+            padding-left: 1.5em;
+        }
+
+        .prose li {
+            margin-bottom: 0.5em;
+        }
+
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .sticky {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .bg-gradient-to-br,
+            .bg-gradient-to-r {
+                background: white !important;
+                color: black !important;
+            }
+
+            .sticky {
+                position: relative;
+            }
+        }
+    </style>
+
+    <script>
+        // Smooth scroll for table of contents
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Update active table of contents item
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary-600', 'dark:text-primary-400', 'font-semibold');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-primary-600', 'dark:text-primary-400', 'font-semibold');
+                }
+            });
+        });
+    </script>
+{% endblock %}
+
+

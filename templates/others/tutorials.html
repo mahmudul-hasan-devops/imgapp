@@ -1,0 +1,606 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Step-by-Step Image Editing Tutorials | Learn Professional Techniques{% endblock %}
+
+{% block meta_description %}Master image editing with our comprehensive step-by-step tutorials. Learn compression, resizing, background removal, watermarking, and advanced techniques for professional results.{% endblock %}
+
+{% block og_title %}Professional Image Editing Tutorials - Free Step-by-Step Guides{% endblock %}
+{% block og_description %}Learn professional image editing techniques with our detailed tutorials. From basic edits to advanced techniques, master every tool with step-by-step guidance.{% endblock %}
+
+{% block content %}
+    <div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+        <!-- Hero Section -->
+        <section class="relative py-20 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary-600/10 to-primary-500/5"></div>
+            <div class="container mx-auto px-4 lg:px-6 relative">
+                <div class="text-center max-w-4xl mx-auto">
+                    <div class="inline-flex items-center px-4 py-2 bg-primary-100 dark:bg-primary-900/30 rounded-full text-primary-700 dark:text-primary-300 text-sm font-medium mb-6">
+                        <i class="fas fa-graduation-cap mr-2"></i>
+                        Learn Image Editing
+                    </div>
+                    <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+                        Professional
+                        <span class="bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent">Tutorials</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
+                        Master image editing with our comprehensive step-by-step tutorials. From beginner basics to advanced professional techniques.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tutorial Categories -->
+        <section class="py-12">
+            <div class="container mx-auto px-4 lg:px-6">
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="tutorial-category-btn active px-6 py-3 rounded-xl bg-primary-500 text-white font-medium transition-all duration-300 hover:bg-primary-600" data-category="all">
+                        All Tutorials
+                    </button>
+                    <button class="tutorial-category-btn px-6 py-3 rounded-xl bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:bg-gray-50 dark:hover:bg-gray-700" data-category="beginner">
+                        Beginner
+                    </button>
+                    <button class="tutorial-category-btn px-6 py-3 rounded-xl bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:bg-gray-50 dark:hover:bg-gray-700" data-category="intermediate">
+                        Intermediate
+                    </button>
+                    <button class="tutorial-category-btn px-6 py-3 rounded-xl bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:bg-gray-50 dark:hover:bg-gray-700" data-category="advanced">
+                        Advanced
+                    </button>
+                    <button class="tutorial-category-btn px-6 py-3 rounded-xl bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:bg-gray-50 dark:hover:bg-gray-700" data-category="business">
+                        Business
+                    </button>
+                </div>
+
+                <!-- Featured Tutorial -->
+                <div class="mb-16">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Featured Tutorial</h2>
+                        <p class="text-lg text-gray-600 dark:text-gray-300">Our most comprehensive guide</p>
+                    </div>
+
+                    <div class="card overflow-hidden max-w-4xl mx-auto">
+                        <div class="lg:flex">
+                            <div class="lg:w-1/2">
+                                <img src="/static/images/tutorials/complete-workflow.jpg"
+                                     alt="Complete Image Editing Workflow"
+                                     class="w-full h-64 lg:h-full object-cover">
+                            </div>
+                            <div class="lg:w-1/2 p-8">
+                                <div class="flex items-center mb-4">
+                                <span class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-3 py-1 rounded-full text-sm font-medium mr-3">
+                                    Featured
+                                </span>
+                                    <span class="text-primary-600 dark:text-primary-400 font-medium text-sm">INTERMEDIATE</span>
+                                </div>
+                                <h3 class="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                                    Complete Professional Image Editing Workflow
+                                </h3>
+                                <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                                    Learn the complete professional workflow from raw image to final output. This comprehensive tutorial covers every aspect of professional image editing including optimization, enhancement, and delivery.
+                                </p>
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span>45 min tutorial</span>
+                                    </div>
+                                    <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                        <i class="fas fa-list mr-2"></i>
+                                        <span>12 steps</span>
+                                    </div>
+                                    <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                        <i class="fas fa-star mr-2"></i>
+                                        <span>4.9/5 rating</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary w-full lg:w-auto">
+                                    <i class="fas fa-play mr-2"></i>
+                                    Start Tutorial
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tutorials Grid -->
+        <section class="py-12">
+            <div class="container mx-auto px-4 lg:px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Beginner Tutorial 1 -->
+                    <div class="tutorial-item card overflow-hidden group" data-category="beginner">
+                        <div class="relative">
+                            <img src="/static/images/tutorials/basic-compression.jpg"
+                                 alt="Basic Image Compression"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Beginner
+                            </div>
+                            <div class="absolute top-4 right-4 bg-black/50 text-white px-2 py-1 rounded text-sm">
+                                <i class="fas fa-clock mr-1"></i>10 min
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Image Compression Basics: Reduce File Size Without Quality Loss
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Learn the fundamentals of image compression. Understand quality settings, format selection, and when to compress your images.
+                            </p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-list mr-2"></i>
+                                    <span>5 steps</span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-user mr-2"></i>
+                                    <span>2.1k completed</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-2 rounded-lg font-medium hover:from-green-600 hover:to-green-700 transition-all duration-300">
+                                Start Tutorial
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Beginner Tutorial 2 -->
+                    <div class="tutorial-item card overflow-hidden group" data-category="beginner">
+                        <div class="relative">
+                            <img src="/static/images/tutorials/resize-images.jpg"
+                                 alt="How to Resize Images"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Beginner
+                            </div>
+                            <div class="absolute top-4 right-4 bg-black/50 text-white px-2 py-1 rounded text-sm">
+                                <i class="fas fa-clock mr-1"></i>8 min
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Perfect Image Resizing: Maintain Quality and Proportions
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Master image resizing techniques. Learn about aspect ratios, resolution, and choosing the right dimensions for different uses.
+                            </p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-list mr-2"></i>
+                                    <span>4 steps</span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-user mr-2"></i>
+                                    <span>1.8k completed</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-2 rounded-lg font-medium hover:from-green-600 hover:to-green-700 transition-all duration-300">
+                                Start Tutorial
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Intermediate Tutorial 1 -->
+                    <div class="tutorial-item card overflow-hidden group" data-category="intermediate">
+                        <div class="relative">
+                            <img src="/static/images/tutorials/background-removal.jpg"
+                                 alt="Background Removal Tutorial"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Intermediate
+                            </div>
+                            <div class="absolute top-4 right-4 bg-black/50 text-white px-2 py-1 rounded text-sm">
+                                <i class="fas fa-clock mr-1"></i>15 min
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Professional Background Removal: Clean Edges and Perfect Results
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Learn advanced background removal techniques. Handle complex edges, hair details, and create professional transparent images.
+                            </p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-list mr-2"></i>
+                                    <span>8 steps</span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-user mr-2"></i>
+                                    <span>1.2k completed</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-2 rounded-lg font-medium hover:from-blue-600 hover:to-blue-700 transition-all duration-300">
+                                Start Tutorial
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Intermediate Tutorial 2 -->
+                    <div class="tutorial-item card overflow-hidden group" data-category="intermediate">
+                        <div class="relative">
+                            <img src="/static/images/tutorials/watermarking.jpg"
+                                 alt="Professional Watermarking"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Intermediate
+                            </div>
+                            <div class="absolute top-4 right-4 bg-black/50 text-white px-2 py-1 rounded text-sm">
+                                <i class="fas fa-clock mr-1"></i>12 min
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Creating Professional Watermarks: Protect Your Images
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Design and apply professional watermarks. Learn about positioning, opacity, and creating watermarks that protect without distracting.
+                            </p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-list mr-2"></i>
+                                    <span>6 steps</span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-user mr-2"></i>
+                                    <span>956 completed</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-2 rounded-lg font-medium hover:from-blue-600 hover:to-blue-700 transition-all duration-300">
+                                Start Tutorial
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Tutorial 1 -->
+                    <div class="tutorial-item card overflow-hidden group" data-category="advanced">
+                        <div class="relative">
+                            <img src="/static/images/tutorials/batch-processing.jpg"
+                                 alt="Batch Processing Tutorial"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Advanced
+                            </div>
+                            <div class="absolute top-4 right-4 bg-black/50 text-white px-2 py-1 rounded text-sm">
+                                <i class="fas fa-clock mr-1"></i>25 min
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Batch Processing Mastery: Edit Hundreds of Images Efficiently
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Master batch processing workflows. Learn automation techniques to process large volumes of images consistently and efficiently.
+                            </p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-list mr-2"></i>
+                                    <span>10 steps</span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-user mr-2"></i>
+                                    <span>743 completed</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-red-500 to-red-600 text-white py-2 rounded-lg font-medium hover:from-red-600 hover:to-red-700 transition-all duration-300">
+                                Start Tutorial
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Tutorial 2 -->
+                    <div class="tutorial-item card overflow-hidden group" data-category="advanced">
+                        <div class="relative">
+                            <img src="/static/images/tutorials/format-optimization.jpg"
+                                 alt="Format Optimization"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Advanced
+                            </div>
+                            <div class="absolute top-4 right-4 bg-black/50 text-white px-2 py-1 rounded text-sm">
+                                <i class="fas fa-clock mr-1"></i>20 min
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Advanced Format Optimization: JPEG, PNG, WebP Selection
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Deep dive into format optimization. Learn advanced compression algorithms and how to choose optimal formats for specific use cases.
+                            </p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-list mr-2"></i>
+                                    <span>9 steps</span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-user mr-2"></i>
+                                    <span>612 completed</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-red-500 to-red-600 text-white py-2 rounded-lg font-medium hover:from-red-600 hover:to-red-700 transition-all duration-300">
+                                Start Tutorial
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Business Tutorial 1 -->
+                    <div class="tutorial-item card overflow-hidden group" data-category="business">
+                        <div class="relative">
+                            <img src="/static/images/tutorials/ecommerce-images.jpg"
+                                 alt="E-commerce Image Optimization"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Business
+                            </div>
+                            <div class="absolute top-4 right-4 bg-black/50 text-white px-2 py-1 rounded text-sm">
+                                <i class="fas fa-clock mr-1"></i>30 min
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                E-commerce Image Optimization: Boost Sales with Better Photos
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Optimize product images for e-commerce success. Learn sizing standards, format selection, and techniques that improve conversion rates.
+                            </p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-list mr-2"></i>
+                                    <span>12 steps</span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-user mr-2"></i>
+                                    <span>892 completed</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white py-2 rounded-lg font-medium hover:from-purple-600 hover:to-purple-700 transition-all duration-300">
+                                Start Tutorial
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Business Tutorial 2 -->
+                    <div class="tutorial-item card overflow-hidden group" data-category="business">
+                        <div class="relative">
+                            <img src="/static/images/tutorials/social-media.jpg"
+                                 alt="Social Media Image Optimization"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Business
+                            </div>
+                            <div class="absolute top-4 right-4 bg-black/50 text-white px-2 py-1 rounded text-sm">
+                                <i class="fas fa-clock mr-1"></i>18 min
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Social Media Images: Perfect Sizes and Formats for Every Platform
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Create stunning social media images. Learn platform-specific requirements, optimal dimensions, and engagement-boosting techniques.
+                            </p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-list mr-2"></i>
+                                    <span>7 steps</span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-user mr-2"></i>
+                                    <span>1.1k completed</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white py-2 rounded-lg font-medium hover:from-purple-600 hover:to-purple-700 transition-all duration-300">
+                                Start Tutorial
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Beginner Tutorial 3 -->
+                    <div class="tutorial-item card overflow-hidden group" data-category="beginner">
+                        <div class="relative">
+                            <img src="/static/images/tutorials/format-conversion.jpg"
+                                 alt="Format Conversion Basics"
+                                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Beginner
+                            </div>
+                            <div class="absolute top-4 right-4 bg-black/50 text-white px-2 py-1 rounded text-sm">
+                                <i class="fas fa-clock mr-1"></i>12 min
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Image Format Conversion: When and How to Convert
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Understanding image formats and conversion. Learn when to use JPEG, PNG, WebP, and how to convert between formats effectively.
+                            </p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-list mr-2"></i>
+                                    <span>6 steps</span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-user mr-2"></i>
+                                    <span>1.5k completed</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-2 rounded-lg font-medium hover:from-green-600 hover:to-green-700 transition-all duration-300">
+                                Start Tutorial
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learning Path Section -->
+        <section class="py-20 bg-gradient-to-r from-primary-50 to-primary-100 dark:from-primary-900/20 dark:to-primary-800/20">
+            <div class="container mx-auto px-4 lg:px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                        Recommended Learning Path
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Follow our structured learning path to master image editing from basics to advanced techniques
+                    </p>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <div class="relative">
+                        <!-- Learning Path Line -->
+                        <div class="absolute left-8 top-16 bottom-16 w-0.5 bg-primary-300 dark:bg-primary-700"></div>
+
+                        <!-- Path Steps -->
+                        <div class="space-y-8">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-16 h-16 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold text-lg relative z-10">
+                                    1
+                                </div>
+                                <div class="ml-6 card p-6 flex-1">
+                                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Start with Basics</h3>
+                                    <p class="text-gray-600 dark:text-gray-300 mb-4">Learn fundamental concepts: compression, resizing, and format conversion.</p>
+                                    <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span>Estimated time: 30 minutes</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-16 h-16 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold text-lg relative z-10">
+                                    2
+                                </div>
+                                <div class="ml-6 card p-6 flex-1">
+                                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Intermediate Techniques</h3>
+                                    <p class="text-gray-600 dark:text-gray-300 mb-4">Master background removal, watermarking, and cropping techniques.</p>
+                                    <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span>Estimated time: 1 hour</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-16 h-16 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold text-lg relative z-10">
+                                    3
+                                </div>
+                                <div class="ml-6 card p-6 flex-1">
+                                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Advanced Workflows</h3>
+                                    <p class="text-gray-600 dark:text-gray-300 mb-4">Learn batch processing, automation, and professional optimization techniques.</p>
+                                    <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span>Estimated time: 2 hours</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-16 h-16 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold text-lg relative z-10">
+                                    4
+                                </div>
+                                <div class="ml-6 card p-6 flex-1">
+                                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Business Applications</h3>
+                                    <p class="text-gray-600 dark:text-gray-300 mb-4">Apply skills to real-world scenarios: e-commerce, social media, and professional use.</p>
+                                    <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span>Estimated time: 1.5 hours</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-12">
+                        <button class="btn-primary px-8 py-3">
+                            <i class="fas fa-play mr-2"></i>
+                            Start Learning Path
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Section -->
+        <section class="py-16">
+            <div class="container mx-auto px-4 lg:px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">
+                        Need Help with Tutorials?
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
+                        Stuck on a tutorial step? Have questions about specific techniques? Our community and support team are here to help.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="/faq" class="btn-primary inline-flex items-center justify-center">
+                            <i class="fas fa-question-circle mr-2"></i>
+                            View FAQ
+                        </a>
+                        <a href="/contact" class="btn-secondary inline-flex items-center justify-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            Contact Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Category Filter
+            const categoryBtns = document.querySelectorAll('.tutorial-category-btn');
+            const tutorialItems = document.querySelectorAll('.tutorial-item');
+
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active button
+                    categoryBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-primary-500', 'text-white');
+                        b.classList.add('bg-white', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-300');
+                    });
+
+                    this.classList.add('active', 'bg-primary-500', 'text-white');
+                    this.classList.remove('bg-white', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-300');
+
+                    // Filter tutorials
+                    const category = this.dataset.category;
+
+                    tutorialItems.forEach(item => {
+                        if (category === 'all' || item.dataset.category === category) {
+                            item.style.display = 'block';
+                            item.classList.add('animate-fade-in');
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Add click handlers for tutorial cards
+            tutorialItems.forEach(item => {
+                const button = item.querySelector('button');
+                if (button) {
+                    button.addEventListener('click', function() {
+                        // You can add navigation logic here
+                        console.log('Starting tutorial:', item.querySelector('h3').textContent);
+                        // Example: window.location.href = '/tutorial/' + tutorialId;
+                    });
+                }
+            });
+
+            // Smooth animations for cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+{% endblock %}

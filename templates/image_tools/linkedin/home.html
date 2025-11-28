@@ -1,0 +1,2017 @@
+{% extends 'base1.html' %}
+
+{% block title %}LinkedIn Creator - Professional Profile & Content Maker | ImageToolsPro{% endblock %}
+
+{% block description %}Create professional LinkedIn banners, profile pictures, and post images. Industry-specific templates, professional enhancement, and LinkedIn-optimized content creation.{% endblock %}
+
+{% block keywords %}linkedin banner maker, linkedin profile picture, linkedin post creator, professional linkedin images, linkedin infographic maker, linkedin content creator, business social media tools{% endblock %}
+
+{% block og_title %}LinkedIn Creator - Professional Profile & Content Maker{% endblock %}
+{% block og_description %}Create stunning LinkedIn banners, optimized profile pictures, and professional post images with industry-specific templates and smart enhancement.{% endblock %}
+
+{% block extra_css %}
+    <style>
+        /* ===== LINKEDIN CREATOR STYLES ===== */
+        .linkedin-hero {
+            background: linear-gradient(135deg, #0077B5 0%, #00A0DC 100%);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: white;
+            margin: -2rem -1rem 2rem -1rem;
+            border-radius: 0;
+        }
+
+        .linkedin-hero h1 {
+            color: white;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .linkedin-hero p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Platform Selection Grid */
+        .platform-selection {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .platform-selection {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .platform-selection {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .platform-icon {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .platform-icon.active {
+            border-color: #0077B5;
+            background: rgba(0, 119, 181, 0.1);
+            box-shadow: 0 0 0 3px rgba(0, 119, 181, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .platform-icon i {
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .platform-icon.active i {
+            color: #0077B5;
+        }
+
+        .platform-icon span {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-color);
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        /* Tool Interface (Hidden by default) */
+        .tool-interface {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .tool-interface.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            transition: all var(--transition-speed);
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .back-button:hover {
+            background: var(--bg-color);
+            color: #0077B5;
+        }
+
+        /* Main Controls Panel */
+        .controls-panel {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            margin: 0 1rem 2rem 1rem;
+        }
+
+        /* Selected Platform Header */
+        .selected-platform-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .platform-icon-large {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0077B5, #00A0DC);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .platform-details h2 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .platform-details p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .section-header i {
+            color: #0077B5;
+            font-size: 1.25rem;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Upload Zone */
+        .upload-zone {
+            border: 2px dashed #0077B5;
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            background: rgba(0, 119, 181, 0.05);
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .upload-zone {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        .upload-zone:hover {
+            border-color: #00A0DC;
+            background: rgba(0, 119, 181, 0.1);
+            transform: scale(1.01);
+        }
+
+        .upload-zone.drag-over {
+            background: rgba(0, 119, 181, 0.15);
+            border-color: #00A0DC;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #0077B5;
+            margin-bottom: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .upload-icon {
+                font-size: 2.5rem;
+            }
+        }
+
+        .upload-zone h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .upload-zone p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Preview Grid */
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .preview-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 0.5rem;
+            }
+        }
+
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            aspect-ratio: 1;
+            transition: all var(--transition-speed);
+        }
+
+        .preview-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(239, 68, 68, 0.95);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: all var(--transition-speed);
+        }
+
+        .preview-item:hover .remove-btn {
+            opacity: 1;
+        }
+
+        /* Options Section */
+        .options-section {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .options-section.active {
+            display: block;
+        }
+
+        .option-group {
+            background: var(--bg-color);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.25rem;
+        }
+
+        .option-group h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .option-group h4 i {
+            color: #0077B5;
+            font-size: 1.2rem;
+        }
+
+        .option-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .option-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 0.9rem;
+            transition: all var(--transition-speed);
+            cursor: pointer;
+        }
+
+        .option-group select:focus {
+            outline: none;
+            border-color: #0077B5;
+            box-shadow: 0 0 0 3px rgba(0, 119, 181, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 1rem 0;
+            padding: 0.75rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            transition: all var(--transition-speed);
+        }
+
+        .checkbox-group:hover {
+            background: rgba(0, 119, 181, 0.05);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        /* Form Controls */
+        .form-control {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+
+        .form-control input[type="text"],
+        .form-control textarea,
+        .form-control select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-control input:focus,
+        .form-control textarea:focus,
+        .form-control select:focus {
+            outline: none;
+            border-color: #0077B5;
+            box-shadow: 0 0 0 3px rgba(0, 119, 181, 0.1);
+        }
+
+        .form-control textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        /* Industry Grid */
+        .industry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .industry-card {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            text-align: center;
+        }
+
+        .industry-card:hover {
+            border-color: #0077B5;
+            transform: translateY(-2px);
+        }
+
+        .industry-card.active {
+            border-color: #0077B5;
+            background: rgba(0, 119, 181, 0.05);
+            box-shadow: 0 0 0 3px rgba(0, 119, 181, 0.1);
+        }
+
+        .industry-preview {
+            width: 100%;
+            height: 80px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+        }
+
+        .industry-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        .industry-card p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        /* Template Grid */
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .template-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .template-card:hover {
+            border-color: #0077B5;
+            transform: translateY(-2px);
+        }
+
+        .template-card.active {
+            border-color: #0077B5;
+            background: rgba(0, 119, 181, 0.05);
+            box-shadow: 0 0 0 3px rgba(0, 119, 181, 0.1);
+        }
+
+        .template-preview {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .template-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        .template-card p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        /* Infographic Types */
+        .infographic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .infographic-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            text-align: center;
+        }
+
+        .infographic-card:hover {
+            border-color: #0077B5;
+            transform: translateY(-2px);
+        }
+
+        .infographic-card.active {
+            border-color: #0077B5;
+            background: rgba(0, 119, 181, 0.05);
+            box-shadow: 0 0 0 3px rgba(0, 119, 181, 0.1);
+        }
+
+        .infographic-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0077B5, #00A0DC);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .infographic-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        .infographic-card p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+        }
+
+        .btn-linkedin {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0077B5, #00A0DC);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            flex: 1;
+            box-shadow: 0 4px 15px rgba(0, 119, 181, 0.3);
+        }
+
+        .btn-linkedin:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 119, 181, 0.4);
+        }
+
+        .btn-linkedin:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn-linkedin:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .btn-secondary:hover {
+            border-color: #0077B5;
+            color: #0077B5;
+            background: rgba(0, 119, 181, 0.05);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin: 2rem 1rem;
+            }
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-speed);
+            border: 1px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: #0077B5;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #0077B5, #00A0DC);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.75rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(0, 119, 181, 0.2);
+            border-top-color: #0077B5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .loading-subtext {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0077B5, #00A0DC);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        .alert-info {
+            background: rgba(0, 119, 181, 0.1);
+            border: 1px solid #0077B5;
+            color: #0077B5;
+        }
+
+        /* SEO Content Section */
+        .seo-content {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin: 3rem 1rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (max-width: 768px) {
+            .seo-content {
+                padding: 1.5rem;
+                margin: 2rem 1rem;
+            }
+        }
+
+        .seo-content h2 {
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            text-align: center;
+        }
+
+        .seo-content h3 {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            margin: 2rem 0 1rem;
+            color: var(--text-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .seo-content p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .seo-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .seo-content li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .seo-content li:last-child {
+            border-bottom: none;
+        }
+
+        .seo-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #0077B5;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .spec-card {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .spec-card h4 {
+            color: #0077B5;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .spec-card ul {
+            margin: 0;
+        }
+
+        .spec-card li {
+            padding: 0.5rem 0;
+            border-bottom: none;
+            font-size: 0.9rem;
+        }
+
+        .spec-card li:before {
+            content: "•";
+            color: var(--text-secondary);
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div id="linkedinCreatorApp">
+        <!-- Hero Section -->
+        <section class="linkedin-hero">
+            <h1>💼 LinkedIn Creator - Professional Profile & Content</h1>
+            <p>Create stunning LinkedIn banners, optimized profile pictures, and professional post images. Industry-specific templates, professional enhancement, and LinkedIn-optimized content creation.</p>
+        </section>
+
+        <!-- Platform Selection (Icons Only) -->
+        <div class="platform-selection" id="platformSelection">
+            <div class="platform-icon" data-tool="banner" onclick="selectTool('banner')">
+                <i class="fas fa-image"></i>
+                <span>Banner</span>
+            </div>
+            <div class="platform-icon" data-tool="profile" onclick="selectTool('profile')">
+                <i class="fas fa-user-circle"></i>
+                <span>Profile</span>
+            </div>
+            <div class="platform-icon" data-tool="post" onclick="selectTool('post')">
+                <i class="fas fa-newspaper"></i>
+                <span>Post</span>
+            </div>
+            <div class="platform-icon" data-tool="infographic" onclick="selectTool('infographic')">
+                <i class="fas fa-chart-bar"></i>
+                <span>Infographic</span>
+            </div>
+            <div class="platform-icon" data-tool="document" onclick="selectTool('document')">
+                <i class="fas fa-file-alt"></i>
+                <span>Document</span>
+            </div>
+        </div>
+
+        <!-- Tool Interface (Hidden by default) -->
+        <div class="tool-interface" id="toolInterface">
+            <!-- Back Button -->
+            <div class="back-button" onclick="goBackToTools()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Tools
+            </div>
+
+            <div class="controls-panel">
+                <!-- Selected Platform Header -->
+                <div class="selected-platform-header">
+                    <div class="platform-icon-large" id="selectedToolIcon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="platform-details">
+                        <h2 id="selectedToolName">Banner Maker</h2>
+                        <p id="selectedToolDimensions">1584×396 px</p>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h2>Upload Image</h2>
+                </div>
+
+                <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+                    <input type="file" id="fileInput" class="file-input" accept="image/*">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Drop image here or click to browse</h3>
+                    <p>Supports JPG, PNG, WebP • Max 10MB</p>
+                </div>
+
+                <div class="preview-grid" id="previewGrid"></div>
+
+                <!-- Tool-specific Options -->
+                <div class="options-section" id="optionsSection">
+                    <!-- Banner Options -->
+                    <div id="bannerOptions">
+                        <div class="option-group">
+                            <h4><i class="fas fa-industry"></i> Industry Selection</h4>
+                            <div class="industry-grid" id="industryGrid">
+                                <!-- Industries will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-palette"></i> Template Style</h4>
+                            <div class="template-grid" id="templateGrid">
+                                <!-- Templates will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-text"></i> Text Overlay</h4>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="addBannerText">
+                                <label for="addBannerText">Add Professional Text Overlay</label>
+                            </div>
+
+                            <div id="bannerTextOptions" style="display: none; margin-top: 1rem;">
+                                <div class="form-control">
+                                    <label for="bannerTitle">Title/Name</label>
+                                    <input type="text" id="bannerTitle" placeholder="Your name or title...">
+                                </div>
+
+                                <div class="form-control">
+                                    <label for="bannerTagline">Tagline/Headline</label>
+                                    <input type="text" id="bannerTagline" placeholder="Your professional tagline...">
+                                </div>
+
+                                <div class="form-control">
+                                    <label for="bannerTextPosition">Text Position</label>
+                                    <select id="bannerTextPosition">
+                                        <option value="bottom-left">Bottom Left</option>
+                                        <option value="bottom">Bottom Center</option>
+                                        <option value="center">Center</option>
+                                        <option value="top">Top</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Options -->
+                    <div id="profileOptions" style="display: none;">
+                        <div class="option-group">
+                            <h4><i class="fas fa-user-check"></i> Profile Enhancement</h4>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="enhanceProfile" checked>
+                                <label for="enhanceProfile">Professional Photo Enhancement</label>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="addProfileBorder">
+                                <label for="addProfileBorder">Add Professional Border</label>
+                            </div>
+
+                            <div id="profileBorderOptions" style="display: none; margin-top: 1rem;">
+                                <div class="form-control">
+                                    <label for="profileBorderColor">Border Color</label>
+                                    <input type="color" id="profileBorderColor" value="#0077B5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-robot"></i> Smart Features</h4>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="enableFaceDetection" checked>
+                                <label for="enableFaceDetection">Enable Smart Face Detection & Framing</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post Options -->
+                    <div id="postOptions" style="display: none;">
+                        <div class="option-group">
+                            <h4><i class="fas fa-industry"></i> Industry Selection</h4>
+                            <div class="industry-grid" id="postIndustryGrid">
+                                <!-- Industries will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-tag"></i> Branding</h4>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="addBranding">
+                                <label for="addBranding">Add Logo/Branding</label>
+                            </div>
+
+                            <div id="brandingOptions" style="display: none; margin-top: 1rem;">
+                                <div class="upload-zone" id="logoUploadZone" onclick="document.getElementById('logoInput').click()">
+                                    <input type="file" id="logoInput" class="file-input" accept="image/*">
+                                    <div class="upload-icon">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                    <h3>Upload Logo</h3>
+                                    <p>PNG with transparency recommended</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Infographic Options -->
+                    <div id="infographicOptions" style="display: none;">
+                        <div class="option-group">
+                            <h4><i class="fas fa-chart-line"></i> Infographic Type</h4>
+                            <div class="infographic-grid" id="infographicGrid">
+                                <!-- Infographic types will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-industry"></i> Industry Selection</h4>
+                            <div class="industry-grid" id="infographicIndustryGrid">
+                                <!-- Industries will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-database"></i> Data Content</h4>
+                            <div class="form-control">
+                                <label for="infographicTitle">Infographic Title</label>
+                                <input type="text" id="infographicTitle" placeholder="Enter infographic title...">
+                            </div>
+
+                            <div class="form-control">
+                                <label for="infographicData">Data Points (JSON format)</label>
+                                <textarea id="infographicData" placeholder='[{"label": "Metric 1", "value": "75%"}, {"label": "Metric 2", "value": "150"}]' rows="6"></textarea>
+                                <small style="color: var(--text-secondary);">Enter data in JSON format with label and value for each point</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Options -->
+                    <div id="documentOptions" style="display: none;">
+                        <div class="upload-zone" id="documentUploadZone" onclick="document.getElementById('documentInput').click()">
+                            <input type="file" id="documentInput" class="file-input" accept="image/*" multiple>
+                            <div class="upload-icon">
+                                <i class="fas fa-file-upload"></i>
+                            </div>
+                            <h3>Upload Document Pages</h3>
+                            <p>Upload multiple images (document pages) • Max 10 pages</p>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-industry"></i> Industry Selection</h4>
+                            <div class="industry-grid" id="documentIndustryGrid">
+                                <!-- Industries will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-linkedin" id="processBtn" onclick="processImage()" disabled>
+                        <i class="fas fa-check-circle"></i>
+                        <span id="processBtnText">Create Banner</span>
+                    </button>
+                    <button class="btn-secondary" onclick="resetForm()">
+                        <i class="fas fa-redo"></i>
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3>Industry-Specific Templates</h3>
+                <p>Professional templates tailored for 10+ industries including technology, finance, healthcare, and more with appropriate color schemes and styling.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI-Powered Enhancement</h3>
+                <p>Smart face detection, professional photo enhancement, and content-aware cropping for optimal LinkedIn presentation.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Infographic Creator</h3>
+                <p>Create professional infographics for LinkedIn posts with statistics, process flows, comparisons, timelines, and hierarchy charts.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>Document Conversion</h3>
+                <p>Convert multi-page documents into LinkedIn-optimized post images with consistent professional styling across all pages.</p>
+            </article>
+        </div>
+
+        <!-- SEO Content Section -->
+        <article class="seo-content">
+            <h2>Create Professional LinkedIn Content That Builds Your Brand</h2>
+
+            <p>LinkedIn is the world's largest professional network with over 900 million members. Your LinkedIn profile and content are often the first impression you make on potential employers, clients, and professional connections. Our LinkedIn creator tool helps you produce high-quality, platform-optimized visuals that establish credibility and drive professional engagement.</p>
+
+            <h3>Why Professional LinkedIn Visuals Matter</h3>
+
+            <p>On LinkedIn, visual content receives significantly higher engagement than text-only posts. A professionally designed profile with optimized images can:</p>
+
+            <ul>
+                <li>Increase profile views by up to 21 times compared to basic profiles</li>
+                <li>Improve connection request acceptance rates by 40%</li>
+                <li>Generate 7 times more clicks and engagement on posts</li>
+                <li>Establish immediate credibility and professionalism</li>
+                <li>Enhance personal branding and career opportunities</li>
+                <li>Increase visibility to recruiters and potential employers</li>
+            </ul>
+
+            <h3>LinkedIn Banner Creator - Make a Professional First Impression</h3>
+
+            <p>The LinkedIn banner (1584×396 pixels for personal profiles, 1128×191 for company pages) is prime visual real estate that appears at the top of your profile. Our banner creator includes:</p>
+
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <h4>Personal Profile Banner</h4>
+                    <ul>
+                        <li>Dimensions: 1584×396 pixels</li>
+                        <li>Aspect Ratio: 4:1</li>
+                        <li>File Size: Up to 8MB</li>
+                        <li>Format: JPG, PNG, WebP</li>
+                        <li>Mobile Display: 1128×376 pixels</li>
+                    </ul>
+                </div>
+                <div class="spec-card">
+                    <h4>Company Cover Image</h4>
+                    <ul>
+                        <li>Dimensions: 1128×191 pixels</li>
+                        <li>Aspect Ratio: 5.9:1</li>
+                        <li>File Size: Up to 4MB</li>
+                        <li>Format: JPG, PNG, WebP</li>
+                        <li>Focus: Center area for mobile</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Industry-Specific Professional Templates</h3>
+
+            <p>Our LinkedIn creator offers industry-specific templates designed by professionals for maximum impact in your specific field:</p>
+
+            <ul>
+                <li><strong>Technology</strong> - Modern blue gradients with clean, sharp styling perfect for tech professionals and startups</li>
+                <li><strong>Finance</strong> - Conservative navy and gold color schemes that convey trust and stability</li>
+                <li><strong>Healthcare</strong> - Clean, trustworthy blues and greens that communicate care and professionalism</li>
+                <li><strong>Education</strong> - Friendly, approachable colors that work well for educators and academic professionals</li>
+                <li><strong>Consulting</strong> - Professional dark blues and grays that establish authority and expertise</li>
+                <li><strong>Creative</strong> - Vibrant, energetic colors that showcase creativity and innovation</li>
+                <li><strong>Legal</strong> - Formal, traditional colors that convey professionalism and trustworthiness</li>
+                <li><strong>Marketing</strong> - Dynamic, engaging colors that demonstrate creativity and results-orientation</li>
+                <li><strong>Real Estate</strong> - Elegant greens and golds that communicate success and reliability</li>
+                <li><strong>Retail</strong> - Friendly, customer-focused colors that build approachability and trust</li>
+            </ul>
+
+            <h3>LinkedIn Profile Picture Optimization</h3>
+
+            <p>Your profile picture appears everywhere on LinkedIn - in search results, posts, comments, and connection suggestions. Our profile optimizer ensures:</p>
+
+            <ul>
+                <li><strong>Perfect Dimensions</strong> - 400×400 pixels (displays as 300×300 circle)</li>
+                <li><strong>Smart Face Detection</strong> - Automatic centering and framing for professional headshots</li>
+                <li><strong>Professional Enhancement</strong> - Automatic sharpening, contrast adjustment, and color correction</li>
+                <li><strong>Border Options</strong> - Professional borders in LinkedIn blue or custom colors</li>
+                <li><strong>Quality Optimization</strong> - Maintains clarity while meeting file size requirements</li>
+                <li><strong>Mobile Optimization</strong> - Looks great on all device sizes and contexts</li>
+            </ul>
+
+            <h3>LinkedIn Post Image Creator - Drive Engagement</h3>
+
+            <p>Posts with images on LinkedIn receive 98% more comments and 75% more shares than text-only posts. Our post creator helps you:</p>
+
+            <ul>
+                <li><strong>Optimal Dimensions</strong> - 1200×627 pixels (1.91:1 aspect ratio)</li>
+                <li><strong>Industry Styling</strong> - Apply professional enhancements based on your industry</li>
+                <li><strong>Brand Integration</strong> - Add company logos and branding elements</li>
+                <li><strong>Quality Assurance</strong> - Automatic optimization for LinkedIn's compression</li>
+                <li><strong>Multi-Platform Ready</strong> - Works perfectly on desktop and mobile</li>
+            </ul>
+
+            <h3>Professional Infographic Creator</h3>
+
+            <p>Infographics are one of the most engaging content types on LinkedIn, receiving 3 times more engagement than regular posts. Our infographic creator includes:</p>
+
+            <ul>
+                <li><strong>Statistics Layout</strong> - Perfect for showcasing metrics, KPIs, and performance data</li>
+                <li><strong>Process Flow</strong> - Visualize workflows, methodologies, and step-by-step processes</li>
+                <li><strong>Comparison Charts</strong> - Side-by-side comparisons that highlight differences and advantages</li>
+                <li><strong>Timeline Visuals</strong> - Showcase project timelines, career progression, or historical data</li>
+                <li><strong>Hierarchy Diagrams</strong> - Organizational charts, decision trees, and structural diagrams</li>
+                <li><strong>Industry Colors</strong> - Automatic application of industry-appropriate color schemes</li>
+                <li><strong>Professional Typography</strong> - Clean, readable fonts that work across all devices</li>
+            </ul>
+
+            <h3>Document to LinkedIn Post Converter</h3>
+
+            <p>Convert multi-page documents, presentations, or reports into LinkedIn-optimized post images. Perfect for:</p>
+
+            <ul>
+                <li><strong>Presentation Slides</strong> - Convert PowerPoint or Google Slides to engaging LinkedIn posts</li>
+                <li><strong>Report Pages</strong> - Share key findings from PDF reports as sequential posts</li>
+                <li><strong>White Papers</strong> - Break down lengthy documents into digestible LinkedIn content</li>
+                <li><strong>Case Studies</strong> - Present case study pages with professional formatting</li>
+                <li><strong>Batch Processing</strong> - Convert up to 10 pages simultaneously with consistent styling</li>
+                <li><strong>Professional Consistency</strong> - Maintain the same professional look across all document pages</li>
+            </ul>
+
+            <h3>LinkedIn Algorithm & Engagement Best Practices</h3>
+
+            <p>Understanding LinkedIn's algorithm helps maximize your content's reach and professional impact:</p>
+
+            <ul>
+                <li><strong>Visual Content Performs Better</strong> - Posts with images receive 98% more comments</li>
+                <li><strong>Professional Quality Matters</strong> - High-quality visuals establish credibility and authority</li>
+                <li><strong>Consistent Branding</strong> - Recognizable visuals increase profile authority and memorability</li>
+                <li><strong>Optimal Posting Times</strong> - Tuesday-Thursday, 9 AM-12 PM for B2B content</li>
+                <li><strong>Engagement Signals</strong> - Comments, shares, and reactions boost visibility in feeds</li>
+                <li><strong>Hashtag Strategy</strong> - Use 3-5 relevant industry hashtags for maximum discoverability</li>
+                <li><strong>Video Integration</strong> - Native video posts receive 5 times more engagement</li>
+            </ul>
+
+            <h3>Advanced LinkedIn Marketing Features</h3>
+
+            <p>Our LinkedIn creator includes advanced features for serious professionals and marketers:</p>
+
+            <ul>
+                <li><strong>Industry Template System</strong> - Professional designs for 10+ different industries</li>
+                <li><strong>Smart Face Detection</strong> - AI-powered facial recognition for perfect profile picture framing</li>
+                <li><strong>Professional Enhancement</strong> - Automatic image optimization for LinkedIn's platform</li>
+                <li><strong>Batch Document Processing</strong> - Convert multiple pages with one click</li>
+                <li><strong>Brand Consistency</strong> - Maintain professional branding across all LinkedIn content</li>
+                <li><strong>Mobile Preview</strong> - See how content appears on LinkedIn's mobile app</li>
+                <li><strong>Quality Control</strong> - Automatic optimization for LinkedIn's compression algorithms</li>
+            </ul>
+
+            <h3>Who Benefits From Our LinkedIn Creator?</h3>
+
+            <p><strong>Job Seekers & Professionals:</strong> Create a standout LinkedIn profile that attracts recruiters and career opportunities. Professional visuals can increase profile views by 21x and connection requests by 40%.</p>
+
+            <p><strong>Business Owners & Entrepreneurs:</strong> Establish brand credibility and attract potential clients or partners. Professional LinkedIn presence can generate 7x more engagement and business opportunities.</p>
+
+            <p><strong>Content Creators & Influencers:</strong> Produce engaging visual content that drives professional following and thought leadership. Visual posts receive 98% more comments and 75% more shares.</p>
+
+            <p><strong>Marketing Professionals:</strong> Create consistent, on-brand LinkedIn content that drives lead generation and brand awareness. Professional visuals establish immediate credibility with potential clients.</p>
+
+            <p><strong>Sales Professionals:</strong> Build trust and credibility with prospects through professional LinkedIn presence. Quality visuals can increase connection acceptance rates and meeting bookings.</p>
+
+            <h3>Frequently Asked Questions</h3>
+
+            <p><strong>What image formats are supported?</strong> We support JPG, JPEG, PNG, and WebP formats. All images are automatically optimized for LinkedIn's requirements and compression.</p>
+
+            <p><strong>Do you store my images or documents?</strong> No, we never store your files on our servers. All processing happens securely in your browser, and files are immediately deleted after processing.</p>
+
+            <p><strong>Can I use custom company logos?</strong> Yes, you can upload your company logo for branding on post images. PNG format with transparency is recommended for best results.</p>
+
+            <p><strong>What's the maximum file size?</strong> You can upload images up to 10MB. The tool automatically optimizes file sizes to meet LinkedIn's upload requirements (4-8MB depending on image type).</p>
+
+            <p><strong>Is this tool free to use?</strong> Yes, all our LinkedIn creation tools are completely free with no hidden costs, watermarks, or usage limits.</p>
+
+            <p><strong>Can I use this on mobile devices?</strong> Absolutely! Our tool is fully responsive and works seamlessly on smartphones, tablets, and desktop computers.</p>
+
+            <p><strong>How accurate is the face detection?</strong> Our AI-powered face detection uses advanced algorithms to accurately detect and frame faces for professional headshots, working with various lighting conditions and angles.</p>
+
+            <h3>Start Building Your Professional LinkedIn Presence Today</h3>
+
+            <p>Ready to elevate your LinkedIn profile and content? Choose a tool above and start creating professional banners, profile pictures, and post images in seconds. No design skills required, completely free, and optimized for LinkedIn's latest specifications and professional best practices.</p>
+        </article>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">Creating Your LinkedIn Content...</div>
+                <div class="loading-subtext">This may take a few moments</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        // Tool information with correct endpoints
+        const toolInfo = {
+            banner: {
+                name: 'Banner Maker',
+                icon: 'fas fa-image',
+                dimensions: '1584×396 px',
+                btnText: 'Create Banner',
+                endpoint: '/linkedin/banner-maker/'
+            },
+            profile: {
+                name: 'Profile Optimizer',
+                icon: 'fas fa-user-circle',
+                dimensions: '400×400 px',
+                btnText: 'Create Profile Picture',
+                endpoint: '/linkedin/profile-optimizer/'
+            },
+            post: {
+                name: 'Post Creator',
+                icon: 'fas fa-newspaper',
+                dimensions: '1200×627 px',
+                btnText: 'Create Post Image',
+                endpoint: '/linkedin/post-converter/'
+            },
+            infographic: {
+                name: 'Infographic Creator',
+                icon: 'fas fa-chart-bar',
+                dimensions: '1200×627 px',
+                btnText: 'Create Infographic',
+                endpoint: '/linkedin/infographic-creator/'
+            },
+            document: {
+                name: 'Document Converter',
+                icon: 'fas fa-file-alt',
+                dimensions: 'Multiple Pages',
+                btnText: 'Convert Document',
+                endpoint: '/linkedin/document-converter/'
+            }
+        };
+
+        // Industry templates
+        const industryTemplates = {
+            technology: { name: 'Technology', style: 'modern', colors: ['#0077B5', '#00A0DC', '#86888A'] },
+            finance: { name: 'Finance', style: 'corporate', colors: ['#1C3D5A', '#2E5F85', '#B8860B'] },
+            healthcare: { name: 'Healthcare', style: 'clean', colors: ['#00A0B0', '#6699CC', '#EDC951'] },
+            education: { name: 'Education', style: 'friendly', colors: ['#4A90E2', '#7CB342', '#FFA726'] },
+            consulting: { name: 'Consulting', style: 'professional', colors: ['#2C3E50', '#34495E', '#3498DB'] },
+            creative: { name: 'Creative', style: 'vibrant', colors: ['#E74C3C', '#9B59B6', '#F39C12'] },
+            legal: { name: 'Legal', style: 'formal', colors: ['#1A1A1A', '#424242', '#8B7355'] },
+            marketing: { name: 'Marketing', style: 'dynamic', colors: ['#FF6B6B', '#4ECDC4', '#FFE66D'] },
+            real_estate: { name: 'Real Estate', style: 'elegant', colors: ['#2C5F2D', '#97BC62', '#D4AF37'] },
+            retail: { name: 'Retail', style: 'friendly', colors: ['#E63946', '#F1FAEE', '#A8DADC'] }
+        };
+
+        // Corporate templates
+        const corporateTemplates = {
+            executive: { name: 'Executive', layout: 'minimal', text_position: 'bottom-left' },
+            team: { name: 'Team', layout: 'centered', text_position: 'center' },
+            brand: { name: 'Brand', layout: 'full', text_position: 'custom' },
+            minimal: { name: 'Minimal', layout: 'simple', text_position: 'bottom' }
+        };
+
+        // Infographic types
+        const infographicTypes = {
+            statistics: { name: 'Statistics', icon: 'fas fa-chart-pie', elements: ['numbers', 'charts', 'icons'] },
+            process: { name: 'Process Flow', icon: 'fas fa-project-diagram', elements: ['arrows', 'steps', 'timeline'] },
+            comparison: { name: 'Comparison', icon: 'fas fa-balance-scale', elements: ['vs', 'columns', 'highlights'] },
+            timeline: { name: 'Timeline', icon: 'fas fa-clock', elements: ['dates', 'milestones', 'dots'] },
+            hierarchy: { name: 'Hierarchy', icon: 'fas fa-sitemap', elements: ['levels', 'boxes', 'connectors'] }
+        };
+
+        let selectedTool = 'banner';
+        let selectedIndustry = 'technology';
+        let selectedTemplate = 'executive';
+        let selectedInfographicType = 'statistics';
+        let uploadedFiles = [];
+        let logoFile = null;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            setupFileInput();
+            setupDragAndDrop();
+            setupEventListeners();
+            populateIndustries();
+            populateTemplates();
+            populateInfographicTypes();
+        }
+
+        function setupEventListeners() {
+            // Banner text toggle
+            document.getElementById('addBannerText')?.addEventListener('change', function() {
+                document.getElementById('bannerTextOptions').style.display = this.checked ? 'block' : 'none';
+            });
+
+            // Profile border toggle
+            document.getElementById('addProfileBorder')?.addEventListener('change', function() {
+                document.getElementById('profileBorderOptions').style.display = this.checked ? 'block' : 'none';
+            });
+
+            // Branding toggle
+            document.getElementById('addBranding')?.addEventListener('change', function() {
+                document.getElementById('brandingOptions').style.display = this.checked ? 'block' : 'none';
+            });
+
+            // Logo upload
+            document.getElementById('logoInput')?.addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    handleLogoUpload(e.target.files[0]);
+                }
+            });
+        }
+
+        function populateIndustries() {
+            const industryGrids = ['industryGrid', 'postIndustryGrid', 'infographicIndustryGrid', 'documentIndustryGrid'];
+
+            industryGrids.forEach(gridId => {
+                const grid = document.getElementById(gridId);
+                if (!grid) return;
+
+                let html = '';
+                for (const [key, industry] of Object.entries(industryTemplates)) {
+                    html += `
+                        <div class="industry-card ${key === selectedIndustry ? 'active' : ''}" onclick="selectIndustry('${key}')">
+                            <div class="industry-preview" style="background: linear-gradient(135deg, ${industry.colors[0]}, ${industry.colors[1]})">
+                                ${industry.name}
+                            </div>
+                            <h4>${industry.name}</h4>
+                            <p>${industry.style} style • Professional colors</p>
+                        </div>
+                    `;
+                }
+                grid.innerHTML = html;
+            });
+        }
+
+        function populateTemplates() {
+            const templateGrid = document.getElementById('templateGrid');
+            if (!templateGrid) return;
+
+            let html = '';
+            for (const [key, template] of Object.entries(corporateTemplates)) {
+                const industry = industryTemplates[selectedIndustry];
+                html += `
+                    <div class="template-card ${key === selectedTemplate ? 'active' : ''}" onclick="selectTemplate('${key}')">
+                        <div class="template-preview" style="background: linear-gradient(135deg, ${industry.colors[0]}, ${industry.colors[1]})">
+                            ${template.name}
+                        </div>
+                        <h4>${template.name}</h4>
+                        <p>${template.layout} layout • ${template.text_position} text</p>
+                    </div>
+                `;
+            }
+            templateGrid.innerHTML = html;
+        }
+
+        function populateInfographicTypes() {
+            const infographicGrid = document.getElementById('infographicGrid');
+            if (!infographicGrid) return;
+
+            let html = '';
+            for (const [key, type] of Object.entries(infographicTypes)) {
+                html += `
+                    <div class="infographic-card ${key === selectedInfographicType ? 'active' : ''}" onclick="selectInfographicType('${key}')">
+                        <div class="infographic-icon">
+                            <i class="${type.icon}"></i>
+                        </div>
+                        <h4>${type.name}</h4>
+                        <p>${type.elements.join(', ')}</p>
+                    </div>
+                `;
+            }
+            infographicGrid.innerHTML = html;
+        }
+
+        function selectIndustry(industry) {
+            selectedIndustry = industry;
+            document.querySelectorAll('.industry-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            // Update templates when industry changes
+            if (document.getElementById('templateGrid')) {
+                populateTemplates();
+            }
+        }
+
+        function selectTemplate(template) {
+            selectedTemplate = template;
+            document.querySelectorAll('.template-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        function selectInfographicType(type) {
+            selectedInfographicType = type;
+            document.querySelectorAll('.infographic-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        function selectTool(tool) {
+            selectedTool = tool;
+
+            // Update tool icons
+            document.querySelectorAll('.platform-icon').forEach(icon => {
+                icon.classList.remove('active');
+            });
+            document.querySelector(`[data-tool="${tool}"]`).classList.add('active');
+
+            // Update tool interface
+            updateSelectedToolHeader();
+            updateToolOptions();
+
+            // Hide platform selection and show tool interface
+            document.getElementById('platformSelection').style.display = 'none';
+            document.getElementById('toolInterface').classList.add('active');
+
+            // Reset any uploaded files when changing tool
+            resetForm();
+        }
+
+        function goBackToTools() {
+            // Hide tool interface and show platform selection
+            document.getElementById('toolInterface').classList.remove('active');
+            document.getElementById('platformSelection').style.display = 'grid';
+            resetForm();
+        }
+
+        function updateSelectedToolHeader() {
+            const tool = toolInfo[selectedTool];
+            document.getElementById('selectedToolIcon').innerHTML = `<i class="${tool.icon}"></i>`;
+            document.getElementById('selectedToolName').textContent = tool.name;
+            document.getElementById('selectedToolDimensions').textContent = tool.dimensions;
+            document.getElementById('processBtnText').textContent = tool.btnText;
+        }
+
+        function updateToolOptions() {
+            // Hide all options first
+            document.querySelectorAll('#optionsSection > div').forEach(option => {
+                option.style.display = 'none';
+            });
+
+            // Show selected tool options
+            document.getElementById(`${selectedTool}Options`).style.display = 'block';
+        }
+
+        function setupFileInput() {
+            const fileInput = document.getElementById('fileInput');
+            fileInput.addEventListener('change', function(e) {
+                handleFiles(this.files);
+            });
+
+            const documentInput = document.getElementById('documentInput');
+            if (documentInput) {
+                documentInput.addEventListener('change', function(e) {
+                    handleFiles(this.files);
+                });
+            }
+        }
+
+        function setupDragAndDrop() {
+            const uploadZone = document.getElementById('uploadZone');
+            const documentUploadZone = document.getElementById('documentUploadZone');
+
+            [uploadZone, documentUploadZone].forEach(zone => {
+                if (!zone) return;
+
+                ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                    zone.addEventListener(eventName, preventDefaults, false);
+                });
+
+                function preventDefaults(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+
+                ['dragenter', 'dragover'].forEach(eventName => {
+                    zone.addEventListener(eventName, () => {
+                        zone.classList.add('drag-over');
+                    }, false);
+                });
+
+                ['dragleave', 'drop'].forEach(eventName => {
+                    zone.addEventListener(eventName, () => {
+                        zone.classList.remove('drag-over');
+                    }, false);
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    const dt = e.dataTransfer;
+                    const files = dt.files;
+                    handleFiles(files);
+                }, false);
+            });
+        }
+
+        function handleFiles(files) {
+            if (files.length === 0) return;
+
+            // For document tool, allow multiple files
+            if (selectedTool !== 'document' && selectedTool !== 'infographic' && files.length > 1) {
+                showAlert('Please upload only one image at a time', 'error');
+                return;
+            }
+
+            // For document tool, limit to 10 files
+            if (selectedTool === 'document' && files.length > 10) {
+                showAlert('Maximum 10 pages allowed for documents', 'error');
+                return;
+            }
+
+            const validFiles = Array.from(files).filter(file => {
+                if (!file.type.startsWith('image/')) {
+                    showAlert('Skipping non-image file: ' + file.name, 'error');
+                    return false;
+                }
+
+                if (file.size > 10 * 1024 * 1024) {
+                    showAlert('File too large (max 10MB): ' + file.name, 'error');
+                    return false;
+                }
+
+                return true;
+            });
+
+            if (validFiles.length === 0) return;
+
+            // For documents, append to existing files
+            if (selectedTool === 'document') {
+                uploadedFiles = [...uploadedFiles, ...validFiles].slice(0, 10);
+            } else {
+                uploadedFiles = [validFiles[0]];
+            }
+
+            displayPreviews();
+
+            // Show options section
+            document.getElementById('optionsSection').classList.add('active');
+            document.getElementById('processBtn').disabled = false;
+
+            showAlert(`${uploadedFiles.length} image(s) ready to process`, 'success');
+        }
+
+        function handleLogoUpload(file) {
+            if (!file.type.startsWith('image/')) {
+                showAlert('Please upload an image file for logo', 'error');
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                showAlert('Logo file size must be under 5MB', 'error');
+                return;
+            }
+
+            logoFile = file;
+            showAlert('Logo uploaded successfully', 'success');
+        }
+
+        function displayPreviews() {
+            const previewGrid = document.getElementById('previewGrid');
+            previewGrid.innerHTML = '';
+
+            uploadedFiles.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    div.innerHTML = `
+                        <img src="${e.target.result}" alt="${file.name}">
+                        <button class="remove-btn" onclick="removeFile(${index})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    previewGrid.appendChild(div);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeFile(index) {
+            uploadedFiles.splice(index, 1);
+            displayPreviews();
+
+            if (uploadedFiles.length === 0) {
+                document.getElementById('optionsSection').classList.remove('active');
+                document.getElementById('processBtn').disabled = true;
+            } else {
+                showAlert(`${uploadedFiles.length} image(s) remaining`, 'info');
+            }
+        }
+
+        async function processImage() {
+            if (uploadedFiles.length === 0) {
+                showAlert('Please upload an image first', 'error');
+                return;
+            }
+
+            // For infographic tool, require data
+            if (selectedTool === 'infographic') {
+                const dataInput = document.getElementById('infographicData');
+                if (!dataInput.value.trim()) {
+                    showAlert('Please enter data points for the infographic', 'error');
+                    return;
+                }
+            }
+
+            // For document tool, require at least 1 file
+            if (selectedTool === 'document' && uploadedFiles.length === 0) {
+                showAlert('Please upload at least one document page', 'error');
+                return;
+            }
+
+            document.getElementById('loadingOverlay').classList.add('active');
+
+            const formData = new FormData();
+
+            // Add files - single for most tools, multiple for document
+            if (selectedTool === 'document') {
+                uploadedFiles.forEach(file => {
+                    formData.append('images', file);
+                });
+            } else {
+                formData.append('image', uploadedFiles[0]);
+            }
+
+            // Add tool-specific data
+            if (selectedTool === 'banner') {
+                formData.append('banner_type', 'banner');
+                formData.append('industry', selectedIndustry);
+                formData.append('add_text', document.getElementById('addBannerText').checked);
+                formData.append('title_text', document.getElementById('bannerTitle')?.value || '');
+                formData.append('tagline_text', document.getElementById('bannerTagline')?.value || '');
+                formData.append('text_position', document.getElementById('bannerTextPosition')?.value || 'bottom-left');
+                formData.append('template', selectedTemplate);
+            } else if (selectedTool === 'profile') {
+                formData.append('add_border', document.getElementById('addProfileBorder').checked);
+                formData.append('border_color', document.getElementById('profileBorderColor')?.value || '#0077B5');
+                formData.append('enhance_photo', document.getElementById('enhanceProfile').checked);
+                formData.append('enable_face_detection', document.getElementById('enableFaceDetection').checked);
+            } else if (selectedTool === 'post') {
+                formData.append('industry', selectedIndustry);
+                formData.append('add_branding', document.getElementById('addBranding').checked);
+                if (logoFile && document.getElementById('addBranding').checked) {
+                    formData.append('logo', logoFile);
+                }
+            } else if (selectedTool === 'infographic') {
+                formData.append('type', selectedInfographicType);
+                formData.append('title', document.getElementById('infographicTitle').value || 'Infographic');
+                formData.append('data_points', document.getElementById('infographicData').value);
+                formData.append('industry', selectedIndustry);
+            } else if (selectedTool === 'document') {
+                formData.append('industry', selectedIndustry);
+            }
+
+            try {
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    progress += 10;
+                    if (progress <= 90) {
+                        document.getElementById('progressFill').style.width = progress + '%';
+                    }
+                }, 200);
+
+                const response = await fetch(toolInfo[selectedTool].endpoint, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                clearInterval(progressInterval);
+                document.getElementById('progressFill').style.width = '100%';
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    let errorMessage = 'Processing failed';
+
+                    try {
+                        const errorData = JSON.parse(errorText);
+                        errorMessage = errorData.error || errorMessage;
+                    } catch {
+                        errorMessage = errorText || errorMessage;
+                    }
+
+                    throw new Error(errorMessage);
+                }
+
+                // Handle response based on content type
+                const contentType = response.headers.get('content-type');
+                if (contentType && contentType.includes('application/zip')) {
+                    // Download ZIP file
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'linkedin_document.zip';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                } else {
+                    // Download single image
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `linkedin_${selectedTool}.${contentType.includes('png') ? 'png' : 'jpg'}`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                }
+
+                showAlert(`${toolInfo[selectedTool].name} created successfully!`, 'success');
+
+                setTimeout(() => {
+                    resetForm();
+                }, 2000);
+
+            } catch (error) {
+                console.error('Processing error:', error);
+                showAlert(error.message || 'Processing failed. Please try again.', 'error');
+            } finally {
+                document.getElementById('loadingOverlay').classList.remove('active');
+                document.getElementById('progressFill').style.width = '0%';
+            }
+        }
+
+        function resetForm() {
+            uploadedFiles = [];
+            logoFile = null;
+            document.getElementById('previewGrid').innerHTML = '';
+            document.getElementById('optionsSection').classList.remove('active');
+            document.getElementById('processBtn').disabled = true;
+            document.getElementById('fileInput').value = '';
+            if (document.getElementById('documentInput')) {
+                document.getElementById('documentInput').value = '';
+            }
+            if (document.getElementById('logoInput')) {
+                document.getElementById('logoInput').value = '';
+            }
+
+            // Reset form fields
+            if (document.getElementById('addBannerText')) {
+                document.getElementById('addBannerText').checked = false;
+                document.getElementById('bannerTextOptions').style.display = 'none';
+                document.getElementById('bannerTitle').value = '';
+                document.getElementById('bannerTagline').value = '';
+            }
+
+            if (document.getElementById('addProfileBorder')) {
+                document.getElementById('addProfileBorder').checked = false;
+                document.getElementById('profileBorderOptions').style.display = 'none';
+            }
+
+            if (document.getElementById('addBranding')) {
+                document.getElementById('addBranding').checked = false;
+                document.getElementById('brandingOptions').style.display = 'none';
+            }
+
+            if (document.getElementById('infographicTitle')) {
+                document.getElementById('infographicTitle').value = '';
+                document.getElementById('infographicData').value = '';
+            }
+        }
+
+        function showAlert(message, type) {
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+
+            const uploadZone = document.querySelector('.upload-zone');
+            if (uploadZone) {
+                uploadZone.parentNode.insertBefore(alert, uploadZone);
+            }
+
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 300);
+            }, 5000);
+        }
+    </script>
+{% endblock %}

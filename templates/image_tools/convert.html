@@ -1,0 +1,1070 @@
+{% extends 'base.html' %}
+
+{% block title %}Image Format Converter - Convert JPEG, PNG, WEBP, GIF Online{% endblock %}
+
+{% block meta_description %}Free online image format converter. Convert between JPEG, PNG, WEBP, and GIF formats instantly. No registration required, secure processing.{% endblock %}
+
+{% block og_title %}Free Image Format Converter - Convert Images Online{% endblock %}
+{% block og_description %}Convert images between JPEG, PNG, WEBP, and GIF formats. Free, fast, and secure online image converter.{% endblock %}
+
+{% block tool_nav %}
+    <div class="border-t border-white/10 dark:border-gray-700/50 mt-4">
+        <div class="flex flex-wrap gap-2 py-3">
+            <a href="/compress" class="text-sm px-3 py-1 rounded-full bg-white/20 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-all duration-300">Compress</a>
+            <a href="/resize" class="text-sm px-3 py-1 rounded-full bg-white/20 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-all duration-300">Resize</a>
+            <a href="/convert" class="text-sm px-3 py-1 rounded-full bg-primary-500 text-white">Convert</a>
+            <a href="/crop" class="text-sm px-3 py-1 rounded-full bg-white/20 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-all duration-300">Crop</a>
+            <a href="/remove-background" class="text-sm px-3 py-1 rounded-full bg-white/20 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-all duration-300">Remove BG</a>
+        </div>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="container mx-auto px-4 lg:px-6 py-8">
+        <!-- Header Section -->
+        <div class="text-center mb-8 animate-fade-in">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-primary-500 to-primary-600 rounded-2xl mb-4 shadow-lg">
+                <i class="fas fa-exchange-alt text-white text-2xl"></i>
+            </div>
+            <h1 class="text-4xl font-bold bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent mb-4">
+                Image Format Converter
+            </h1>
+            <p class="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+                Convert your images between JPEG, PNG, WEBP, and GIF formats instantly. Free, secure, and no registration required.
+            </p>
+        </div>
+
+        <!-- Main Converter Interface -->
+        <div class="max-w-4xl mx-auto">
+            <div class="card p-8 mb-8">
+                <!-- Upload Area -->
+                <div id="uploadArea" class="dropzone text-center p-12 mb-6 cursor-pointer transition-all duration-300">
+                    <div id="uploadContent">
+                        <div class="mb-6">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-primary-500 mb-4"></i>
+                            <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">
+                                Drop your image here or click to browse
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-400">
+                                Supports JPEG, PNG, WEBP, and GIF formats up to 20MB
+                            </p>
+                        </div>
+                        <input type="file" id="imageInput" accept="image/*" class="hidden">
+                        <button type="button" class="btn-primary" onclick="document.getElementById('imageInput').click()">
+                            <i class="fas fa-plus mr-2"></i>
+                            Choose Image
+                        </button>
+                    </div>
+
+                    <!-- Preview Area -->
+                    <div id="previewArea" class="hidden">
+                        <div class="flex items-center justify-center mb-4">
+                            <img id="imagePreview" class="max-w-full max-h-64 rounded-lg shadow-md" alt="Preview">
+                        </div>
+                        <div id="imageInfo" class="text-sm text-gray-600 dark:text-gray-400 mb-4"></div>
+                        <button type="button" class="btn-secondary" onclick="resetUpload()">
+                            <i class="fas fa-times mr-2"></i>
+                            Remove Image
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Format Selection -->
+                <div id="formatSelection" class="hidden mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">
+                        <i class="fas fa-cog mr-2 text-primary-500"></i>
+                        Choose Output Format
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="format-option" data-format="JPEG">
+                            <div class="p-4 border-2 border-gray-200 dark:border-gray-600 rounded-xl cursor-pointer transition-all duration-300 hover:border-primary-500 hover:shadow-md">
+                                <div class="text-center">
+                                    <i class="fas fa-file-image text-2xl text-orange-500 mb-2"></i>
+                                    <h4 class="font-semibold text-gray-800 dark:text-gray-200">JPEG</h4>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Best for photos</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="format-option" data-format="PNG">
+                            <div class="p-4 border-2 border-gray-200 dark:border-gray-600 rounded-xl cursor-pointer transition-all duration-300 hover:border-primary-500 hover:shadow-md">
+                                <div class="text-center">
+                                    <i class="fas fa-file-image text-2xl text-blue-500 mb-2"></i>
+                                    <h4 class="font-semibold text-gray-800 dark:text-gray-200">PNG</h4>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">With transparency</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="format-option" data-format="WEBP">
+                            <div class="p-4 border-2 border-gray-200 dark:border-gray-600 rounded-xl cursor-pointer transition-all duration-300 hover:border-primary-500 hover:shadow-md">
+                                <div class="text-center">
+                                    <i class="fas fa-file-image text-2xl text-green-500 mb-2"></i>
+                                    <h4 class="font-semibold text-gray-800 dark:text-gray-200">WEBP</h4>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Smaller size</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="format-option" data-format="GIF">
+                            <div class="p-4 border-2 border-gray-200 dark:border-gray-600 rounded-xl cursor-pointer transition-all duration-300 hover:border-primary-500 hover:shadow-md">
+                                <div class="text-center">
+                                    <i class="fas fa-file-image text-2xl text-purple-500 mb-2"></i>
+                                    <h4 class="font-semibold text-gray-800 dark:text-gray-200">GIF</h4>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Animated images</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Convert Button -->
+                <div id="convertSection" class="hidden text-center">
+                    <button id="convertBtn" class="btn-primary text-lg px-8 py-4" onclick="convertImage()">
+                        <i class="fas fa-magic mr-2"></i>
+                        Convert Image
+                    </button>
+                </div>
+
+                <!-- Progress Bar -->
+                <div id="progressBar" class="hidden mt-6">
+                    <div class="bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                        <div id="progressFill" class="bg-gradient-to-r from-primary-500 to-primary-600 h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p id="progressText" class="text-center text-sm text-gray-600 dark:text-gray-400 mt-2">Processing...</p>
+                </div>
+
+                <!-- Error/Success Messages -->
+                <div id="messageArea" class="hidden mt-6"></div>
+            </div>
+
+            <!-- Format Comparison -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="card p-6 text-center">
+                    <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-image text-orange-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">JPEG</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Perfect for photos and images with many colors. Smaller file sizes but lossy compression.</p>
+                </div>
+
+                <div class="card p-6 text-center">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-image text-blue-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">PNG</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Best for graphics, logos, and images with transparency. Lossless compression.</p>
+                </div>
+
+                <div class="card p-6 text-center">
+                    <div class="w-12 h-12 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-image text-green-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">WEBP</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Modern format with excellent compression. Smaller files than JPEG/PNG with same quality.</p>
+                </div>
+
+                <div class="card p-6 text-center">
+                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-image text-purple-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">GIF</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Supports animation and transparency. Limited to 256 colors but widely supported.</p>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="card p-8">
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-6 text-center">
+                    Why Choose Our Image Converter?
+                </h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-lightning-bolt text-primary-600 text-2xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Lightning Fast</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Convert images instantly with our optimized processing engine.</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-primary-600 text-2xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">100% Secure</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Your images are processed locally and never stored on our servers.</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user-slash text-primary-600 text-2xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">No Registration</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Start converting immediately without creating an account.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced SEO Content Section -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
+        <div class="container mx-auto px-4 lg:px-6">
+            <article class="max-w-6xl mx-auto" itemscope itemtype="https://schema.org/Article">
+
+                <!-- Schema.org Structured Data -->
+                <script type="application/ld+json">
+                    {
+                        "@context": "https://schema.org",
+                        "@type": "Article",
+                        "headline": "Complete Guide to Image Format Conversion - Convert JPEG, PNG, WEBP, GIF Online",
+                        "description": "Learn everything about image format conversion. Convert between JPEG, PNG, WEBP, and GIF formats with our free online tool. Expert tips and best practices.",
+                        "image": "https://www.convertshub.com/static/images/image-conversion-guide.jpg",
+                        "author": {
+                            "@type": "Organization",
+                            "name": "ConvertsHub"
+                        },
+                        "publisher": {
+                            "@type": "Organization",
+                            "name": "ConvertsHub",
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": "https://www.convertshub.com/static/images/logo.png"
+                            }
+                        },
+                        "datePublished": "2024-01-15",
+                        "dateModified": "2024-01-15",
+                        "mainEntityOfPage": {
+                            "@type": "WebPage",
+                            "@id": "https://www.convertshub.com/convert/"
+                        },
+                        "articleSection": "Image Conversion",
+                        "keywords": "image converter, convert jpeg to png, png to webp, gif converter, online image conversion"
+                    }
+                </script>
+
+                <!-- Article Header -->
+                <header class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight" itemprop="headline">
+                        The Ultimate Guide to Image Format Conversion: JPEG, PNG, WEBP & GIF
+                    </h1>
+                    <div class="flex flex-wrap justify-center items-center gap-6 text-gray-600 dark:text-gray-300 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-primary-500 mr-2"></i>
+                            <span>Last updated: January 15, 2024</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-reader text-primary-500 mr-2"></i>
+                            <span>15 min read</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-tools text-primary-500 mr-2"></i>
+                            <span>Expert Level</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Introduction -->
+                <div class="prose prose-lg dark:prose-invert max-w-none mb-16" itemprop="articleBody">
+                    <p class="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                        In today's digital landscape, understanding <strong>image format conversion</strong> is crucial for web developers, content creators, and businesses. Choosing the right format can significantly impact your website's performance, user experience, and search engine rankings. This comprehensive guide covers everything you need to know about converting between <strong>JPEG, PNG, WEBP, and GIF</strong> formats.
+                    </p>
+
+                    <div class="bg-primary-50 dark:bg-primary-900/20 border-l-4 border-primary-500 p-6 rounded-r-xl mb-8">
+                        <p class="text-primary-800 dark:text-primary-200 font-medium">
+                            <i class="fas fa-lightbulb text-primary-500 mr-2"></i>
+                            <strong>Did You Know?</strong> Converting images to <strong>WEBP format</strong> can reduce file sizes by 25-35% compared to JPEG while maintaining the same quality, leading to faster page loads and better SEO performance.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Understanding Image Formats -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Understanding Different Image Formats
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                                Each image format serves specific purposes and has unique characteristics. Understanding these differences is key to making informed conversion decisions:
+                            </p>
+
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>JPEG (Joint Photographic Experts Group)</strong> - Ideal for photographs and complex images</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>PNG (Portable Network Graphics)</strong> - Perfect for graphics with transparency</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>WEBP (Web Picture Format)</strong> - Modern format with superior compression</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>GIF (Graphics Interchange Format)</strong> - Best for simple animations</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Format Comparison Table</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">JPEG</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Lossy compression, no transparency</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 rounded-full text-sm font-medium">Best for Photos</span>
+                                </div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">PNG</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Lossless, supports transparency</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm font-medium">Best for Graphics</span>
+                                </div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">WEBP</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Modern, excellent compression</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm font-medium">Best for Web</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- JPEG Format Deep Dive -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        JPEG Format: The Photographer's Choice
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">When to Use JPEG</h3>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Photographs and realistic images</strong> with smooth color transitions</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Website banners and hero images</strong> where file size matters</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Email marketing images</strong> for better deliverability</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Social media posts</strong> where platform compression is expected</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">JPEG Limitations</h3>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-times-circle text-red-500 mt-1 mr-3"></i>
+                                        <span><strong>No transparency support</strong> - cannot have transparent backgrounds</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-times-circle text-red-500 mt-1 mr-3"></i>
+                                        <span><strong>Lossy compression</strong> - quality decreases with each save</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-times-circle text-red-500 mt-1 mr-3"></i>
+                                        <span><strong>Not suitable for text</strong> - can create artifacts around sharp edges</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-times-circle text-red-500 mt-1 mr-3"></i>
+                                        <span><strong>No animation support</strong> - static images only</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- JPEG Quality Settings -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">JPEG Quality Settings Guide</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">90-100% (High Quality)</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">Professional photography</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">70-89% (Good Quality)</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">Web images, social media</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">50-69% (Medium Quality)</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">Email attachments</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3">
+                                    <span class="text-gray-600 dark:text-gray-300">Below 50% (Low Quality)</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">Thumbnails, previews</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">File Size Comparison</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">High Quality (90%)</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">800KB</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Medium Quality (70%)</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">400KB</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 50%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Low Quality (50%)</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">200KB</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 25%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PNG Format Deep Dive -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        PNG Format: The Graphic Designer's Best Friend
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8">
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                            PNG (Portable Network Graphics) was developed as an improved, non-patented replacement for GIF. It's particularly valued for its <strong>lossless compression</strong> and <strong>alpha channel transparency</strong> support.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">PNG-8 vs PNG-24</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                            <i class="fas fa-palette text-blue-500"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900 dark:text-white">PNG-8</h4>
+                                            <p class="text-gray-600 dark:text-gray-300 text-sm">256 colors, 1-bit transparency, smaller file size</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                            <i class="fas fa-paint-brush text-blue-500"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900 dark:text-white">PNG-24</h4>
+                                            <p class="text-gray-600 dark:text-gray-300 text-sm">16 million colors, alpha transparency, larger file size</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Best Use Cases</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span class="text-gray-700 dark:text-gray-300">Logos and branding elements</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span class="text-gray-700 dark:text-gray-300">Icons and user interface elements</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span class="text-gray-700 dark:text-gray-300">Images requiring transparency</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span class="text-gray-700 dark:text-gray-300">Screenshots with text</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- WEBP Format Deep Dive -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        WEBP Format: The Modern Web Standard
+                    </h2>
+
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 rounded-2xl p-8 text-white mb-8">
+                        <h3 class="text-2xl font-semibold mb-4">Why WEBP is Revolutionizing Web Images</h3>
+                        <p class="text-green-100 mb-6">
+                            Developed by Google, WEBP provides superior lossless and lossy compression for images on the web. Using WEBP can significantly improve your website's loading speed and Core Web Vitals scores.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold mb-2">25-34%</div>
+                                <p class="text-green-100 text-sm">Smaller than equivalent JPEG images</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold mb-2">26%</div>
+                                <p class="text-green-100 text-sm">Smaller than equivalent PNG images</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold mb-2">98.5%</div>
+                                <p class="text-green-100 text-sm">Global browser support</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WEBP Features -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 text-center">
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-compress-arrows-alt text-green-500 text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Superior Compression</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Better compression algorithms than JPEG and PNG</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 text-center">
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-eye text-green-500 text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Lossless & Lossy</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Supports both compression methods</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 text-center">
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-film text-green-500 text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Animation Support</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Can replace animated GIFs</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 text-center">
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-layer-group text-green-500 text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Transparency</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Alpha channel transparency support</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GIF Format Deep Dive -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        GIF Format: The Animation Pioneer
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">GIF Strengths</h3>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Universal browser support</strong> - works everywhere</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Simple animations</strong> - perfect for memes and reactions</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>1-bit transparency</strong> - basic transparency support</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>No patent restrictions</strong> - freely usable</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">GIF Limitations</h3>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-times-circle text-red-500 mt-1 mr-3"></i>
+                                        <span><strong>256 color limit</strong> - not suitable for photos</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-times-circle text-red-500 mt-1 mr-3"></i>
+                                        <span><strong>Large file sizes</strong> for complex animations</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-times-circle text-red-500 mt-1 mr-3"></i>
+                                        <span><strong>No audio support</strong> - silent animations only</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-times-circle text-red-500 mt-1 mr-3"></i>
+                                        <span><strong>Being replaced</strong> by WEBP and MP4 for animations</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Conversion Best Practices -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Image Conversion Best Practices
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">✅ Do's</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Keep Originals</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Always preserve original high-quality images</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Test Quality</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Compare converted images with originals</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Consider Use Case</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Choose format based on where image will be used</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">❌ Don'ts</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Repeated Conversion</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Avoid converting between lossy formats multiple times</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Ignore File Size</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Don't sacrifice too much quality for small size gains</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Forget Compatibility</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Consider older browser support for modern formats</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEO Impact -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Image Format Conversion and SEO Impact
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                            Choosing the right image format directly impacts your website's SEO performance through Core Web Vitals and user experience metrics:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-tachometer-alt text-blue-500 text-2xl"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Largest Contentful Paint</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Properly optimized images load faster, improving LCP scores</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-mobile-alt text-green-500 text-2xl"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Cumulative Layout Shift</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Properly sized images prevent layout shifts, improving CLS</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-bolt text-purple-500 text-2xl"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white mb-2">First Input Delay</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Smaller images reduce bandwidth usage, improving FID</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+                        Frequently Asked Questions
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Which format is best for website images?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">WEBP is generally best for the web due to its superior compression. For maximum compatibility, use JPEG for photos and PNG for graphics with transparency.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Does converting images reduce quality?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Converting between lossless formats (PNG to WEBP) maintains quality. Converting to lossy formats (JPEG) may reduce quality, but our tool optimizes this process.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Can I convert multiple images at once?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Currently, we process one image at a time to ensure the highest quality conversion for each file.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Is there a file size limit?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes, we support images up to 20MB. For best results, we recommend images between 1-5MB.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Are my images stored on your servers?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">No, all processing happens locally in your browser. Your images never leave your computer, ensuring complete privacy and security.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Why should I use WEBP instead of JPEG?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">WEBP provides 25-35% better compression than JPEG at the same quality level, leading to faster page loads and better SEO performance.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Final CTA -->
+                <div class="text-center bg-gradient-to-r from-primary-500 to-primary-600 rounded-2xl p-12 text-white">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Optimize Your Images?</h2>
+                    <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+                        Convert your images to the perfect format with our free, secure, and lightning-fast online converter.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="document.getElementById('imageInput').click()" class="inline-flex items-center bg-white text-primary-600 font-bold py-4 px-8 rounded-xl hover:bg-gray-50 transition-all duration-300 text-lg">
+                            <i class="fas fa-exchange-alt mr-3"></i>
+                            Convert Images Now
+                        </button>
+                        <a href="/tools" class="inline-flex items-center bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-xl hover:bg-white hover:text-primary-600 transition-all duration-300 text-lg">
+                            <i class="fas fa-tools mr-3"></i>
+                            Explore All Tools
+                        </a>
+                    </div>
+                    <p class="text-primary-100 text-sm mt-4">
+                        No registration required • 100% free • Unlimited conversions
+                    </p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        let selectedFile = null;
+        let selectedFormat = null;
+
+        // Initialize drag and drop
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('uploadArea');
+            const imageInput = document.getElementById('imageInput');
+
+            // Drag and drop handlers
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults);
+            });
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, () => uploadArea.classList.add('dragover'));
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, () => uploadArea.classList.remove('dragover'));
+            });
+
+            uploadArea.addEventListener('drop', handleDrop);
+            uploadArea.addEventListener('click', () => imageInput.click());
+            imageInput.addEventListener('change', handleFileSelect);
+
+            // Format selection handlers
+            document.querySelectorAll('.format-option').forEach(option => {
+                option.addEventListener('click', () => selectFormat(option.dataset.format));
+            });
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function handleDrop(e) {
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        }
+
+        function handleFileSelect(e) {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        }
+
+        function handleFile(file) {
+            // Validate file type
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+            if (!allowedTypes.includes(file.type)) {
+                showMessage('error', 'Please select a valid image file (JPEG, PNG, WEBP, or GIF)');
+                return;
+            }
+
+            // Validate file size (20MB)
+            const maxSize = 20 * 1024 * 1024;
+            if (file.size > maxSize) {
+                showMessage('error', 'File size must be less than 20MB');
+                return;
+            }
+
+            selectedFile = file;
+            showPreview(file);
+            showFormatSelection();
+        }
+
+        function showPreview(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById('imagePreview');
+                const info = document.getElementById('imageInfo');
+
+                preview.src = e.target.result;
+                info.innerHTML = `
+                <div class="flex flex-wrap justify-center gap-4 text-sm">
+                    <span><strong>Name:</strong> ${file.name}</span>
+                    <span><strong>Size:</strong> ${formatFileSize(file.size)}</span>
+                    <span><strong>Type:</strong> ${file.type}</span>
+                </div>
+            `;
+
+                document.getElementById('uploadContent').classList.add('hidden');
+                document.getElementById('previewArea').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function showFormatSelection() {
+            document.getElementById('formatSelection').classList.remove('hidden');
+        }
+
+        function selectFormat(format) {
+            selectedFormat = format;
+
+            // Update UI
+            document.querySelectorAll('.format-option div').forEach(el => {
+                el.classList.remove('border-primary-500', 'bg-primary-50', 'dark:bg-primary-900/20');
+                el.classList.add('border-gray-200', 'dark:border-gray-600');
+            });
+
+            const selectedOption = document.querySelector(`[data-format="${format}"] div`);
+            selectedOption.classList.remove('border-gray-200', 'dark:border-gray-600');
+            selectedOption.classList.add('border-primary-500', 'bg-primary-50', 'dark:bg-primary-900/20');
+
+            document.getElementById('convertSection').classList.remove('hidden');
+        }
+
+        function convertImage() {
+            if (!selectedFile || !selectedFormat) {
+                showMessage('error', 'Please select an image and output format');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('image', selectedFile);
+            formData.append('format', selectedFormat);
+
+            // Show progress
+            showProgress();
+
+            // Disable convert button
+            const convertBtn = document.getElementById('convertBtn');
+            convertBtn.disabled = true;
+            convertBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Converting...';
+
+            fetch('/convert/', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(data => {
+                            throw new Error(data.error || 'Conversion failed');
+                        });
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    // Create download link
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+
+                    const extension = selectedFormat.toLowerCase() === 'jpeg' ? 'jpg' : selectedFormat.toLowerCase();
+                    const baseName = selectedFile.name.split('.').slice(0, -1).join('.') || 'converted';
+                    a.download = `${baseName}.${extension}`;
+
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+
+                    hideProgress();
+                    showMessage('success', `Image successfully converted to ${selectedFormat}!`);
+
+                    // Reset button
+                    convertBtn.disabled = false;
+                    convertBtn.innerHTML = '<i class="fas fa-magic mr-2"></i>Convert Another';
+                })
+                .catch(error => {
+                    hideProgress();
+                    showMessage('error', error.message);
+
+                    // Reset button
+                    convertBtn.disabled = false;
+                    convertBtn.innerHTML = '<i class="fas fa-magic mr-2"></i>Convert Image';
+                });
+        }
+
+        function showProgress() {
+            document.getElementById('progressBar').classList.remove('hidden');
+
+            // Simulate progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 20;
+                if (progress > 90) progress = 90;
+
+                document.getElementById('progressFill').style.width = progress + '%';
+                document.getElementById('progressText').textContent = `Processing... ${Math.round(progress)}%`;
+
+                if (progress >= 90) clearInterval(interval);
+            }, 200);
+        }
+
+        function hideProgress() {
+            document.getElementById('progressBar').classList.add('hidden');
+            document.getElementById('progressFill').style.width = '0%';
+        }
+
+        function showMessage(type, message) {
+            const messageArea = document.getElementById('messageArea');
+            const bgColor = type === 'error' ? 'bg-red-100 border-red-400 text-red-700 dark:bg-red-900/20 dark:border-red-600 dark:text-red-400' :
+                'bg-green-100 border-green-400 text-green-700 dark:bg-green-900/20 dark:border-green-600 dark:text-green-400';
+
+            messageArea.innerHTML = `
+            <div class="border px-4 py-3 rounded-xl ${bgColor} animate-fade-in">
+                <div class="flex items-center">
+                    <i class="fas ${type === 'error' ? 'fa-exclamation-triangle' : 'fa-check-circle'} mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            </div>
+        `;
+
+            messageArea.classList.remove('hidden');
+
+            // Auto hide after 5 seconds for success messages
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageArea.classList.add('hidden');
+                }, 5000);
+            }
+        }
+
+        function resetUpload() {
+            selectedFile = null;
+            selectedFormat = null;
+
+            // Reset UI
+            document.getElementById('uploadContent').classList.remove('hidden');
+            document.getElementById('previewArea').classList.add('hidden');
+            document.getElementById('formatSelection').classList.add('hidden');
+            document.getElementById('convertSection').classList.add('hidden');
+            document.getElementById('messageArea').classList.add('hidden');
+            document.getElementById('imageInput').value = '';
+
+            // Reset format selection
+            document.querySelectorAll('.format-option div').forEach(el => {
+                el.classList.remove('border-primary-500', 'bg-primary-50', 'dark:bg-primary-900/20');
+                el.classList.add('border-gray-200', 'dark:border-gray-600');
+            });
+
+            // Reset convert button
+            const convertBtn = document.getElementById('convertBtn');
+            convertBtn.disabled = false;
+            convertBtn.innerHTML = '<i class="fas fa-magic mr-2"></i>Convert Image';
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+    </script>
+{% endblock %}

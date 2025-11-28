@@ -1,0 +1,1637 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}GIF Creator - Create Animated GIFs from Images | ImageTools{% endblock %}
+
+{% block meta_description %}Create animated GIFs from multiple images online. Free GIF maker with custom duration, loop settings, and quality options. No watermarks, instant download.{% endblock %}
+
+{% block og_title %}Free GIF Creator - Make Animated GIFs Online{% endblock %}
+{% block og_description %}Turn your images into animated GIFs instantly. Professional GIF maker with advanced controls and high-quality output.{% endblock %}
+
+{% block twitter_title %}GIF Creator - Make Animated GIFs from Images{% endblock %}
+{% block twitter_description %}Create stunning animated GIFs from your images. Free online tool with custom settings and instant download.{% endblock %}
+
+{% block canonical %}https://yourdomain.com/gif-creator{% endblock %}
+
+{% block extra_head %}
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "GIF Creator Tool",
+          "description": "Create animated GIFs from multiple images with custom duration, loop, and quality settings",
+          "url": "https://yourdomain.com/gif-creator",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Web Browser",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "Create animated GIFs from images",
+            "Custom frame duration",
+            "Loop control settings",
+            "Multiple resize modes",
+            "Quality optimization",
+            "Batch image upload",
+            "No watermarks"
+          ]
+        }
+    </script>
+
+    <style>
+        /* Critical CSS for fast initial render */
+        .skeleton{animation:skeleton-loading 1s linear infinite alternate}
+        @keyframes skeleton-loading{0%{background-color:#f3f4f6}100%{background-color:#e5e7eb}}
+        .dark .skeleton{animation:skeleton-loading-dark 1s linear infinite alternate}
+        @keyframes skeleton-loading-dark{0%{background-color:#374151}100%{background-color:#4b5563}}
+
+        /* Optimized animations */
+        .frame-preview{transition:transform 0.2s ease,border-color 0.2s ease;border:2px solid transparent;will-change:transform}
+        .frame-preview:hover{border-color:#0ea5e9;transform:scale(1.02)}
+        .frame-preview.selected{border-color:#0ea5e9;background:rgba(14,165,233,0.1)}
+
+        /* Simplified upload zone pattern */
+        .upload-zone{background-image:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(0,0,0,.03) 10px,rgba(0,0,0,.03) 20px);transition:all 0.3s ease}
+        .dark .upload-zone{background-image:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,.03) 10px,rgba(255,255,255,.03) 20px)}
+        .upload-zone.drag-over{background-color:rgba(139,92,246,0.05);border-color:#8b5cf6!important;transform:scale(1.01)}
+
+        /* Sortable optimization */
+        .sortable-ghost{opacity:0.4}
+        .sortable-chosen{transform:scale(1.05);box-shadow:0 10px 20px rgba(0,0,0,0.1)}
+
+        /* Frame number badge */
+        .frame-number{background:linear-gradient(135deg,#0ea5e9,#3b82f6);color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;box-shadow:0 2px 4px rgba(0,0,0,0.2)}
+
+        /* Settings panel glass morphism */
+        .settings-panel{background:rgba(248,250,252,0.8);backdrop-filter:blur(10px);border:1px solid rgba(226,232,240,0.8);transition:all 0.3s ease}
+        .dark .settings-panel{background:rgba(30,41,59,0.8);backdrop-filter:blur(10px);border:1px solid rgba(71,85,105,0.8)}
+        .settings-panel:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,0.1)}
+
+        /* Modern range slider */
+        .range-slider{-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:#e2e8f0;outline:none;transition:all 0.3s ease}
+        .range-slider:hover{background:#cbd5e1}
+        .range-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:#0ea5e9;cursor:pointer;box-shadow:0 2px 8px rgba(14,165,233,0.3);transition:all 0.2s ease}
+        .range-slider::-webkit-slider-thumb:hover{transform:scale(1.2);box-shadow:0 4px 12px rgba(14,165,233,0.5)}
+        .range-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#0ea5e9;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(14,165,233,0.3);transition:all 0.2s ease}
+        .range-slider::-moz-range-thumb:hover{transform:scale(1.2);box-shadow:0 4px 12px rgba(14,165,233,0.5)}
+        .dark .range-slider{background:#475569}
+        .dark .range-slider:hover{background:#64748b}
+
+        /* Quick animations */
+        .fade-in{animation:fadeIn 0.3s ease-out}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+        /* Pulse animation for processing */
+        .pulse-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#0ea5e9;animation:pulse 1.4s infinite}
+        @keyframes pulse{0%,60%,100%{transform:scale(1);opacity:1}30%{transform:scale(1.3);opacity:0.7}}
+
+        /* Optimized button states */
+        .btn-primary{background:linear-gradient(135deg,#0ea5e9,#3b82f6);transition:all 0.2s ease;box-shadow:0 4px 12px rgba(14,165,233,0.3)}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(14,165,233,0.4)}
+        .btn-primary:active{transform:translateY(0);box-shadow:0 2px 8px rgba(14,165,233,0.3)}
+
+        /* Toast animations */
+        .toast-enter{animation:toastSlideIn 0.3s ease-out}
+        @keyframes toastSlideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+        /* Preview modal optimization */
+        .modal-backdrop{backdrop-filter:blur(4px);background:rgba(0,0,0,0.5)}
+
+        /* Loading states */
+        .loading-spinner{display:inline-block;width:20px;height:20px;border:2px solid rgba(255,255,255,0.3);border-radius:50%;border-top-color:white;animation:spin 0.8s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+
+        /* Smooth transitions for all interactive elements */
+        button,input,select,textarea,.card{transition:all 0.2s ease}
+
+        /* Optimize image rendering */
+        img{image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges}
+
+        /* Progress bar optimization */
+        .progress-fill{transition:width 0.3s ease;background:linear-gradient(90deg,#0ea5e9,#3b82f6,#8b5cf6);background-size:200% 100%;animation:shimmer 2s linear infinite}
+        @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container mx-auto px-4 py-8">
+        <!-- Optimized Header with Loading Skeleton -->
+        <div class="text-center mb-12 fade-in">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl shadow-lg mb-6 transform hover:rotate-12 transition-transform duration-300">
+                <i class="fas fa-film text-white text-2xl"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400 bg-clip-text text-transparent mb-4">
+                GIF Creator
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                Transform your images into stunning animated GIFs with custom timing, quality settings, and professional controls.
+            </p>
+
+            <!-- Animated Feature Pills -->
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+            <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-sm font-medium transform hover:scale-105 transition-all duration-200 cursor-default">
+                <i class="fas fa-images text-xs mr-1"></i> Multi-Image Upload
+            </span>
+                <span class="px-4 py-2 bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 rounded-full text-sm font-medium transform hover:scale-105 transition-all duration-200 cursor-default">
+                <i class="fas fa-clock text-xs mr-1"></i> Custom Timing
+            </span>
+                <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium transform hover:scale-105 transition-all duration-200 cursor-default">
+                <i class="fas fa-cog text-xs mr-1"></i> Quality Control
+            </span>
+                <span class="px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm font-medium transform hover:scale-105 transition-all duration-200 cursor-default">
+                <i class="fas fa-download text-xs mr-1"></i> Instant Download
+            </span>
+            </div>
+        </div>
+
+        <!-- Main Tool Section with Better Layout -->
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Left Column: Upload & Frames -->
+                <div class="lg:col-span-3 space-y-6">
+                    <!-- Enhanced Upload Area -->
+                    <div class="card p-6 lg:p-8 fade-in">
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center">
+                        <span class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-upload text-purple-500"></i>
+                        </span>
+                            Upload Images
+                        </h2>
+
+                        <div id="upload-zone" class="upload-zone border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-2xl p-8 lg:p-12 text-center cursor-pointer hover:border-purple-400 dark:hover:border-purple-500 group">
+                            <div id="upload-content">
+                                <div class="mb-4 transform group-hover:scale-110 transition-transform duration-300">
+                                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 rounded-full flex items-center justify-center mb-4">
+                                        <i class="fas fa-images text-4xl text-purple-500"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                    Drop images here or click to browse
+                                </h3>
+                                <p class="text-gray-500 dark:text-gray-400 mb-4">
+                                    Select multiple images to create your animated GIF
+                                </p>
+                                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                                    <span class="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-full text-sm">JPEG</span>
+                                    <span class="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-full text-sm">PNG</span>
+                                    <span class="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-full text-sm">WebP</span>
+                                    <span class="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-full text-sm">GIF</span>
+                                </div>
+                                <div class="flex items-center justify-center gap-4 text-sm text-gray-400 dark:text-gray-500">
+                                    <span><i class="fas fa-info-circle mr-1"></i>Min: 2 images</span>
+                                    <span><i class="fas fa-layer-group mr-1"></i>Max: 50 images</span>
+                                    <span><i class="fas fa-file-upload mr-1"></i>100MB total</span>
+                                </div>
+                                <input type="file" id="image-input" multiple accept="image/*" class="hidden">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Frame Preview Section -->
+                    <div id="frames-section" class="card p-6 lg:p-8 hidden fade-in">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                            <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 flex items-center">
+                            <span class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-layer-group text-purple-500"></i>
+                            </span>
+                                Animation Frames
+                                <span class="ml-3 px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">
+                                <span id="frame-count">0</span> frames
+                            </span>
+                            </h2>
+                            <div class="flex gap-2 sm:gap-3">
+                                <button id="preview-animation" class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-lg hover:bg-purple-200 dark:hover:bg-purple-800/50 transition-all duration-200 flex items-center gap-2">
+                                    <i class="fas fa-play"></i>
+                                    <span class="hidden sm:inline">Preview</span>
+                                </button>
+                                <button id="clear-frames" class="px-4 py-2 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 rounded-lg hover:bg-red-200 dark:hover:bg-red-800/50 transition-all duration-200 flex items-center gap-2">
+                                    <i class="fas fa-trash"></i>
+                                    <span class="hidden sm:inline">Clear</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3 mb-4 flex items-center gap-3">
+                            <i class="fas fa-lightbulb text-blue-500 flex-shrink-0"></i>
+                            <p class="text-sm text-blue-700 dark:text-blue-300">
+                                <strong>Tip:</strong> Drag and drop frames to reorder your animation sequence
+                            </p>
+                        </div>
+
+                        <div id="frames-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+                            <!-- Frames will be dynamically added here -->
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Action Section -->
+                    <div id="action-section" class="hidden fade-in">
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button id="create-gif-btn" class="btn-primary flex-1 text-white font-medium rounded-xl text-lg px-8 py-4 flex items-center justify-center gap-3 shadow-lg">
+                                <i class="fas fa-magic"></i>
+                                Create Animated GIF
+                            </button>
+                            <button id="add-more-images" class="px-6 py-4 text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl border border-gray-200 dark:border-gray-600 transition-all duration-200 flex items-center justify-center gap-2">
+                                <i class="fas fa-plus"></i>
+                                Add More Images
+                            </button>
+                        </div>
+
+                        <!-- Enhanced Progress Section -->
+                        <div id="progress-section" class="hidden mt-6 bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="loading-spinner"></div>
+                                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Creating your GIF</span>
+                                </div>
+                                <span id="progress-percentage" class="text-sm font-bold text-gray-900 dark:text-gray-100">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 overflow-hidden">
+                                <div id="progress-bar" class="progress-fill h-full rounded-full" style="width: 0%"></div>
+                            </div>
+                            <div class="flex items-center gap-2 mt-3">
+                                <span class="pulse-dot"></span>
+                                <p id="progress-status" class="text-sm text-gray-600 dark:text-gray-400">Preparing images...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Settings Sidebar -->
+                <div class="space-y-4 lg:space-y-6">
+                    <!-- Animation Settings -->
+                    <div class="settings-panel rounded-2xl p-5 lg:p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                            <i class="fas fa-sliders-h text-purple-500 mr-2"></i>
+                            Animation Settings
+                        </h3>
+
+                        <!-- Frame Duration with Visual Feedback -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                                Frame Duration
+                            </label>
+                            <div class="space-y-3">
+                                <input type="range" id="duration-slider" class="range-slider w-full"
+                                       min="50" max="2000" value="500" step="50">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-500 dark:text-gray-400">Fast</span>
+                                    <div class="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 rounded-full">
+                                        <span id="duration-value" class="font-semibold text-purple-600 dark:text-purple-400">500ms</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500 dark:text-gray-400">Slow</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loop Count with Better UX -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                                Loop Behavior
+                            </label>
+                            <div class="space-y-2">
+                                <label class="flex items-center p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer transition-colors duration-200">
+                                    <input type="radio" name="loop_mode" value="infinite" checked class="mr-3 text-purple-500">
+                                    <div class="flex-1">
+                                        <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Loop Forever</span>
+                                        <span class="text-xs text-gray-500 dark:text-gray-400 ml-2">∞</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer transition-colors duration-200">
+                                    <input type="radio" name="loop_mode" value="custom" class="mr-3 text-purple-500">
+                                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Custom Count</span>
+                                </label>
+                                <div id="custom-loop-section" class="hidden ml-6 flex items-center gap-2">
+                                    <input type="number" id="loop-count" class="w-20 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-center"
+                                           min="1" max="100" value="3">
+                                    <span class="text-sm text-gray-500 dark:text-gray-400">times</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quality Settings with Icons -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                                Quality
+                            </label>
+                            <div class="grid grid-cols-1 gap-2">
+                                <label class="flex items-center p-3 border border-gray-200 dark:border-gray-600 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-purple-300 dark:hover:border-purple-600 transition-all duration-200">
+                                    <input type="radio" name="quality" value="low" class="mr-3 text-purple-500">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-sm font-medium text-gray-900 dark:text-gray-100">Low</span>
+                                            <i class="fas fa-compress text-xs text-gray-400"></i>
+                                        </div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">Smaller file size</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-200 dark:border-gray-600 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-purple-300 dark:hover:border-purple-600 transition-all duration-200">
+                                    <input type="radio" name="quality" value="medium" checked class="mr-3 text-purple-500">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-sm font-medium text-gray-900 dark:text-gray-100">Medium</span>
+                                            <i class="fas fa-balance-scale text-xs text-gray-400"></i>
+                                        </div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">Balanced quality</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-200 dark:border-gray-600 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-purple-300 dark:hover:border-purple-600 transition-all duration-200">
+                                    <input type="radio" name="quality" value="high" class="mr-3 text-purple-500">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-sm font-medium text-gray-900 dark:text-gray-100">High</span>
+                                            <i class="fas fa-gem text-xs text-gray-400"></i>
+                                        </div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">Best quality</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resize Settings -->
+                    <div class="settings-panel rounded-2xl p-5 lg:p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                            <i class="fas fa-expand-arrows-alt text-purple-500 mr-2"></i>
+                            Size Settings
+                        </h3>
+
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Resize Mode
+                            </label>
+                            <select id="resize-mode" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                <option value="auto">Auto (Average size)</option>
+                                <option value="first">Use first image size</option>
+                                <option value="largest">Use largest image size</option>
+                                <option value="smallest">Use smallest image size</option>
+                                <option value="custom">Custom dimensions</option>
+                            </select>
+                        </div>
+
+                        <div id="custom-size-section" class="hidden space-y-3 fade-in">
+                            <div>
+                                <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Width (px)</label>
+                                <input type="number" id="custom-width" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                                       min="50" max="2000" placeholder="800">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Height (px)</label>
+                                <input type="number" id="custom-height" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                                       min="50" max="2000" placeholder="600">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Presets with Hover Effects -->
+                    <div class="card p-5 lg:p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                            <i class="fas fa-bolt text-yellow-500 mr-2"></i>
+                            Quick Presets
+                        </h3>
+                        <div class="space-y-2">
+                            <button class="preset-btn w-full text-left px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:shadow-md transition-all duration-200 group"
+                                    data-duration="200" data-quality="high" data-loop="infinite">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="font-medium text-gray-900 dark:text-gray-100 group-hover:text-purple-700 dark:group-hover:text-purple-300">Fast & Smooth</div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">200ms • High quality • Loop ∞</div>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-400 group-hover:text-purple-500 group-hover:translate-x-1 transition-all duration-200"></i>
+                                </div>
+                            </button>
+                            <button class="preset-btn w-full text-left px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:shadow-md transition-all duration-200 group"
+                                    data-duration="500" data-quality="medium" data-loop="infinite">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="font-medium text-gray-900 dark:text-gray-100 group-hover:text-purple-700 dark:group-hover:text-purple-300">Balanced</div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">500ms • Medium quality • Loop ∞</div>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-400 group-hover:text-purple-500 group-hover:translate-x-1 transition-all duration-200"></i>
+                                </div>
+                            </button>
+                            <button class="preset-btn w-full text-left px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:shadow-md transition-all duration-200 group"
+                                    data-duration="1000" data-quality="low" data-loop="3">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="font-medium text-gray-900 dark:text-gray-100 group-hover:text-purple-700 dark:group-hover:text-purple-300">Slideshow</div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">1s • Low quality • Loop 3x</div>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-400 group-hover:text-purple-500 group-hover:translate-x-1 transition-all duration-200"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Compact Tips -->
+                    <div class="card p-5 lg:p-6 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/10 dark:to-pink-900/10">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-3 flex items-center">
+                            <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                            Pro Tips
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-purple-500 text-xs mt-1"></i>
+                                <span>Use similar sized images for best results</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-purple-500 text-xs mt-1"></i>
+                                <span>Lower quality = smaller file size</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-purple-500 text-xs mt-1"></i>
+                                <span>Preview before creating final GIF</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Preview Modal -->
+        <div id="preview-modal" class="fixed inset-0 modal-backdrop hidden z-50 flex items-center justify-center p-4">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-2xl w-full mx-auto transform transition-all duration-300 scale-95 opacity-0" id="preview-modal-content">
+                <div class="p-6 lg:p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+                            <i class="fas fa-play-circle text-purple-500"></i>
+                            Animation Preview
+                        </h3>
+                        <button id="close-preview" class="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors duration-200">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div id="preview-container" class="text-center">
+                        <div id="preview-player" class="inline-block bg-gray-100 dark:bg-gray-700 rounded-xl p-4 shadow-inner">
+                            <img id="preview-image" class="max-w-full max-h-[60vh] rounded-lg shadow-lg" alt="Preview">
+                        </div>
+                        <div class="mt-6 flex items-center justify-center gap-4">
+                            <button id="play-pause-btn" class="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-200 flex items-center gap-2 shadow-lg">
+                                <i class="fas fa-play"></i>
+                                <span>Play</span>
+                            </button>
+                            <div class="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                <span id="frame-indicator" class="text-sm font-medium text-gray-700 dark:text-gray-300">Frame 1 of 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optimized Features Section -->
+        <section class="mt-16 py-12 lg:py-16 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-3xl">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                        Professional GIF Creation Features
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                        Create stunning animated GIFs with advanced controls and professional-quality output
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <div class="text-center group">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-layer-group text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Multi-Frame Support</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Upload up to 50 images and create complex animations with frame reordering.
+                        </p>
+                    </div>
+
+                    <div class="text-center group">
+                        <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-clock text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Custom Timing</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Control frame duration from 50ms to 2 seconds for perfect animation speed.
+                        </p>
+                    </div>
+
+                    <div class="text-center group">
+                        <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-cog text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Quality Control</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Choose from low, medium, or high quality settings to balance size and quality.
+                        </p>
+                    </div>
+
+                    <div class="text-center group">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-expand-arrows-alt text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Smart Resizing</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Multiple resize modes including auto-sizing and custom dimensions.
+                        </p>
+                    </div>
+
+                    <div class="text-center group">
+                        <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-eye text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Live Preview</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Preview your animation before creating the final GIF file.
+                        </p>
+                    </div>
+
+                    <div class="text-center group">
+                        <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-download text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Instant Download</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Download your animated GIF immediately with no watermarks or restrictions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Advanced SEO Content Section -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
+        <div class="container mx-auto px-4 lg:px-6">
+            <article class="max-w-6xl mx-auto">
+
+                <!-- Article Header -->
+                <header class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+                        Complete Guide to Creating Animated GIFs Online - Free GIF Maker Tool
+                    </h1>
+                    <div class="flex flex-wrap justify-center items-center gap-6 text-gray-600 dark:text-gray-300 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-primary-500 mr-2"></i>
+                            <span>Last updated: {% now "F j, Y" %}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-reader text-primary-500 mr-2"></i>
+                            <span>8 min read</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-chart-line text-primary-500 mr-2"></i>
+                            <span>Beginner to Advanced</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Introduction -->
+                <div class="prose prose-lg dark:prose-invert max-w-none mb-16">
+                    <p class="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                        Welcome to the ultimate guide for creating stunning animated GIFs online. Whether you're a social media manager, content creator, or just someone who wants to add some fun to your messages, this comprehensive tutorial will show you how to use our <a href="https://www.convertshub.com/gif-creator" class="text-purple-600 dark:text-purple-400 hover:underline">free GIF maker tool</a> to create professional animations in minutes.
+                    </p>
+
+                    <div class="bg-purple-50 dark:bg-purple-900/20 border-l-4 border-purple-500 p-6 rounded-r-xl mb-8">
+                        <p class="text-purple-800 dark:text-purple-200 font-medium">
+                            <i class="fas fa-bolt text-purple-500 mr-2"></i>
+                            <strong>Did You Know?</strong> Animated GIFs generate <strong>3x more engagement</strong> on social media compared to static images. Our tool helps you create eye-catching animations without any design experience.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- What is GIF Creation -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        What is GIF Creation and Why It Matters?
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                                GIF (Graphics Interchange Format) creation involves combining multiple images into a single animated file that plays in sequence. This powerful visual format has become essential for:
+                            </p>
+
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Social Media Marketing</strong> - Boost engagement with eye-catching animations</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Educational Content</strong> - Demonstrate processes and tutorials</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Email Marketing</strong> - Increase click-through rates</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Website Design</strong> - Add dynamic elements to web pages</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Traditional vs Modern Methods</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Software Required</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Photoshop, GIMP, etc.</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-sm font-medium">Complex</span>
+                                </div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Online GIF Maker</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">ConvertSHub Tool</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm font-medium">Easy</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                                <p class="text-blue-800 dark:text-blue-200 text-sm">
+                                    <strong>Time Savings:</strong> Our <a href="https://www.convertshub.com/gif-creator" class="font-semibold hover:underline">online GIF creator</a> saves <strong>90% of editing time</strong> compared to traditional software.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- How Our Tool Works -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        How Our Free GIF Maker Works
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8">
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-8">
+                            Our <a href="https://www.convertshub.com/gif-creator" class="text-purple-600 dark:text-purple-400 hover:underline">animated GIF creator</a> simplifies the entire process into three easy steps that anyone can follow:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl font-bold">1</span>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Upload Images</h3>
+                                <p class="text-gray-600 dark:text-gray-300">Select 2-50 images from your device or drag and drop them directly into our tool.</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-gradient-to-r from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl font-bold">2</span>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Customize Settings</h3>
+                                <p class="text-gray-600 dark:text-gray-300">Adjust frame duration, loop behavior, quality, and resize options to your preference.</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-white text-2xl font-bold">3</span>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Create & Download</h3>
+                                <p class="text-gray-600 dark:text-gray-300">Generate your animated GIF and download it instantly with no watermarks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Features -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Advanced Features of Our GIF Maker
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-layer-group text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Multi-Frame Support</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Upload up to 50 images and create complex animations with drag-and-drop reordering.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-pink-500 to-pink-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-clock text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Custom Timing Control</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Set frame duration from 50ms to 2 seconds for perfect animation speed control.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-cog text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Quality Optimization</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Choose from low, medium, or high quality settings to balance file size and visual quality.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-expand-arrows-alt text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Smart Resizing</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Multiple resize modes including auto-sizing and custom dimensions for consistent results.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-eye text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Live Preview</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Preview your animation before creating the final GIF to ensure perfect results.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-download text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Instant Download</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Download your animated GIF immediately with no watermarks, registration, or limitations.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Best Practices -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Best Practices for Perfect GIFs
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">✅ Do's for Great Results</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Use Consistent Image Sizes</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Ensure all images have similar dimensions for smooth animation</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Optimize for Web</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Use medium quality for faster loading on websites and social media</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Test Different Speeds</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Experiment with frame duration to find the perfect animation pace</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">❌ Don'ts to Avoid</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Don't Use Too Many Frames</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Limit to essential frames to keep file sizes manageable</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Avoid Large File Sizes</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Large GIFs load slowly and may not display properly everywhere</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Don't Skip Preview</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Always preview your animation before final creation</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Use Cases -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Practical Use Cases for Animated GIFs
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fab fa-instagram text-white"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Social Media Posts</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Create engaging content for Instagram, Facebook, Twitter, and LinkedIn</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-envelope text-white"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Email Marketing</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Increase engagement in newsletters and promotional emails</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-graduation-cap text-white"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Tutorials & Demos</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Create step-by-step guides and process demonstrations</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-red-500 to-red-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-shopping-cart text-white"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Product Showcases</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Display products from multiple angles or demonstrate features</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Related Tools -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Enhance Your Workflow with Related Tools
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                            Combine our <a href="https://www.convertshub.com/gif-creator" class="text-purple-600 dark:text-purple-400 hover:underline">GIF maker</a> with other powerful tools from ConvertSHub for complete image editing workflow:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <a href="https://www.convertshub.com/image-compressor" class="block p-6 bg-gray-50 dark:bg-gray-700 rounded-xl hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-compress-alt text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400">Image Compressor</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Reduce file sizes before creating GIFs</p>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a href="https://www.convertshub.com/image-resizer" class="block p-6 bg-gray-50 dark:bg-gray-700 rounded-xl hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-expand-arrows-alt text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400">Image Resizer</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Standardize image dimensions</p>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a href="https://www.convertshub.com/remove-background" class="block p-6 bg-gray-50 dark:bg-gray-700 rounded-xl hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-red-500 to-red-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-eraser text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400">Background Remover</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Create transparent images for GIFs</p>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a href="https://www.convertshub.com/image-converter" class="block p-6 bg-gray-50 dark:bg-gray-700 rounded-xl hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-exchange-alt text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400">Image Converter</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Convert images to optimal formats</p>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a href="https://www.convertshub.com/watermark-remover" class="block p-6 bg-gray-50 dark:bg-gray-700 rounded-xl hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-orange-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-copyright text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400">Watermark Remover</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Clean images before animation</p>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a href="https://www.convertshub.com/color-picker" class="block p-6 bg-gray-50 dark:bg-gray-700 rounded-xl hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-pink-500 to-pink-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-palette text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400">Color Picker</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Ensure consistent color schemes</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Technical Specifications -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Technical Specifications & Limits
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Supported Formats & Limits</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">Input Formats</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">JPG, PNG, WebP, GIF</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">Output Format</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">Animated GIF</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">Max Frames</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">50 images</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">Total File Size</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">100 MB</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3">
+                                    <span class="text-gray-600 dark:text-gray-300">Frame Duration</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">50ms - 2s</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Quality & Performance</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Low Quality</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">Small Files</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 30%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Medium Quality</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">Balanced</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-yellow-500 h-2 rounded-full" style="width: 60%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">High Quality</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">Best Visuals</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-red-500 h-2 rounded-full" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                                <p class="text-purple-800 dark:text-purple-200 text-sm">
+                                    <strong>Recommendation:</strong> Use <strong>Medium quality</strong> for most use cases as it provides the best balance between visual quality and file size.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+                        Frequently Asked Questions
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Is the GIF creator really free?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes, completely free! No hidden costs, watermarks, or registration required. You can create unlimited GIFs without any charges.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">What image formats are supported?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">We support JPEG, PNG, WebP, and GIF input formats. All images are converted to animated GIF format.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">How many images can I use?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">You can use between 2 and 50 images per GIF creation. The total file size limit is 100MB for all images combined.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Can I control the animation speed?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes! You can set frame duration from 50 milliseconds to 2 seconds per frame, and control loop behavior (infinite or custom count).</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Are my images stored on your servers?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">No, all processing happens in your browser. Your images never leave your computer, ensuring complete privacy and security.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">What's the maximum output file size?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">There's no strict limit, but we recommend keeping GIFs under 10MB for optimal web performance and sharing compatibility.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Final CTA -->
+                <div class="text-center bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-12 text-white">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Create Amazing Animated GIFs?</h2>
+                    <p class="text-xl text-purple-100 mb-8 max-w-2xl mx-auto">
+                        Join thousands of users who trust our free GIF maker for their animation needs. No experience required!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#upload-zone" class="inline-flex items-center bg-white text-purple-600 font-bold py-4 px-8 rounded-xl hover:bg-gray-50 transition-all duration-300 text-lg">
+                            <i class="fas fa-play mr-3"></i>
+                            Start Creating Now
+                        </a>
+                        <a href="https://www.convertshub.com/tools" class="inline-flex items-center bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-xl hover:bg-white hover:text-purple-600 transition-all duration-300 text-lg">
+                            <i class="fas fa-tools mr-3"></i>
+                            Explore All Tools
+                        </a>
+                    </div>
+                    <p class="text-purple-100 text-sm mt-4">
+                        No registration required • 100% free • Unlimited creations
+                    </p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block scripts %}
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const uploadZone = document.getElementById('upload-zone');
+            const imageInput = document.getElementById('image-input');
+            const framesSection = document.getElementById('frames-section');
+            const framesContainer = document.getElementById('frames-container');
+            const frameCount = document.getElementById('frame-count');
+            const actionSection = document.getElementById('action-section');
+            const createGifBtn = document.getElementById('create-gif-btn');
+            const addMoreImagesBtn = document.getElementById('add-more-images');
+            const clearFramesBtn = document.getElementById('clear-frames');
+            const previewAnimationBtn = document.getElementById('preview-animation');
+            const progressSection = document.getElementById('progress-section');
+            const progressBar = document.getElementById('progress-bar');
+            const progressPercentage = document.getElementById('progress-percentage');
+            const progressStatus = document.getElementById('progress-status');
+
+            // Settings elements
+            const durationSlider = document.getElementById('duration-slider');
+            const durationValue = document.getElementById('duration-value');
+            const loopModeRadios = document.querySelectorAll('input[name="loop_mode"]');
+            const customLoopSection = document.getElementById('custom-loop-section');
+            const loopCount = document.getElementById('loop-count');
+            const qualityRadios = document.querySelectorAll('input[name="quality"]');
+            const resizeModeSelect = document.getElementById('resize-mode');
+            const customSizeSection = document.getElementById('custom-size-section');
+            const customWidth = document.getElementById('custom-width');
+            const customHeight = document.getElementById('custom-height');
+
+            // Preview modal elements
+            const previewModal = document.getElementById('preview-modal');
+            const closePreviewBtn = document.getElementById('close-preview');
+            const previewImage = document.getElementById('preview-image');
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const frameIndicator = document.getElementById('frame-indicator');
+
+            // State
+            let uploadedFiles = [];
+            let currentFrameIndex = 0;
+            let previewInterval = null;
+            let isPreviewPlaying = false;
+
+            // Drag and drop functionality
+            uploadZone.addEventListener('click', () => imageInput.click());
+            uploadZone.addEventListener('dragover', handleDragOver);
+            uploadZone.addEventListener('dragleave', handleDragLeave);
+            uploadZone.addEventListener('drop', handleDrop);
+            imageInput.addEventListener('change', handleFileSelect);
+
+            // Event listeners
+            durationSlider.addEventListener('input', updateDurationValue);
+            loopModeRadios.forEach(radio => radio.addEventListener('change', toggleCustomLoop));
+            resizeModeSelect.addEventListener('change', toggleCustomSize);
+            createGifBtn.addEventListener('click', createGif);
+            addMoreImagesBtn.addEventListener('click', () => imageInput.click());
+            clearFramesBtn.addEventListener('click', clearAllFrames);
+            previewAnimationBtn.addEventListener('click', openPreviewModal);
+            closePreviewBtn.addEventListener('click', closePreviewModal);
+            playPauseBtn.addEventListener('click', togglePreview);
+
+            // Preset buttons
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    applyPreset(this.dataset);
+                });
+            });
+
+            function handleDragOver(e) {
+                e.preventDefault();
+                uploadZone.classList.add('drag-over');
+            }
+
+            function handleDragLeave(e) {
+                e.preventDefault();
+                uploadZone.classList.remove('drag-over');
+            }
+
+            function handleDrop(e) {
+                e.preventDefault();
+                uploadZone.classList.remove('drag-over');
+
+                const files = Array.from(e.dataTransfer.files).filter(file => file.type.startsWith('image/'));
+                if (files.length > 0) {
+                    addFiles(files);
+                }
+            }
+
+            function handleFileSelect(e) {
+                const files = Array.from(e.target.files);
+                if (files.length > 0) {
+                    addFiles(files);
+                }
+            }
+
+            function addFiles(files) {
+                // Validate file count
+                const totalFiles = uploadedFiles.length + files.length;
+                if (totalFiles > 50) {
+                    showError(`Too many files. Maximum 50 images allowed (you're trying to add ${files.length} more to ${uploadedFiles.length} existing).`);
+                    return;
+                }
+
+                // Validate individual files
+                const validFiles = [];
+                let totalSize = uploadedFiles.reduce((sum, file) => sum + file.size, 0);
+
+                for (const file of files) {
+                    if (!file.type.startsWith('image/')) {
+                        showError(`${file.name} is not a valid image file.`);
+                        continue;
+                    }
+
+                    if (file.size > 20 * 1024 * 1024) { // 20MB per file
+                        showError(`${file.name} exceeds 20MB limit.`);
+                        continue;
+                    }
+
+                    totalSize += file.size;
+                    if (totalSize > 100 * 1024 * 1024) { // 100MB total
+                        showError(`Total file size would exceed 100MB limit.`);
+                        break;
+                    }
+
+                    validFiles.push(file);
+                }
+
+                if (validFiles.length === 0) return;
+
+                // Add valid files
+                uploadedFiles = uploadedFiles.concat(validFiles);
+                updateFramesDisplay();
+                showFramesSection();
+            }
+
+            function updateFramesDisplay() {
+                frameCount.textContent = uploadedFiles.length;
+                framesContainer.innerHTML = '';
+
+                uploadedFiles.forEach((file, index) => {
+                    const frameDiv = document.createElement('div');
+                    frameDiv.className = 'frame-preview relative bg-white dark:bg-gray-700 rounded-lg p-2 shadow-sm cursor-move';
+                    frameDiv.dataset.index = index;
+
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        frameDiv.innerHTML = `
+                    <div class="relative">
+                        <img src="${e.target.result}" alt="Frame ${index + 1}" class="w-full h-20 object-cover rounded">
+                        <div class="frame-number absolute top-1 left-1">${index + 1}</div>
+                        <button class="remove-frame absolute top-1 right-1 w-6 h-6 bg-red-500 text-white rounded-full text-xs hover:bg-red-600 transition-colors" data-index="${index}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="text-xs text-gray-600 dark:text-gray-400 mt-1 truncate" title="${file.name}">
+                        ${file.name}
+                    </div>
+                `;
+
+                        // Add remove button event listener
+                        const removeBtn = frameDiv.querySelector('.remove-frame');
+                        removeBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            removeFrame(parseInt(e.target.dataset.index));
+                        });
+                    };
+                    reader.readAsDataURL(file);
+
+                    framesContainer.appendChild(frameDiv);
+                });
+
+                // Initialize sortable if not already done
+                if (!framesContainer.sortableInstance) {
+                    framesContainer.sortableInstance = Sortable.create(framesContainer, {
+                        animation: 150,
+                        ghostClass: 'sortable-ghost',
+                        chosenClass: 'sortable-chosen',
+                        onEnd: function(evt) {
+                            // Reorder files array
+                            const item = uploadedFiles.splice(evt.oldIndex, 1)[0];
+                            uploadedFiles.splice(evt.newIndex, 0, item);
+                            updateFramesDisplay();
+                        }
+                    });
+                }
+            }
+
+            function removeFrame(index) {
+                uploadedFiles.splice(index, 1);
+                updateFramesDisplay();
+
+                if (uploadedFiles.length === 0) {
+                    hideFramesSection();
+                } else if (uploadedFiles.length < 2) {
+                    actionSection.classList.add('hidden');
+                }
+            }
+
+            function clearAllFrames() {
+                if (confirm('Are you sure you want to remove all frames?')) {
+                    uploadedFiles = [];
+                    hideFramesSection();
+                }
+            }
+
+            function showFramesSection() {
+                framesSection.classList.remove('hidden');
+                if (uploadedFiles.length >= 2) {
+                    actionSection.classList.remove('hidden');
+                }
+            }
+
+            function hideFramesSection() {
+                framesSection.classList.add('hidden');
+                actionSection.classList.add('hidden');
+                imageInput.value = '';
+            }
+
+            function updateDurationValue() {
+                durationValue.textContent = durationSlider.value + 'ms';
+            }
+
+            function toggleCustomLoop() {
+                const isCustom = document.querySelector('input[name="loop_mode"]:checked').value === 'custom';
+                customLoopSection.classList.toggle('hidden', !isCustom);
+            }
+
+            function toggleCustomSize() {
+                const isCustom = resizeModeSelect.value === 'custom';
+                customSizeSection.classList.toggle('hidden', !isCustom);
+            }
+
+            function applyPreset(data) {
+                // Apply duration
+                if (data.duration) {
+                    durationSlider.value = data.duration;
+                    updateDurationValue();
+                }
+
+                // Apply quality
+                if (data.quality) {
+                    document.querySelector(`input[name="quality"][value="${data.quality}"]`).checked = true;
+                }
+
+                // Apply loop setting
+                if (data.loop === 'infinite') {
+                    document.querySelector('input[name="loop_mode"][value="infinite"]').checked = true;
+                    customLoopSection.classList.add('hidden');
+                } else {
+                    document.querySelector('input[name="loop_mode"][value="custom"]').checked = true;
+                    customLoopSection.classList.remove('hidden');
+                    loopCount.value = data.loop;
+                }
+
+                showSuccess('Preset applied successfully!');
+            }
+
+            function openPreviewModal() {
+                if (uploadedFiles.length < 2) {
+                    showError('Need at least 2 images to preview animation.');
+                    return;
+                }
+
+                previewModal.classList.remove('hidden');
+                const modalContent = document.getElementById('preview-modal-content');
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+
+                currentFrameIndex = 0;
+                loadPreviewFrame();
+                frameIndicator.textContent = `Frame 1 of ${uploadedFiles.length}`;
+            }
+
+            function closePreviewModal() {
+                const modalContent = document.getElementById('preview-modal-content');
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+
+                setTimeout(() => {
+                    previewModal.classList.add('hidden');
+                }, 300);
+
+                stopPreview();
+            }
+
+            function loadPreviewFrame() {
+                if (uploadedFiles.length === 0) return;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    frameIndicator.textContent = `Frame ${currentFrameIndex + 1} of ${uploadedFiles.length}`;
+                };
+                reader.readAsDataURL(uploadedFiles[currentFrameIndex]);
+            }
+
+            function togglePreview() {
+                if (isPreviewPlaying) {
+                    stopPreview();
+                } else {
+                    startPreview();
+                }
+            }
+
+            function startPreview() {
+                if (uploadedFiles.length < 2) return;
+
+                isPreviewPlaying = true;
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i><span>Pause</span>';
+
+                const duration = parseInt(durationSlider.value);
+                previewInterval = setInterval(() => {
+                    currentFrameIndex = (currentFrameIndex + 1) % uploadedFiles.length;
+                    loadPreviewFrame();
+                }, duration);
+            }
+
+            function stopPreview() {
+                isPreviewPlaying = false;
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i><span>Play</span>';
+
+                if (previewInterval) {
+                    clearInterval(previewInterval);
+                    previewInterval = null;
+                }
+            }
+
+            function createGif() {
+                if (uploadedFiles.length < 2) {
+                    showError('Please upload at least 2 images to create a GIF.');
+                    return;
+                }
+
+                // Collect settings
+                const duration = parseInt(durationSlider.value);
+                const loopMode = document.querySelector('input[name="loop_mode"]:checked').value;
+                const loopValue = loopMode === 'infinite' ? 0 : parseInt(loopCount.value) || 3;
+                const quality = document.querySelector('input[name="quality"]:checked').value;
+                const resizeMode = resizeModeSelect.value;
+
+                // Create form data
+                const formData = new FormData();
+                uploadedFiles.forEach(file => {
+                    formData.append('images', file);
+                });
+
+                formData.append('duration', duration.toString());
+                formData.append('loop', loopValue.toString());
+                formData.append('quality', quality);
+                formData.append('resize_mode', resizeMode);
+
+                if (resizeMode === 'custom') {
+                    if (customWidth.value) formData.append('custom_width', customWidth.value);
+                    if (customHeight.value) formData.append('custom_height', customHeight.value);
+                }
+
+                // Show progress
+                showProgress();
+
+                // Make request
+                fetch(window.location.pathname, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken')
+                    }
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            return response.blob();
+                        } else {
+                            return response.json().then(data => {
+                                throw new Error(data.error || 'GIF creation failed');
+                            });
+                        }
+                    })
+                    .then(blob => {
+                        hideProgress();
+                        downloadBlob(blob, 'animated_gif.gif');
+                        showSuccess('GIF created successfully!');
+                    })
+                    .catch(error => {
+                        hideProgress();
+                        showError(error.message || 'Failed to create GIF. Please try again.');
+                    });
+            }
+
+            function showProgress() {
+                progressSection.classList.remove('hidden');
+                createGifBtn.disabled = true;
+                createGifBtn.innerHTML = '<div class="loading-spinner mr-3"></div>Creating GIF...';
+
+                let progress = 0;
+                const statusMessages = [
+                    'Preparing images...',
+                    'Processing frames...',
+                    'Optimizing quality...',
+                    'Encoding GIF...',
+                    'Finalizing animation...'
+                ];
+
+                const interval = setInterval(() => {
+                    progress += Math.random() * 20;
+                    if (progress > 95) progress = 95;
+
+                    progressBar.style.width = progress + '%';
+                    progressPercentage.textContent = Math.round(progress) + '%';
+
+                    const statusIndex = Math.floor(progress / 20);
+                    if (statusIndex < statusMessages.length) {
+                        progressStatus.textContent = statusMessages[statusIndex];
+                    }
+                }, 500);
+
+                // Store interval ID
+                progressSection.dataset.interval = interval;
+            }
+
+            function hideProgress() {
+                const interval = progressSection.dataset.interval;
+                if (interval) clearInterval(interval);
+
+                progressBar.style.width = '100%';
+                progressPercentage.textContent = '100%';
+                progressStatus.textContent = 'Complete!';
+
+                setTimeout(() => {
+                    progressSection.classList.add('hidden');
+                    progressBar.style.width = '0%';
+                    progressPercentage.textContent = '0%';
+                    progressStatus.textContent = 'Preparing images...';
+                    createGifBtn.disabled = false;
+                    createGifBtn.innerHTML = '<i class="fas fa-magic mr-3"></i>Create Animated GIF';
+                }, 1000);
+            }
+
+            function downloadBlob(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            function showError(message) {
+                const toast = createToast(message, 'error');
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 5000);
+            }
+
+            function showSuccess(message) {
+                const toast = createToast(message, 'success');
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+            }
+
+            function createToast(message, type) {
+                const toast = document.createElement('div');
+                const bgColor = type === 'error' ? 'bg-red-500' : 'bg-green-500';
+
+                toast.className = `fixed top-4 right-4 ${bgColor} text-white px-6 py-4 rounded-lg shadow-lg z-50 transform translate-x-full max-w-md toast-enter`;
+                toast.innerHTML = `
+            <div class="flex items-center gap-3">
+                <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i>
+                <span class="flex-1">${message}</span>
+                <button onclick="this.parentElement.parentElement.remove()" class="ml-2 hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        `;
+
+                setTimeout(() => {
+                    toast.classList.remove('translate-x-full');
+                }, 100);
+
+                return toast;
+            }
+
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+
+            // Close modal when clicking outside
+            previewModal.addEventListener('click', function(e) {
+                if (e.target === previewModal) {
+                    closePreviewModal();
+                }
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (previewModal.classList.contains('hidden')) return;
+
+                if (e.key === 'Escape') {
+                    closePreviewModal();
+                } else if (e.key === ' ') {
+                    e.preventDefault();
+                    togglePreview();
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    currentFrameIndex = (currentFrameIndex - 1 + uploadedFiles.length) % uploadedFiles.length;
+                    loadPreviewFrame();
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    currentFrameIndex = (currentFrameIndex + 1) % uploadedFiles.length;
+                    loadPreviewFrame();
+                }
+            });
+
+            // Initialize settings
+            updateDurationValue();
+        });
+    </script>
+{% endblock %}

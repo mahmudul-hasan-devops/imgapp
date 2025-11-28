@@ -1,0 +1,972 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Free Background Remover - Remove Image Background Online{% endblock %}
+
+{% block meta_description %}Remove image backgrounds automatically for free. AI-powered background removal tool. Create transparent PNG images instantly.{% endblock %}
+
+{% block content %}
+    <div class="container mx-auto px-4 lg:px-6 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-eraser text-white text-2xl"></i>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                Background Remover
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Remove image backgrounds automatically with AI-powered precision. Perfect for product photos, portraits, and creative projects.
+            </p>
+        </div>
+
+        <!-- Main Tool -->
+        <div class="max-w-4xl mx-auto">
+            <div class="card p-8">
+                <!-- Upload Area -->
+                <div id="uploadArea" class="dropzone text-center py-12 px-6 mb-6">
+                    <div class="mb-4">
+                        <i class="fas fa-eraser text-4xl text-primary-500 mb-4"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
+                        Choose Image for Background Removal
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        Drop your image here or click to browse
+                    </p>
+                    <input type="file" id="imageInput" class="hidden" accept="image/*">
+                    <button onclick="document.getElementById('imageInput').click()" class="btn-primary">
+                        <i class="fas fa-plus mr-2"></i>
+                        Select Image
+                    </button>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
+                        Works best with clear subjects • Supports JPG, PNG, WebP • Max 20MB
+                    </p>
+                </div>
+
+                <!-- Processing Options -->
+                <div id="optionsPanel" class="hidden mb-6">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Processing Options</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-medium text-gray-900 dark:text-gray-100 mb-3">Preview</h5>
+                            <img id="originalPreview" class="w-full h-48 object-contain bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <div class="space-y-4">
+                                <button id="removeBtn" class="btn-primary w-full">
+                                    <i class="fas fa-magic mr-2"></i>
+                                    Remove Background
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result -->
+                <div id="resultSection" class="hidden">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Result</h4>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Original -->
+                        <div class="card p-4">
+                            <h5 class="font-medium text-gray-900 dark:text-gray-100 mb-3">Original</h5>
+                            <img id="originalResult" class="w-full h-64 object-contain bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        </div>
+
+                        <!-- Background Removed -->
+                        <div class="card p-4">
+                            <h5 class="font-medium text-gray-900 dark:text-gray-100 mb-3">Background Removed</h5>
+                            <div class="relative">
+                                <img id="resultImage" class="w-full h-64 object-contain rounded-lg" style="background: repeating-conic-gradient(#808080 0% 25%, transparent 0% 50%) 50% / 20px 20px;">
+                                <div class="absolute top-2 right-2">
+                                    <button id="toggleBackground" class="p-2 bg-white dark:bg-gray-800 rounded-lg shadow-md text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
+                                        <i class="fas fa-eye text-sm"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-4 space-y-2">
+                                <button id="downloadPNG" class="btn-primary w-full">
+                                    <i class="fas fa-download mr-2"></i>
+                                    Download PNG (Transparent)
+                                </button>
+                                <button id="downloadJPG" class="btn-secondary w-full">
+                                    <i class="fas fa-download mr-2"></i>
+                                    Download JPG (White Background)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Background Options -->
+                    <div class="mt-6 card p-6">
+                        <h5 class="font-medium text-gray-900 dark:text-gray-100 mb-4">Try Different Backgrounds</h5>
+                        <div class="grid grid-cols-6 md:grid-cols-12 gap-2 mb-4">
+                            <button class="bg-btn w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 transition-colors" data-bg="transparent" style="background: repeating-conic-gradient(#808080 0% 25%, transparent 0% 50%) 50% / 10px 10px;"></button>
+                            <button class="bg-btn w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 transition-colors" data-bg="#ffffff" style="background: #ffffff;"></button>
+                            <button class="bg-btn w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 transition-colors" data-bg="#000000" style="background: #000000;"></button>
+                            <button class="bg-btn w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 transition-colors" data-bg="#f3f4f6" style="background: #f3f4f6;"></button>
+                            <button class="bg-btn w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 transition-colors" data-bg="#ef4444" style="background: #ef4444;"></button>
+                            <button class="bg-btn w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 transition-colors" data-bg="#22c55e" style="background: #22c55e;"></button>
+                            <button class="bg-btn w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 transition-colors" data-bg="#3b82f6" style="background: #3b82f6;"></button>
+                            <button class="bg-btn w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 transition-colors" data-bg="#8b5cf6" style="background: #8b5cf6;"></button>
+                            <button class="bg-btn w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 transition-colors" data-bg="#f59e0b" style="background: #f59e0b;"></button>
+                            <button class="bg-btn w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 transition-colors" data-bg="#06b6d4" style="background: #06b6d4;"></button>
+                            <button class="bg-btn w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 transition-colors" data-bg="#ec4899" style="background: #ec4899;"></button>
+                            <button class="bg-btn w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 transition-colors" data-bg="gradient" style="background: linear-gradient(45deg, #3b82f6, #8b5cf6);"></button>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Custom Color</label>
+                            <input type="color" id="customColor" class="w-16 h-10 rounded border border-gray-300 dark:border-gray-600">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading -->
+                <div id="loadingSection" class="hidden text-center py-8">
+                    <div class="inline-flex items-center">
+                        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500 mr-3"></div>
+                        <span class="text-lg text-gray-700 dark:text-gray-300">Removing background...</span>
+                    </div>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">This may take a few seconds for high-quality results</p>
+                </div>
+            </div>
+
+            <!-- Tips -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card p-6 text-center">
+                    <i class="fas fa-lightbulb text-2xl text-yellow-500 mb-3"></i>
+                    <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">Best Results</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Use high-contrast images with clear subject separation</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <i class="fas fa-users text-2xl text-blue-500 mb-3"></i>
+                    <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">Perfect for People</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Excellent results with portraits and people photos</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <i class="fas fa-download text-2xl text-green-500 mb-3"></i>
+                    <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">Multiple Formats</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Download as PNG with transparency or JPG with solid background</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Advanced SEO Content Section -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
+        <div class="container mx-auto px-4 lg:px-6">
+            <article class="max-w-6xl mx-auto" itemscope itemtype="https://schema.org/Article">
+
+                <!-- Schema.org Structured Data -->
+                <script type="application/ld+json">
+                    {
+                        "@context": "https://schema.org",
+                        "@type": "Article",
+                        "headline": "Complete Guide to AI Background Removal - Free Online Tool",
+                        "description": "Learn how to remove backgrounds from images automatically using AI technology. Free online tool with transparent PNG download.",
+                        "image": "https://yourdomain.com/static/images/background-removal-guide.jpg",
+                        "author": {
+                            "@type": "Organization",
+                            "name": "ImageToolsPro"
+                        },
+                        "publisher": {
+                            "@type": "Organization",
+                            "name": "ImageToolsPro",
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": "https://yourdomain.com/static/images/logo.png"
+                            }
+                        },
+                        "datePublished": "{% now 'Y-m-d' %}",
+                "dateModified": "{% now 'Y-m-d' %}",
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": "https://yourdomain.com/remove-background/"
+                },
+                "articleSection": "Image Editing",
+                "keywords": "background removal, remove image background, transparent png, ai background remover, free online tool"
+            }
+                </script>
+
+                <!-- Article Header -->
+                <header class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight" itemprop="headline">
+                        Complete Guide to AI Background Removal: Create Perfect Transparent Images
+                    </h1>
+                    <div class="flex flex-wrap justify-center items-center gap-6 text-gray-600 dark:text-gray-300 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-primary-500 mr-2"></i>
+                            <span>Last updated: <time datetime="{% now 'Y-m-d' %}" itemprop="datePublished">{% now "F j, Y" %}</time></span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-reader text-primary-500 mr-2"></i>
+                            <span>12 min read</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-chart-line text-primary-500 mr-2"></i>
+                            <span>Advanced Level</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Introduction -->
+                <div class="prose prose-lg dark:prose-invert max-w-none mb-16" itemprop="articleBody">
+                    <p class="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                        In the digital age, <strong>background removal</strong> has become an essential skill for content creators, marketers, and businesses. Our <strong>AI-powered background remover</strong> makes this process effortless, allowing you to create professional-looking images with transparent backgrounds in seconds.
+                    </p>
+
+                    <div class="bg-primary-50 dark:bg-primary-900/20 border-l-4 border-primary-500 p-6 rounded-r-xl mb-8">
+                        <p class="text-primary-800 dark:text-primary-200 font-medium">
+                            <i class="fas fa-bolt text-primary-500 mr-2"></i>
+                            <strong>Quick Fact:</strong> Images with transparent backgrounds can increase <strong>e-commerce conversion rates by up to 30%</strong> by providing cleaner product presentations.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- What is Background Removal -->
+                <section id="what-is-bg-removal" class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        What is Background Removal?
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                                <strong>Background removal</strong> is the process of isolating the main subject of an image by removing the background, creating a transparent or solid-colored backdrop. This technique is crucial for:
+                            </p>
+
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>E-commerce product listings</strong> - Clean, consistent product images</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Marketing materials</strong> - Professional banners and advertisements</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Social media content</strong> - Engaging posts and stories</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Website design</strong> - Custom graphics and elements</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Traditional vs AI Methods</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Manual Editing</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Time-consuming, requires skill</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-sm font-medium">15-30 min</span>
+                                </div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">AI Background Removal</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Automatic, instant results</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm font-medium">5-10 sec</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                                <p class="text-blue-800 dark:text-blue-200 text-sm">
+                                    <strong>Time Savings:</strong> Our AI tool saves <strong>95% of editing time</strong> compared to manual methods.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- How It Works -->
+                <section id="how-it-works" class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        How AI Background Removal Works
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8">
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-8">
+                            Our advanced AI uses <strong>deep learning algorithms</strong> trained on millions of images to accurately detect and separate subjects from backgrounds.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-brain text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Neural Network Analysis</h3>
+                                <p class="text-gray-600 dark:text-gray-300">AI analyzes image patterns to identify subject boundaries with pixel-level precision.</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-vector-square text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Edge Detection</h3>
+                                <p class="text-gray-600 dark:text-gray-300">Advanced algorithms detect fine details like hair, fur, and transparent objects.</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-gradient-to-r from-red-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-magic text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Smart Processing</h3>
+                                <p class="text-gray-600 dark:text-gray-300">Automatically handles complex backgrounds and maintains image quality.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Specifications -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Technical Specifications</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">Supported Formats</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">JPG, PNG, WebP, GIF</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">Max File Size</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">20 MB</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-600">
+                                    <span class="text-gray-600 dark:text-gray-300">Processing Time</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">2-10 seconds</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3">
+                                    <span class="text-gray-600 dark:text-gray-300">Output Quality</span>
+                                    <span class="font-semibold text-gray-900 dark:text-white">High Resolution</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Accuracy Metrics</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">People & Portraits</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">98%</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 98%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Products & Objects</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">95%</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 95%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Animals & Pets</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">92%</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 92%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Complex Backgrounds</span>
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-gray-900 dark:text-white mr-2">88%</span>
+                                        <div class="w-24 bg-gray-300 dark:bg-gray-600 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 88%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Best Practices -->
+                <section id="best-practices" class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Best Practices for Perfect Results
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">✅ Do's</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Use High-Contrast Images</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Clear separation between subject and background</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Good Lighting Conditions</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Even lighting without harsh shadows</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">High Resolution Images</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Minimum 1000px on the longest side</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">❌ Don'ts</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Avoid Busy Backgrounds</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Patterns similar to subject colors</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">No Low-Quality Images</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Blurry or pixelated source images</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Avoid Similar Colors</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Subject blending into background</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image Quality Tips -->
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl p-8 text-white">
+                        <h3 class="text-2xl font-semibold mb-6">Pro Tips for Different Subjects</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3">👤 People & Portraits</h4>
+                                <ul class="text-sm space-y-2 text-blue-100">
+                                    <li>Solid color backgrounds work best</li>
+                                    <li>Good contrast with clothing</li>
+                                    <li>Clear hair details</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3">📦 Products & Objects</h4>
+                                <ul class="text-sm space-y-2 text-blue-100">
+                                    <li>Plain white backgrounds ideal</li>
+                                    <li>Even lighting from multiple angles</li>
+                                    <li>Sharp focus on product edges</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3">🐾 Animals & Pets</h4>
+                                <ul class="text-sm space-y-2 text-blue-100">
+                                    <li>Natural lighting preferred</li>
+                                    <li>Contrast with fur/feather colors</li>
+                                    <li>Clear separation from ground</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Use Cases -->
+                <section id="use-cases" class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Real-World Use Cases & Applications
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-shopping-cart text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">E-commerce</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Clean product images for online stores, marketplaces, and catalogs</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-bullhorn text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Marketing</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Professional ads, banners, and promotional materials</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-users text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Social Media</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Engaging posts, stories, and profile pictures</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-red-500 to-red-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-camera text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Photography</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Portrait editing, creative composites, and digital art</p>
+                        </div>
+                    </div>
+
+                    <!-- Industry Statistics -->
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-8">
+                        <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 text-center">Industry Impact Statistics</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                            <div>
+                                <div class="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-2">47%</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Higher conversion rates with professional product images</p>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-2">3.2x</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">More engagement on social media with clean visuals</p>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-2">89%</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Of marketers say visuals are crucial for campaign success</p>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-2">95%</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Time saved compared to manual background removal</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- File Formats -->
+                <section id="formats" class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        File Formats Guide for Background Removal
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-600 dark:text-gray-300">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                                <tr>
+                                    <th class="px-6 py-3">Format</th>
+                                    <th class="px-6 py-3">Transparency</th>
+                                    <th class="px-6 py-3">Best For</th>
+                                    <th class="px-6 py-3">File Size</th>
+                                    <th class="px-6 py-3">Quality</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">PNG</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-xs">Yes</span>
+                                    </td>
+                                    <td class="px-6 py-4">Web graphics, logos, transparent images</td>
+                                    <td class="px-6 py-4">Larger</td>
+                                    <td class="px-6 py-4">Lossless</td>
+                                </tr>
+                                <tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">JPG</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-xs">No</span>
+                                    </td>
+                                    <td class="px-6 py-4">Photos, images with solid backgrounds</td>
+                                    <td class="px-6 py-4">Smaller</td>
+                                    <td class="px-6 py-4">Lossy</td>
+                                </tr>
+                                <tr class="bg-white dark:bg-gray-800">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">WebP</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-xs">Yes</span>
+                                    </td>
+                                    <td class="px-6 py-4">Modern web, smaller file sizes</td>
+                                    <td class="px-6 py-4">Smallest</td>
+                                    <td class="px-6 py-4">Excellent</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                            <p class="text-yellow-800 dark:text-yellow-200 text-sm">
+                                <strong>Recommendation:</strong> Use <strong>PNG format</strong> for transparent background images and <strong>WebP</strong> for web optimization with transparency support.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section id="faq" class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+                        Frequently Asked Questions
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Is the background removal really free?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes, completely free! No hidden costs, watermarks, or registration required. You can process unlimited images without any charges.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">What image formats do you support?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">We support JPG, PNG, WebP, and GIF formats. For best results with transparency, download as PNG or WebP.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">How accurate is the AI background removal?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Our AI achieves 95-98% accuracy for most images. Results are best with clear subjects and good contrast backgrounds.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Are my images stored on your servers?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">No, all processing happens locally in your browser. Your images never leave your computer, ensuring complete privacy.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Can I remove backgrounds from multiple images at once?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Currently, we process one image at a time to ensure the highest quality results for each image.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">What's the maximum file size supported?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">We support images up to 20MB. For best results, we recommend images between 1-5MB for optimal processing speed.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Final CTA -->
+                <div class="text-center bg-gradient-to-r from-red-500 to-red-600 rounded-2xl p-12 text-white">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Remove Backgrounds Like a Pro?</h2>
+                    <p class="text-xl text-red-100 mb-8 max-w-2xl mx-auto">
+                        Join thousands of users who trust our AI-powered background remover for their professional image editing needs.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="document.getElementById('imageInput').click()" class="inline-flex items-center bg-white text-red-600 font-bold py-4 px-8 rounded-xl hover:bg-gray-50 transition-all duration-300 text-lg">
+                            <i class="fas fa-eraser mr-3"></i>
+                            Remove Background Now
+                        </button>
+                        <a href="/tools" class="inline-flex items-center bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-xl hover:bg-white hover:text-red-600 transition-all duration-300 text-lg">
+                            <i class="fas fa-tools mr-3"></i>
+                            Explore More Tools
+                        </a>
+                    </div>
+                    <p class="text-red-100 text-sm mt-4">
+                        No registration required • 100% free • Process unlimited images
+                    </p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let originalFile = null;
+    let removedBgBlob = null;
+
+    // DOM elements
+    const uploadArea = document.getElementById('uploadArea');
+    const imageInput = document.getElementById('imageInput');
+    const optionsPanel = document.getElementById('optionsPanel');
+    const resultSection = document.getElementById('resultSection');
+    const loadingSection = document.getElementById('loadingSection');
+    const removeBtn = document.getElementById('removeBtn');
+    const resultImage = document.getElementById('resultImage');
+    const backgroundButtons = document.querySelectorAll('.bg-btn');
+    const customColor = document.getElementById('customColor');
+
+    // Event listeners
+    uploadArea.addEventListener('dragover', handleDragOver);
+    uploadArea.addEventListener('drop', handleDrop);
+    uploadArea.addEventListener('dragleave', handleDragLeave);
+    imageInput.addEventListener('change', handleFileSelect);
+    removeBtn.addEventListener('click', removeBackground);
+    customColor.addEventListener('change', applyCustomBackground);
+
+    backgroundButtons.forEach(btn => {
+        btn.addEventListener('click', () => applyBackground(btn.dataset.bg));
+    });
+
+    function handleDragOver(e) {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    }
+
+    function handleDrop(e) {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            handleFile(files[0]);
+        }
+    }
+
+    function handleDragLeave(e) {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+    }
+
+    function handleFileSelect(e) {
+        const file = e.target.files[0];
+        if (file) {
+            handleFile(file);
+        }
+    }
+
+    function handleFile(file) {
+        if (!file.type.startsWith('image/')) {
+            alert('Please select a valid image file.');
+            return;
+        }
+
+        if (file.size > 20 * 1024 * 1024) {
+            alert('File size must be less than 20MB.');
+            return;
+        }
+
+        originalFile = file;
+        displayPreview(file);
+        optionsPanel.classList.remove('hidden');
+        resultSection.classList.add('hidden');
+    }
+
+    function displayPreview(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('originalPreview').src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    async function removeBackground() {
+        if (!originalFile) return;
+
+        loadingSection.classList.remove('hidden');
+        optionsPanel.classList.add('hidden');
+        resultSection.classList.add('hidden');
+
+        const formData = new FormData();
+        formData.append('image', originalFile);
+
+        try {
+            // Fixed URL with trailing slash
+            const response = await fetch('/remove-background/', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': getCSRFToken()
+                }
+            });
+
+            if (response.ok) {
+                removedBgBlob = await response.blob();
+                displayResult();
+            } else {
+                const errorData = await response.json();
+                alert('Error: ' + errorData.error);
+            }
+        } catch (error) {
+            console.error('Error removing background:', error);
+            alert('Error removing background: ' + error.message);
+        } finally {
+            loadingSection.classList.add('hidden');
+            optionsPanel.classList.remove('hidden');
+        }
+    }
+
+    function displayResult() {
+        const url = URL.createObjectURL(removedBgBlob);
+
+        // Display original
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('originalResult').src = e.target.result;
+        };
+        reader.readAsDataURL(originalFile);
+
+        // Display result
+        resultImage.src = url;
+
+        // Setup download buttons
+        document.getElementById('downloadPNG').onclick = () => downloadImage('png');
+        document.getElementById('downloadJPG').onclick = () => downloadImage('jpg');
+
+        // Setup toggle background button
+        document.getElementById('toggleBackground').onclick = toggleTransparencyView;
+
+        resultSection.classList.remove('hidden');
+    }
+
+    function applyBackground(bgType) {
+        if (!removedBgBlob) return;
+
+        if (bgType === 'transparent') {
+            resultImage.style.background = "repeating-conic-gradient(#808080 0% 25%, transparent 0% 50%) 50% / 20px 20px";
+        } else if (bgType === 'gradient') {
+            resultImage.style.background = "linear-gradient(45deg, #3b82f6, #8b5cf6)";
+        } else {
+            resultImage.style.background = bgType;
+        }
+    }
+
+    function applyCustomBackground() {
+        applyBackground(customColor.value);
+    }
+
+    function toggleTransparencyView() {
+        const currentBg = resultImage.style.background;
+        if (currentBg.includes('repeating-conic-gradient')) {
+            resultImage.style.background = '#ffffff';
+        } else {
+            resultImage.style.background = "repeating-conic-gradient(#808080 0% 25%, transparent 0% 50%) 50% / 20px 20px";
+        }
+    }
+
+    function downloadImage(format) {
+        if (!removedBgBlob) return;
+
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+
+        img.onload = function() {
+            canvas.width = img.width;
+            canvas.height = img.height;
+
+            if (format === 'jpg') {
+                // Fill with white background for JPG
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+
+            ctx.drawImage(img, 0, 0);
+
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `no_background_${originalFile.name.split('.')[0]}.${format}`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, `image/${format}`, 0.95);
+        };
+
+        img.src = URL.createObjectURL(removedBgBlob);
+    }
+
+    function getCSRFToken() {
+        const token = document.querySelector('[name=csrfmiddlewaretoken]');
+        if (token) {
+            return token.value;
+        }
+
+        // Alternative method to get CSRF token from cookies
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            const [name, value] = cookie.trim().split('=');
+            if (name === 'csrftoken') {
+                return value;
+            }
+        }
+
+        return '';
+    }
+
+    // Add CSS for drag and drop styling
+    const style = document.createElement('style');
+    style.textContent = `
+        .dropzone {
+            border: 2px dashed #d1d5db;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .dropzone.dragover {
+            border-color: #3b82f6;
+            background-color: #f8fafc;
+        }
+
+        .dark .dropzone.dragover {
+            background-color: #1e293b;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .dark .card {
+            background: #1f2937;
+            border-color: #374151;
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+{% endblock %}

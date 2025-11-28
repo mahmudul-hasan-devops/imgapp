@@ -1,0 +1,1669 @@
+{% extends 'base1.html' %}
+
+{% block title %}Instagram Story & Post Creator - Free Instagram Content Maker | ImageToolsPro{% endblock %}
+
+{% block description %}Create stunning Instagram stories, posts, and carousels for free. Apply 40+ Instagram filters, add text overlays, and optimize your content for maximum engagement. No design skills required.{% endblock %}
+
+{% block keywords %}instagram story creator, instagram post maker, instagram carousel creator, instagram filters, story templates, instagram content creator, social media design, free instagram tools{% endblock %}
+
+{% block extra_css %}
+    <style>
+        /* Instagram Creator Specific Styles */
+        .instagram-hero {
+            background: linear-gradient(135deg, #833AB4 0%, #FD1D1D 50%, #FCAF45 100%);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: white;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(131, 58, 180, 0.3);
+        }
+
+        .instagram-hero h1 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .instagram-hero p {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.5;
+        }
+
+        /* Tool Selection Grid - Updated for icon & name only, 3 cards per row */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tools-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.75rem;
+            }
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 140px;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #833AB4, #FD1D1D, #FCAF45);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: #E1306C;
+        }
+
+        .tool-card.active {
+            border-color: #E1306C;
+            background: linear-gradient(135deg, rgba(131, 58, 180, 0.1) 0%, rgba(225, 48, 108, 0.1) 100%);
+        }
+
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #833AB4, #E1306C);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .tool-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        /* Hide description on all devices - show only icon and name */
+        .tool-card p {
+            display: none;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: none;
+            width: 100%;
+        }
+
+        .upload-section.active {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--primary-color);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(131, 58, 180, 0.05);
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .upload-zone {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        .upload-zone:hover {
+            border-color: #E1306C;
+            background: rgba(225, 48, 108, 0.1);
+            transform: scale(1.01);
+        }
+
+        .upload-zone.dragover {
+            background: rgba(225, 48, 108, 0.15);
+            border-color: #E1306C;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .upload-icon {
+                font-size: 2.5rem;
+            }
+        }
+
+        .upload-zone h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .upload-zone p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            display: none;
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+
+        .preview-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .preview-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .preview-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .preview-image {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        @media (max-width: 768px) {
+            .preview-image {
+                padding: 1rem;
+                min-height: 300px;
+            }
+        }
+
+        .preview-image img {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (max-width: 768px) {
+            .preview-image img {
+                max-height: 400px;
+            }
+        }
+
+        /* Filter Grid */
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .filters-grid {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+                gap: 0.5rem;
+            }
+        }
+
+        .filter-item {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .filter-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .filter-item.active {
+            border-color: #E1306C;
+            box-shadow: 0 0 0 3px rgba(225, 48, 108, 0.2);
+        }
+
+        .filter-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .filter-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 0.25rem;
+            font-size: 0.7rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Options Panel */
+        .options-panel {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .options-panel {
+                padding: 1rem;
+            }
+        }
+
+        .option-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .option-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .option-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        .option-group input[type="text"],
+        .option-group input[type="number"],
+        .option-group textarea,
+        .option-group select {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .option-group input:focus,
+        .option-group textarea:focus,
+        .option-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .option-group textarea {
+            min-height: 80px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        /* Color Picker */
+        .color-picker-wrapper {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .color-input {
+            width: 50px;
+            height: 35px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Range Slider */
+        input[type="range"] {
+            width: 100%;
+            height: 5px;
+            border-radius: 3px;
+            background: var(--border-color);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #833AB4, #E1306C);
+            cursor: pointer;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #833AB4, #E1306C);
+            cursor: pointer;
+            border: none;
+        }
+
+        /* Checkbox/Toggle */
+        .toggle-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 45px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border-color);
+            transition: 0.3s;
+            border-radius: 24px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background: linear-gradient(135deg, #833AB4, #E1306C);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(21px);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .action-buttons .btn {
+                width: 100%;
+            }
+        }
+
+        .btn-instagram {
+            background: linear-gradient(135deg, #833AB4, #E1306C);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-instagram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(131, 58, 180, 0.4);
+        }
+
+        .btn-instagram:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Features Grid - Updated for smaller cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: #E1306C;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(131, 58, 180, 0.1), rgba(225, 48, 108, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: #E1306C;
+        }
+
+        @media (max-width: 768px) {
+            .feature-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.25rem;
+                margin-bottom: 0.75rem;
+            }
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        /* Loading Spinner */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid #E1306C;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 0.75rem;
+        }
+
+        /* SEO Content Section */
+        .seo-content {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .seo-content {
+                padding: 1.5rem;
+                margin: 1.5rem 0;
+            }
+        }
+
+        .seo-content h2 {
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .seo-content h3 {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            margin: 1.5rem 0 0.75rem;
+            color: var(--text-color);
+        }
+
+        .seo-content p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .seo-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .seo-content li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        .seo-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Filters Showcase */
+        .filters-showcase {
+            margin: 2rem 0;
+        }
+
+        .filters-showcase h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            color: var(--text-color);
+        }
+
+        /* Responsive Image Gallery */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .image-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 0.5rem;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--card-bg);
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            max-width: 300px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.active {
+            display: flex;
+        }
+
+        .toast.success {
+            border-left: 3px solid #10b981;
+        }
+
+        .toast.error {
+            border-left: 3px solid #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .toast {
+                left: 1rem;
+                right: 1rem;
+                bottom: 1rem;
+                max-width: none;
+            }
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .back-button:hover {
+            background: var(--bg-color);
+            color: var(--primary-color);
+        }
+
+        /* Main Container Adjustments for Full Wide Layout */
+        .main-content.full-wide-container {
+            padding: 1rem;
+            max-width: none;
+        }
+
+        @media (max-width: 768px) {
+            .main-content.full-wide-container {
+                padding: 0.75rem;
+            }
+        }
+
+        /* Section Headers */
+        h2.section-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            color: var(--text-color);
+        }
+
+        /* Carousel Gallery Items */
+        .image-gallery img {
+            width: 100%;
+            border-radius: 6px;
+            aspect-ratio: 1;
+            object-fit: cover;
+            box-shadow: var(--shadow-sm);
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container" style="max-width: none; margin: 0; padding: 0;">
+        <!-- Tool Selection -->
+        <section id="toolSelection" style="padding: 1rem;">
+            <h2 class="section-header">Choose Your Instagram Tool</h2>
+
+            <div class="tools-grid">
+                <div class="tool-card" data-tool="story">
+                    <div class="tool-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Story Creator</h3>
+                    <p>Create engaging 9:16 Instagram stories with filters, text overlays, and stickers.</p>
+                </div>
+
+                <div class="tool-card" data-tool="post">
+                    <div class="tool-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h3>Post Creator</h3>
+                    <p>Design beautiful square (1:1) or portrait (4:5) posts with Instagram filters.</p>
+                </div>
+
+                <div class="tool-card" data-tool="carousel">
+                    <div class="tool-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3>Carousel Maker</h3>
+                    <p>Create multi-image carousels up to 10 slides for swipeable content.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Section for Story -->
+        <section id="storyUpload" class="upload-section">
+            <div class="back-button" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Tools
+            </div>
+
+            <h2 style="margin-bottom: 1.5rem; color: var(--text-color); font-size: 1.4rem;">Create Instagram Story</h2>
+
+            <div class="upload-zone" id="storyDropZone">
+                <input type="file" id="storyInput" class="file-input" accept="image/*">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Upload Your Image</h3>
+                <p>Drag & drop or click to select (JPG, PNG, WebP up to 10MB)</p>
+            </div>
+
+            <!-- Preview and Options -->
+            <div id="storyPreview" class="preview-section">
+                <div class="preview-container">
+                    <div class="preview-image">
+                        <img id="storyPreviewImg" src="" alt="Preview">
+                    </div>
+
+                    <div class="options-panel">
+                        <h3 style="margin-bottom: 1rem; color: var(--text-color); font-size: 1.1rem;">Customize Story</h3>
+
+                        <div class="option-group">
+                            <label for="storyFilter">Choose Filter</label>
+                            <select id="storyFilter">
+                                <option value="normal">Normal (No Filter)</option>
+                                <option value="clarendon">Clarendon</option>
+                                <option value="gingham">Gingham</option>
+                                <option value="moon">Moon (B&W)</option>
+                                <option value="lark">Lark</option>
+                                <option value="reyes">Reyes</option>
+                                <option value="juno">Juno</option>
+                                <option value="valencia">Valencia</option>
+                                <option value="hudson">Hudson</option>
+                                <option value="nashville">Nashville</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group">
+                            <label for="storyText">Text Overlay (Optional)</label>
+                            <textarea id="storyText" placeholder="Add text to your story..."></textarea>
+                        </div>
+
+                        <div class="option-group">
+                            <label for="textPosition">Text Position</label>
+                            <select id="textPosition">
+                                <option value="top">Top</option>
+                                <option value="center">Center</option>
+                                <option value="bottom">Bottom</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group">
+                            <label>Text Color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="textColor" class="color-input" value="#FFFFFF">
+                                <input type="text" id="textColorHex" value="#FFFFFF" style="flex: 1;">
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <label for="textSize">Text Size: <span id="textSizeValue">60</span>px</label>
+                            <input type="range" id="textSize" min="30" max="100" value="60">
+                        </div>
+
+                        <div class="option-group">
+                            <label class="toggle-wrapper">
+                                <span>Add Gradient Overlay</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="addGradient">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </label>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-instagram" id="createStoryBtn">
+                                <i class="fas fa-magic"></i>
+                                Create Story
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetUpload()">
+                                <i class="fas fa-redo"></i>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Section for Post -->
+        <section id="postUpload" class="upload-section">
+            <div class="back-button" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Tools
+            </div>
+
+            <h2 style="margin-bottom: 1.5rem; color: var(--text-color); font-size: 1.4rem;">Create Instagram Post</h2>
+
+            <div class="upload-zone" id="postDropZone">
+                <input type="file" id="postInput" class="file-input" accept="image/*">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Upload Your Image</h3>
+                <p>Drag & drop or click to select (JPG, PNG, WebP up to 10MB)</p>
+            </div>
+
+            <div id="postPreview" class="preview-section">
+                <div class="preview-container">
+                    <div class="preview-image">
+                        <img id="postPreviewImg" src="" alt="Preview">
+                    </div>
+
+                    <div class="options-panel">
+                        <h3 style="margin-bottom: 1rem; color: var(--text-color); font-size: 1.1rem;">Customize Post</h3>
+
+                        <div class="option-group">
+                            <label for="postType">Post Format</label>
+                            <select id="postType">
+                                <option value="post_square">Square (1:1) - 1080×1080</option>
+                                <option value="post_portrait">Portrait (4:5) - 1080×1350</option>
+                                <option value="post_landscape">Landscape (1.91:1) - 1080×566</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group">
+                            <label for="postFilter">Choose Filter</label>
+                            <select id="postFilter">
+                                <option value="normal">Normal</option>
+                                <option value="clarendon">Clarendon</option>
+                                <option value="gingham">Gingham</option>
+                                <option value="moon">Moon</option>
+                                <option value="lark">Lark</option>
+                                <option value="reyes">Reyes</option>
+                                <option value="juno">Juno</option>
+                                <option value="slumber">Slumber</option>
+                                <option value="crema">Crema</option>
+                                <option value="valencia">Valencia</option>
+                                <option value="hudson">Hudson</option>
+                            </select>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-instagram" id="createPostBtn">
+                                <i class="fas fa-magic"></i>
+                                Create Post
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetUpload()">
+                                <i class="fas fa-redo"></i>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Section for Carousel -->
+        <section id="carouselUpload" class="upload-section">
+            <div class="back-button" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Tools
+            </div>
+
+            <h2 style="margin-bottom: 1.5rem; color: var(--text-color); font-size: 1.4rem;">Create Instagram Carousel</h2>
+
+            <div class="upload-zone" id="carouselDropZone">
+                <input type="file" id="carouselInput" class="file-input" accept="image/*" multiple>
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Upload Multiple Images</h3>
+                <p>Select 2-10 images for your carousel (JPG, PNG, WebP)</p>
+            </div>
+
+            <div id="carouselPreview" class="preview-section">
+                <div class="options-panel" style="margin-bottom: 1.5rem;">
+                    <h3 style="margin-bottom: 1rem; color: var(--text-color); font-size: 1.1rem;">Carousel Options</h3>
+
+                    <div class="option-group">
+                        <label for="carouselFilter">Apply Filter to All</label>
+                        <select id="carouselFilter">
+                            <option value="normal">Normal</option>
+                            <option value="clarendon">Clarendon</option>
+                            <option value="gingham">Gingham</option>
+                            <option value="moon">Moon</option>
+                            <option value="lark">Lark</option>
+                            <option value="valencia">Valencia</option>
+                        </select>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-instagram" id="createCarouselBtn">
+                            <i class="fas fa-magic"></i>
+                            Create Carousel
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetUpload()">
+                            <i class="fas fa-redo"></i>
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="image-gallery" id="carouselGallery"></div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-grid" style="padding: 0 1rem;">
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-filter"></i>
+                </div>
+                <h3>40+ Instagram Filters</h3>
+                <p>Apply authentic Instagram filters like Clarendon, Valencia, Hudson, and more.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-text-height"></i>
+                </div>
+                <h3>Custom Text Overlays</h3>
+                <p>Add engaging text with customizable fonts, colors, sizes, and positioning.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3>Smart Cropping</h3>
+                <p>Automatic face detection ensures your subjects are perfectly framed.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Instant Processing</h3>
+                <p>Lightning-fast processing with optimized algorithms for quick results.</p>
+            </article>
+        </section>
+
+        <!-- SEO Content -->
+        <article class="seo-content">
+            <h2>Create Professional Instagram Content That Gets Engagement</h2>
+
+            <p>Instagram is the world's leading visual social media platform with over 2 billion active users. Stand out from the crowd with professionally designed stories, posts, and carousels that capture attention and drive engagement. Our free Instagram content creator helps you produce high-quality, platform-optimized images without expensive design software or technical skills.</p>
+
+            <h3>Why Use Our Instagram Story & Post Creator?</h3>
+
+            <p>Creating eye-catching Instagram content shouldn't require professional design skills or expensive software. Our tool makes it simple to create stunning Instagram stories (9:16), square posts (1:1), portrait posts (4:5), and multi-image carousels that meet Instagram's specifications perfectly. Whether you're a business owner, content creator, influencer, or social media manager, our tool helps you maintain a consistent, professional Instagram presence.</p>
+
+            <h3>Powerful Instagram Filters at Your Fingertips</h3>
+
+            <p>Apply over 40 authentic Instagram-style filters including popular options like:</p>
+
+            <ul>
+                <li><strong>Clarendon</strong> - Brightens and intensifies colors for vibrant, eye-catching posts</li>
+                <li><strong>Gingham</strong> - Vintage-inspired filter with warm tones perfect for lifestyle content</li>
+                <li><strong>Moon</strong> - Elegant black and white filter for timeless, classic photography</li>
+                <li><strong>Lark</strong> - Light and bright filter ideal for outdoor and nature photography</li>
+                <li><strong>Reyes</strong> - Vintage filter with soft, warm tones for nostalgic content</li>
+                <li><strong>Juno</strong> - Intensifies warm tones making reds and yellows pop dramatically</li>
+                <li><strong>Valencia</strong> - Faded vintage look with warm yellow tones</li>
+                <li><strong>Hudson</strong> - Cool tones with high contrast for urban photography</li>
+                <li><strong>Nashville</strong> - Warm, pink-tinted filter for retro vibes</li>
+                <li><strong>X-Pro II</strong> - Dramatic vignette and warm glow effect</li>
+            </ul>
+
+            <p>Each filter is carefully calibrated to match Instagram's official filters, giving your content that authentic Instagram aesthetic that resonates with your audience.</p>
+
+            <h3>Instagram Story Creator - Engage Your Followers</h3>
+
+            <p>Instagram Stories are viewed by over 500 million users daily, making them essential for brand visibility and audience engagement. Our story creator optimizes your images to the perfect 9:16 (1080×1920) aspect ratio and provides powerful customization options:</p>
+
+            <ul>
+                <li><strong>Smart Resizing</strong> - Automatically crops and fits any image to Instagram's story dimensions</li>
+                <li><strong>Face Detection</strong> - Ensures faces are perfectly centered and visible in the story frame</li>
+                <li><strong>Text Overlays</strong> - Add engaging text with customizable fonts, colors, sizes, and shadows</li>
+                <li><strong>Gradient Overlays</strong> - Add professional gradient backgrounds for better text readability</li>
+                <li><strong>Positioning Options</strong> - Place text at top, center, or bottom based on your content</li>
+                <li><strong>Sticker Support</strong> - Integrate emojis and visual elements for more engaging stories</li>
+            </ul>
+
+            <h3>Instagram Post Creator - Feed Perfection</h3>
+
+            <p>Maintain a cohesive, professional Instagram feed with our post creator that supports all Instagram post formats:</p>
+
+            <ul>
+                <li><strong>Square Posts (1:1)</strong> - Classic 1080×1080 format for traditional Instagram feed posts</li>
+                <li><strong>Portrait Posts (4:5)</strong> - 1080×1350 vertical format that takes up more feed space for higher visibility</li>
+                <li><strong>Landscape Posts (1.91:1)</strong> - 1080×566 horizontal format for wide-angle photography</li>
+                <li><strong>Filter Application</strong> - Apply consistent filters across all your feed posts for brand cohesion</li>
+                <li><strong>Quality Preservation</strong> - Maintains image quality while meeting Instagram's compression standards</li>
+                <li><strong>Smart Cropping</strong> - Content-aware cropping keeps the most important elements visible</li>
+            </ul>
+
+            <h3>Instagram Carousel Maker - Tell Visual Stories</h3>
+
+            <p>Carousels get 1.4x more reach and 3.1x more engagement than regular posts on Instagram. Create compelling multi-image carousels with our carousel maker:</p>
+
+            <ul>
+                <li><strong>Multi-Image Support</strong> - Upload 2-10 images for swipeable content</li>
+                <li><strong>Consistent Styling</strong> - Apply the same filter to all carousel slides for visual cohesion</li>
+                <li><strong>Batch Processing</strong> - Process all carousel images simultaneously for faster workflow</li>
+                <li><strong>Tutorial Creation</strong> - Perfect for step-by-step guides and educational content</li>
+                <li><strong>Product Showcases</strong> - Display multiple product angles or variations</li>
+                <li><strong>Before & After</strong> - Showcase transformations and results effectively</li>
+                <li><strong>Story Sequences</strong> - Tell narrative stories across multiple slides</li>
+            </ul>
+
+            <h3>Perfect Instagram Dimensions Every Time</h3>
+
+            <p>Instagram has strict dimension requirements for different content types. Our tool ensures your content meets these specifications perfectly:</p>
+
+            <ul>
+                <li><strong>Stories & Reels</strong> - 1080×1920 pixels (9:16 aspect ratio)</li>
+                <li><strong>Square Feed Posts</strong> - 1080×1080 pixels (1:1 aspect ratio)</li>
+                <li><strong>Portrait Feed Posts</strong> - 1080×1350 pixels (4:5 aspect ratio)</li>
+                <li><strong>Landscape Feed Posts</strong> - 1080×566 pixels (1.91:1 aspect ratio)</li>
+                <li><strong>Profile Picture</strong> - 320×320 pixels (circular display)</li>
+                <li><strong>Carousel Posts</strong> - 1080×1080 pixels per slide (up to 10 slides)</li>
+            </ul>
+
+            <h3>Best Practices for Instagram Content</h3>
+
+            <p><strong>Story Best Practices:</strong></p>
+            <ul>
+                <li>Use vertical 9:16 format for full-screen mobile viewing</li>
+                <li>Keep important elements away from top and bottom edges (safe zones)</li>
+                <li>Add text overlays to communicate messages without sound</li>
+                <li>Use stickers and interactive elements to boost engagement</li>
+                <li>Post 3-7 stories daily for optimal audience reach</li>
+            </ul>
+
+            <p><strong>Feed Post Best Practices:</strong></p>
+            <ul>
+                <li>Maintain consistent filter and editing style across your feed</li>
+                <li>Use high-resolution images (at least 1080px width)</li>
+                <li>Portrait posts (4:5) take up more screen space and get more engagement</li>
+                <li>Test different formats to see what resonates with your audience</li>
+                <li>Optimize images to under 1MB for faster loading</li>
+            </ul>
+
+            <p><strong>Carousel Best Practices:</strong></p>
+            <ul>
+                <li>Lead with your strongest image to capture attention</li>
+                <li>Use 5-7 slides for optimal engagement (too many causes drop-off)</li>
+                <li>Tell a complete story with beginning, middle, and end</li>
+                <li>Include a call-to-action on the final slide</li>
+                <li>Maintain visual consistency across all slides</li>
+            </ul>
+
+            <h3>Advanced Instagram Content Features</h3>
+
+            <p>Our Instagram creator includes advanced features that give you professional results:</p>
+
+            <ul>
+                <li><strong>Face Detection</strong> - Automatic facial recognition ensures subjects are properly framed</li>
+                <li><strong>Content-Aware Cropping</strong> - Edge detection identifies important image areas</li>
+                <li><strong>Quality Enhancement</strong> - Automatic sharpening, contrast, and color optimization</li>
+                <li><strong>Text Shadow Effects</strong> - Automatic shadows for better text readability</li>
+                <li><strong>Batch Processing</strong> - Process multiple images simultaneously</li>
+                <li><strong>Format Conversion</strong> - Convert between JPG, PNG, and WebP formats</li>
+                <li><strong>File Size Optimization</strong> - Compress images while maintaining visual quality</li>
+                <li><strong>Mobile Preview</strong> - See exactly how content will appear on mobile devices</li>
+            </ul>
+
+            <h3>Who Should Use This Instagram Creator Tool?</h3>
+
+            <p><strong>Content Creators & Influencers:</strong> Create consistent, professional content that builds your personal brand and increases follower engagement. Quickly produce daily stories and maintain a cohesive feed aesthetic.</p>
+
+            <p><strong>Small Businesses & Entrepreneurs:</strong> Promote products and services with eye-catching posts and stories without hiring expensive designers. Create professional-looking content that competes with larger brands.</p>
+
+            <p><strong>Social Media Managers:</strong> Streamline content creation workflows for multiple clients. Batch process images and maintain brand consistency across all Instagram content.</p>
+
+            <p><strong>Marketing Agencies:</strong> Deliver high-quality Instagram content to clients quickly. Create on-brand stories, posts, and carousels that drive results.</p>
+
+            <p><strong>Bloggers & Journalists:</strong> Share visual stories that complement your written content. Create engaging Instagram posts that drive traffic to your articles and blog posts.</p>
+
+            <h3>Instagram Algorithm & Content Optimization</h3>
+
+            <p>Understanding Instagram's algorithm helps you create content that performs better:</p>
+
+            <ul>
+                <li><strong>Engagement Matters</strong> - High-quality visuals get more likes, comments, and shares</li>
+                <li><strong>Consistency Wins</strong> - Regular posting with consistent style improves algorithmic favor</li>
+                <li><strong>Stories Boost Reach</strong> - Daily stories keep your account active in followers' feeds</li>
+                <li><strong>Carousels Drive Interaction</strong> - Swipeable content increases time spent with your posts</li>
+                <li><strong>Quality Over Quantity</strong> - Well-designed posts outperform frequent low-quality content</li>
+            </ul>
+
+            <h3>Frequently Asked Questions</h3>
+
+            <p><strong>What image formats are supported?</strong> We support JPG, JPEG, PNG, WebP, and GIF image formats. Images are automatically optimized for Instagram's requirements.</p>
+
+            <p><strong>Do you store my images?</strong> No, we never store your images on our servers. All processing happens in your browser or temporarily in memory, and files are immediately deleted after download.</p>
+
+            <p><strong>Can I create Stories for Instagram Business accounts?</strong> Yes, our tool works for all Instagram account types - personal, creator, and business accounts.</p>
+
+            <p><strong>What's the maximum file size?</strong> You can upload images up to 10MB. The tool will automatically optimize file sizes to meet Instagram's upload requirements.</p>
+
+            <p><strong>Can I use this tool on mobile devices?</strong> Yes, our tool is fully responsive and works on smartphones, tablets, and desktop computers.</p>
+
+            <p><strong>Are the filters exactly like Instagram's?</strong> Our filters are designed to closely replicate Instagram's popular filters using similar color grading and adjustment algorithms.</p>
+
+            <h3>Start Creating Instagram Content Now</h3>
+
+            <p>Ready to elevate your Instagram presence? Choose a tool above and start creating professional Instagram stories, posts, and carousels in seconds. No signup required, completely free, and optimized for the latest Instagram specifications.</p>
+        </article>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Creating your Instagram content...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle" style="font-size: 1.25rem; color: #10b981;"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        // Global variables
+        let selectedTool = null;
+        let currentFile = null;
+        let currentFiles = [];
+
+        // Tool selection
+        document.querySelectorAll('.tool-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+
+                selectedTool = this.dataset.tool;
+                document.getElementById('toolSelection').style.display = 'none';
+
+                // Show appropriate upload section
+                if (selectedTool === 'story') {
+                    document.getElementById('storyUpload').classList.add('active');
+                } else if (selectedTool === 'post') {
+                    document.getElementById('postUpload').classList.add('active');
+                } else if (selectedTool === 'carousel') {
+                    document.getElementById('carouselUpload').classList.add('active');
+                }
+            });
+        });
+
+        // Back button
+        function goBack() {
+            document.querySelectorAll('.upload-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('toolSelection').style.display = 'block';
+            resetUpload();
+        }
+
+        // Reset upload
+        function resetUpload() {
+            currentFile = null;
+            currentFiles = [];
+
+            // Reset inputs
+            document.getElementById('storyInput').value = '';
+            document.getElementById('postInput').value = '';
+            document.getElementById('carouselInput').value = '';
+
+            // Hide previews
+            document.querySelectorAll('.preview-section').forEach(section => {
+                section.classList.remove('active');
+            });
+        }
+
+        // Story upload handling
+        const storyDropZone = document.getElementById('storyDropZone');
+        const storyInput = document.getElementById('storyInput');
+
+        storyDropZone.addEventListener('click', () => storyInput.click());
+
+        storyDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            storyDropZone.classList.add('dragover');
+        });
+
+        storyDropZone.addEventListener('dragleave', () => {
+            storyDropZone.classList.remove('dragover');
+        });
+
+        storyDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            storyDropZone.classList.remove('dragover');
+
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleStoryUpload(files[0]);
+            }
+        });
+
+        storyInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleStoryUpload(e.target.files[0]);
+            }
+        });
+
+        function handleStoryUpload(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Please upload an image file', 'error');
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('File size must be under 10MB', 'error');
+                return;
+            }
+
+            currentFile = file;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('storyPreviewImg').src = e.target.result;
+                document.getElementById('storyPreview').classList.add('active');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Post upload handling
+        const postDropZone = document.getElementById('postDropZone');
+        const postInput = document.getElementById('postInput');
+
+        postDropZone.addEventListener('click', () => postInput.click());
+
+        postDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            postDropZone.classList.add('dragover');
+        });
+
+        postDropZone.addEventListener('dragleave', () => {
+            postDropZone.classList.remove('dragover');
+        });
+
+        postDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            postDropZone.classList.remove('dragover');
+
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handlePostUpload(files[0]);
+            }
+        });
+
+        postInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handlePostUpload(e.target.files[0]);
+            }
+        });
+
+        function handlePostUpload(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Please upload an image file', 'error');
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('File size must be under 10MB', 'error');
+                return;
+            }
+
+            currentFile = file;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('postPreviewImg').src = e.target.result;
+                document.getElementById('postPreview').classList.add('active');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Carousel upload handling
+        const carouselDropZone = document.getElementById('carouselDropZone');
+        const carouselInput = document.getElementById('carouselInput');
+
+        carouselDropZone.addEventListener('click', () => carouselInput.click());
+
+        carouselDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            carouselDropZone.classList.add('dragover');
+        });
+
+        carouselDropZone.addEventListener('dragleave', () => {
+            carouselDropZone.classList.remove('dragover');
+        });
+
+        carouselDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            carouselDropZone.classList.remove('dragover');
+
+            const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+            if (files.length > 0) {
+                handleCarouselUpload(files);
+            }
+        });
+
+        carouselInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                const files = Array.from(e.target.files).filter(f => f.type.startsWith('image/'));
+                handleCarouselUpload(files);
+            }
+        });
+
+        function handleCarouselUpload(files) {
+            if (files.length < 2) {
+                showToast('Please upload at least 2 images', 'error');
+                return;
+            }
+
+            if (files.length > 10) {
+                showToast('Maximum 10 images allowed', 'error');
+                return;
+            }
+
+            currentFiles = files;
+
+            // Display gallery
+            const gallery = document.getElementById('carouselGallery');
+            gallery.innerHTML = '';
+
+            files.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.style.width = '100%';
+                    img.style.borderRadius = '6px';
+                    img.style.aspectRatio = '1';
+                    img.style.objectFit = 'cover';
+                    gallery.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById('carouselPreview').classList.add('active');
+        }
+
+        // Text size slider update
+        document.getElementById('textSize')?.addEventListener('input', function() {
+            document.getElementById('textSizeValue').textContent = this.value;
+        });
+
+        // Color picker sync
+        document.getElementById('textColor')?.addEventListener('input', function() {
+            document.getElementById('textColorHex').value = this.value;
+        });
+
+        document.getElementById('textColorHex')?.addEventListener('input', function() {
+            if (/^#[0-9A-F]{6}$/i.test(this.value)) {
+                document.getElementById('textColor').value = this.value;
+            }
+        });
+
+        // Create Story
+        document.getElementById('createStoryBtn')?.addEventListener('click', async function() {
+            if (!currentFile) {
+                showToast('Please upload an image first', 'error');
+                return;
+            }
+
+            this.disabled = true;
+            document.getElementById('loadingOverlay').classList.add('active');
+
+            const formData = new FormData();
+            formData.append('image', currentFile);
+            formData.append('filter', document.getElementById('storyFilter').value);
+            formData.append('text_overlay', document.getElementById('storyText').value);
+            formData.append('text_position', document.getElementById('textPosition').value);
+            formData.append('text_color', document.getElementById('textColor').value);
+            formData.append('text_size', document.getElementById('textSize').value);
+            formData.append('add_gradient', document.getElementById('addGradient').checked);
+
+            try {
+                const response = await fetch('/instagram/story-creator/', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'instagram_story.jpg';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    a.remove();
+
+                    showToast('Story created successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showToast(error.error || 'Failed to create story', 'error');
+                }
+            } catch (error) {
+                showToast('Network error. Please try again.', 'error');
+            } finally {
+                this.disabled = false;
+                document.getElementById('loadingOverlay').classList.remove('active');
+            }
+        });
+
+        // Create Post
+        document.getElementById('createPostBtn')?.addEventListener('click', async function() {
+            if (!currentFile) {
+                showToast('Please upload an image first', 'error');
+                return;
+            }
+
+            this.disabled = true;
+            document.getElementById('loadingOverlay').classList.add('active');
+
+            const formData = new FormData();
+            formData.append('image', currentFile);
+            formData.append('post_type', document.getElementById('postType').value);
+            formData.append('filter', document.getElementById('postFilter').value);
+
+            try {
+                const response = await fetch('/instagram/post-creator/', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'instagram_post.jpg';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    a.remove();
+
+                    showToast('Post created successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showToast(error.error || 'Failed to create post', 'error');
+                }
+            } catch (error) {
+                showToast('Network error. Please try again.', 'error');
+            } finally {
+                this.disabled = false;
+                document.getElementById('loadingOverlay').classList.remove('active');
+            }
+        });
+
+        // Create Carousel
+        document.getElementById('createCarouselBtn')?.addEventListener('click', async function() {
+            if (currentFiles.length < 2) {
+                showToast('Please upload at least 2 images', 'error');
+                return;
+            }
+
+            this.disabled = true;
+            document.getElementById('loadingOverlay').classList.add('active');
+
+            const formData = new FormData();
+            currentFiles.forEach(file => {
+                formData.append('images', file);
+            });
+            formData.append('filter', document.getElementById('carouselFilter').value);
+
+            try {
+                const response = await fetch('/instagram/carousel-maker/', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'instagram_carousel.zip';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    a.remove();
+
+                    showToast('Carousel created successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showToast(error.error || 'Failed to create carousel', 'error');
+                }
+            } catch (error) {
+                showToast('Network error. Please try again.', 'error');
+            } finally {
+                this.disabled = false;
+                document.getElementById('loadingOverlay').classList.remove('active');
+            }
+        });
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toast.className = `toast ${type} active`;
+            toastMessage.textContent = message;
+
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 4000);
+        }
+    </script>
+{% endblock %}

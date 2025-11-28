@@ -1,0 +1,405 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Terms of Service | ImageTools{% endblock %}
+{% block meta_description %}Read the terms of service for ImageTools. Learn about acceptable use, service availability, and your rights when using our free image editing tools.{% endblock %}
+
+{% block content %}
+    <div class="container mx-auto px-4 lg:px-6 py-12">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">Terms of Service</h1>
+            <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                Please read these terms carefully before using ImageTools. By using our service, you agree to these terms.
+            </p>
+            <div class="mt-6 text-sm text-gray-500 dark:text-gray-400">
+                <p>Last updated: <strong>{% now "F j, Y" %}</strong></p>
+            </div>
+        </div>
+
+        <!-- Quick Summary -->
+        <div class="card p-8 mb-12 bg-gradient-to-r from-blue-50 to-green-50 dark:from-blue-900/20 dark:to-green-900/20">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 text-center">Quick Summary</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-thumbs-up text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">What You Can Do</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Use our tools freely for personal and commercial projects</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-ban text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">What You Can't Do</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Abuse the service, violate laws, or harm other users</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-balance-scale text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">Our Responsibility</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Provide the service as-is, but we can't guarantee perfection</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="max-w-4xl mx-auto">
+            <!-- Acceptance of Terms -->
+            <section class="card p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">1. Acceptance of Terms</h2>
+
+                <div class="space-y-4 text-gray-600 dark:text-gray-400">
+                    <p>
+                        By accessing and using ImageTools ("the Service"), you accept and agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use our Service.
+                    </p>
+
+                    <p>
+                        These Terms apply to all visitors, users, and others who access or use the Service. The Service is operated by Databit IT Solutions ("we," "us," or "our").
+                    </p>
+
+                    <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg p-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-info-circle text-blue-600 dark:text-blue-400 mr-3 mt-1"></i>
+                            <div>
+                                <p class="text-sm font-medium text-blue-800 dark:text-blue-200">Important Note</p>
+                                <p class="text-sm text-blue-700 dark:text-blue-300">These Terms may be updated from time to time. Continued use of the Service constitutes acceptance of any changes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Description of Service -->
+            <section class="card p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">2. Description of Service</h2>
+
+                <div class="space-y-4 text-gray-600 dark:text-gray-400">
+                    <p>
+                        ImageTools is a free web-based platform that provides image editing and processing tools. Our Service includes but is not limited to:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Image compression and optimization</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Image resizing and cropping</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Format conversion tools</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Background removal tools</span>
+                            </li>
+                        </ul>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Watermarking capabilities</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Color picker and analysis</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Metadata removal tools</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Various creative tools</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <p>
+                        All image processing is performed locally in your web browser. We do not store, access, or retain your images on our servers.
+                    </p>
+                </div>
+            </section>
+
+            <!-- User Responsibilities -->
+            <section class="card p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">3. User Responsibilities</h2>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">Acceptable Use</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-3">You agree to use the Service only for lawful purposes and in accordance with these Terms. You agree NOT to:</p>
+
+                        <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mt-1 mr-3 text-sm"></i>
+                                <span>Process images that contain illegal, harmful, threatening, abusive, or defamatory content</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mt-1 mr-3 text-sm"></i>
+                                <span>Violate any intellectual property rights or privacy rights of others</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mt-1 mr-3 text-sm"></i>
+                                <span>Attempt to overload, crash, or impair the functionality of the Service</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mt-1 mr-3 text-sm"></i>
+                                <span>Use automated scripts or bots to access the Service excessively</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mt-1 mr-3 text-sm"></i>
+                                <span>Reverse engineer, decompile, or attempt to extract the source code</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">Content Responsibility</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            You are solely responsible for any images you process using our Service. You warrant that you have the right to process any images you upload and that such processing does not violate any laws or third-party rights.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Intellectual Property -->
+            <section class="card p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">4. Intellectual Property</h2>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">Your Content</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            You retain full ownership of any images you process using our Service. We do not claim any rights to your content. Since processing happens locally in your browser, we never have access to your images.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">Our Content</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            The Service, including its design, functionality, and underlying technology, is owned by us and is protected by copyright, trademark, and other intellectual property laws. You may not copy, modify, or distribute our Service without permission.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">Open Source Components</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Our Service incorporates various open-source libraries and components. These remain subject to their respective licenses, and we comply with all licensing requirements.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Privacy and Data -->
+            <section class="card p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">5. Privacy and Data Handling</h2>
+
+                <div class="space-y-4 text-gray-600 dark:text-gray-400">
+                    <p>
+                        Your privacy is important to us. Please review our Privacy Policy, which also governs your use of the Service, to understand our practices.
+                    </p>
+
+                    <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-700 rounded-lg p-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-shield-alt text-green-600 dark:text-green-400 mr-3 mt-1"></i>
+                            <div>
+                                <p class="text-sm font-medium text-green-800 dark:text-green-200">Privacy Guarantee</p>
+                                <p class="text-sm text-green-700 dark:text-green-300">All image processing happens in your browser. Your images are never uploaded to our servers or stored anywhere outside your device.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>
+                        Key points about data handling:
+                    </p>
+
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3 text-sm"></i>
+                            <span>Images are processed locally in your browser</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3 text-sm"></i>
+                            <span>No personal information is required to use the Service</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3 text-sm"></i>
+                            <span>We may collect anonymous usage statistics to improve the Service</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3 text-sm"></i>
+                            <span>We use minimal cookies for essential functionality only</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Service Availability -->
+            <section class="card p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">6. Service Availability</h2>
+
+                <div class="space-y-4 text-gray-600 dark:text-gray-400">
+                    <p>
+                        We strive to maintain the Service's availability, but we cannot guarantee uninterrupted access. The Service may be temporarily unavailable due to:
+                    </p>
+
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-wrench text-blue-500 mt-1 mr-3 text-sm"></i>
+                            <span>Scheduled maintenance and updates</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-server text-blue-500 mt-1 mr-3 text-sm"></i>
+                            <span>Technical difficulties or server issues</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-network-wired text-blue-500 mt-1 mr-3 text-sm"></i>
+                            <span>Internet connectivity problems</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-exclamation-triangle text-blue-500 mt-1 mr-3 text-sm"></i>
+                            <span>Circumstances beyond our control</span>
+                        </li>
+                    </ul>
+
+                    <p>
+                        We reserve the right to modify, suspend, or discontinue any part of the Service at any time with or without notice.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Disclaimers -->
+            <section class="card p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">7. Disclaimers and Limitations</h2>
+
+                <div class="space-y-4 text-gray-600 dark:text-gray-400">
+                    <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-700 rounded-lg p-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-exclamation-triangle text-yellow-600 dark:text-yellow-400 mr-3 mt-1"></i>
+                            <div>
+                                <p class="text-sm font-medium text-yellow-800 dark:text-yellow-200">Important Disclaimer</p>
+                                <p class="text-sm text-yellow-700 dark:text-yellow-300">The Service is provided "as is" without warranties of any kind, either express or implied.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">Service Limitations</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-info-circle text-blue-500 mt-1 mr-3 text-sm"></i>
+                                <span>We do not guarantee the accuracy, completeness, or quality of processed images</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-info-circle text-blue-500 mt-1 mr-3 text-sm"></i>
+                                <span>Processing results may vary depending on your device and browser capabilities</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-info-circle text-blue-500 mt-1 mr-3 text-sm"></i>
+                                <span>We are not responsible for any loss of data or images</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-info-circle text-blue-500 mt-1 mr-3 text-sm"></i>
+                                <span>The Service may not work properly on all devices or browsers</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">Limitation of Liability</h3>
+                        <p>
+                            To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of your use of the Service.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Termination -->
+            <section class="card p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">8. Termination</h2>
+
+                <div class="space-y-4 text-gray-600 dark:text-gray-400">
+                    <p>
+                        These Terms are effective until terminated. You may terminate your use of the Service at any time by simply discontinuing your use.
+                    </p>
+
+                    <p>
+                        We may terminate or suspend your access to the Service immediately, without prior notice or liability, for any reason, including if you breach these Terms.
+                    </p>
+
+                    <p>
+                        Upon termination, your right to use the Service will cease immediately. Since we don't store your data, termination will not affect any images you've processed.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Governing Law -->
+            <section class="card p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">9. Governing Law</h2>
+
+                <div class="space-y-4 text-gray-600 dark:text-gray-400">
+                    <p>
+                        These Terms shall be governed and construed in accordance with the laws of the jurisdiction where Databit IT Solutions operates, without regard to its conflict of law provisions.
+                    </p>
+
+                    <p>
+                        Any disputes arising under these Terms will be resolved through appropriate legal channels in the applicable jurisdiction.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Changes to Terms -->
+            <section class="card p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">10. Changes to Terms</h2>
+
+                <div class="space-y-4 text-gray-600 dark:text-gray-400">
+                    <p>
+                        We reserve the right to modify or replace these Terms at any time. If a revision is material, we will try to provide at least 30 days' notice prior to any new terms taking effect.
+                    </p>
+
+                    <p>
+                        What constitutes a material change will be determined at our sole discretion. By continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms.
+                    </p>
+
+                    <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg p-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-bell text-blue-600 dark:text-blue-400 mr-3 mt-1"></i>
+                            <div>
+                                <p class="text-sm font-medium text-blue-800 dark:text-blue-200">Stay Updated</p>
+                                <p class="text-sm text-blue-700 dark:text-blue-300">We recommend checking this page periodically for any changes to the Terms of Service.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section class="card p-8 bg-gradient-to-r from-primary-50 to-blue-50 dark:from-primary-900/20 dark:to-blue-900/20">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 text-center">Questions About These Terms?</h2>
+
+                <div class="text-center">
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">
+                        If you have any questions about these Terms of Service, please don't hesitate to contact us.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="/contact" class="btn-primary">
+                            <i class="fas fa-envelope mr-2"></i>
+                            Contact Us
+                        </a>
+                        <a href="/privacy" class="btn-secondary">
+                            <i class="fas fa-shield-alt mr-2"></i>
+                            Privacy Policy
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+{% endblock %}

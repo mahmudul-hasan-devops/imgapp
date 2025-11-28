@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | ImageTools{% endblock %}
+{% block meta_description %}Get in touch with the ImageTools team. We're here to help with questions, feedback, or technical support for our free image editing tools.{% endblock %}
+
+{% block content %}
+    <div class="container mx-auto px-4 lg:px-6 py-12">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">Contact Us</h1>
+            <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                Have a question, suggestion, or need help? We'd love to hear from you. Our team is here to assist you with any inquiries about ImageTools.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Contact Form -->
+            <div class="card p-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Send us a Message</h2>
+
+                <form class="space-y-6" method="post" action="/contact">
+                    {% csrf_token %}
+
+                    <!-- Name -->
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Your Name *
+                        </label>
+                        <input type="text" id="name" name="name" required
+                               class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors">
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Email Address *
+                        </label>
+                        <input type="email" id="email" name="email" required
+                               class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors">
+                    </div>
+
+                    <!-- Subject -->
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Subject *
+                        </label>
+                        <select id="subject" name="subject" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors">
+                            <option value="">Select a topic</option>
+                            <option value="general">General Question</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="business">Business Inquiry</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Message -->
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Message *
+                        </label>
+                        <textarea id="message" name="message" rows="6" required placeholder="Please describe your question or concern in detail..."
+                                  class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors resize-vertical"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div>
+                        <button type="submit" class="btn-primary w-full">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </div>
+
+                    <!-- Privacy Note -->
+                    <div class="text-sm text-gray-500 dark:text-gray-400">
+                        <p class="flex items-start">
+                            <i class="fas fa-shield-alt text-green-500 mr-2 mt-0.5"></i>
+                            Your privacy is important to us. We'll only use your contact information to respond to your inquiry.
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="space-y-8">
+                <!-- Quick Contact -->
+                <div class="card p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Get in Touch</h2>
+
+                    <div class="space-y-6">
+                        <!-- Response Time -->
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-clock text-blue-600 dark:text-blue-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">Response Time</h3>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">We typically respond within 24 hours during business days</p>
+                            </div>
+                        </div>
+
+                        <!-- Support Hours -->
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-business-time text-green-600 dark:text-green-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">Support Hours</h3>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Monday to Friday, 9 AM - 6 PM (Your Local Time)</p>
+                            </div>
+                        </div>
+
+                        <!-- Languages -->
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-language text-purple-600 dark:text-purple-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">Languages</h3>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">We provide support in English and other major languages</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Link -->
+                <div class="card p-8 bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                        <i class="fas fa-question-circle text-yellow-600 dark:text-yellow-400 mr-2"></i>
+                        Quick Answers
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        Looking for immediate help? Check our FAQ section for answers to common questions.
+                    </p>
+                    <a href="/faq" class="btn-secondary">
+                        <i class="fas fa-external-link-alt mr-2"></i>
+                        View FAQ
+                    </a>
+                </div>
+
+                <!-- Business Inquiries -->
+                <div class="card p-8">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                        <i class="fas fa-briefcase text-primary-600 dark:text-primary-400 mr-2"></i>
+                        Business Inquiries
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        Interested in partnerships, custom solutions, or have other business-related questions?
+                    </p>
+                    <div class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope text-gray-400 mr-2"></i>
+                            business@databititsolutions.com
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone text-gray-400 mr-2"></i>
+                            +1 (555) 123-4567
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Common Topics -->
+        <div class="mt-16">
+            <h2 class="text-3xl font-bold text-center text-gray-900 dark:text-gray-100 mb-12">Common Questions</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Technical Support -->
+                <div class="card p-6 text-center">
+                    <div class="w-16 h-16 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tools text-red-600 dark:text-red-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">Technical Issues</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                        Having trouble with a tool? Getting errors? We're here to help troubleshoot any technical problems.
+                    </p>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">
+                        <p>Common topics: Browser compatibility, processing errors, file format issues</p>
+                    </div>
+                </div>
+
+                <!-- Feature Requests -->
+                <div class="card p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lightbulb text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">Feature Requests</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                        Have an idea for a new tool or feature? We love hearing suggestions from our users.
+                    </p>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">
+                        <p>Common requests: New editing tools, export options, user interface improvements</p>
+                    </div>
+                </div>
+
+                <!-- General Questions -->
+                <div class="card p-6 text-center">
+                    <div class="w-16 h-16 bg-green-100 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-question text-green-600 dark:text-green-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">General Help</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                        Questions about how to use our tools, privacy concerns, or general inquiries about our service.
+                    </p>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">
+                        <p>Common topics: How-to guides, privacy questions, account issues</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Developer Contact -->
+        <div class="mt-16 card p-8 text-center bg-gradient-to-r from-primary-50 to-blue-50 dark:from-primary-900/20 dark:to-blue-900/20">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">About the Development Team</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
+                ImageTools is proudly developed by <strong>Databit IT Solutions</strong> - a team passionate about creating useful, free tools for everyone.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/about" class="btn-secondary">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    Learn More About Us
+                </a>
+                <a href="https://github.com/databititsolutions" target="_blank" class="btn-primary">
+                    <i class="fab fa-github mr-2"></i>
+                    View on GitHub
+                </a>
+            </div>
+
+            <div class="mt-6 text-sm text-gray-500 dark:text-gray-400">
+                <p>Follow us for updates on new tools and features</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form submission handling
+            const contactForm = document.querySelector('form');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    // Show loading state
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+                    submitBtn.disabled = true;
+
+                    // Simulate form submission (replace with actual submission logic)
+                    setTimeout(() => {
+                        // Show success message
+                        const successMessage = document.createElement('div');
+                        successMessage.className = 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-700 rounded-lg p-4 mb-6';
+                        successMessage.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-green-600 dark:text-green-400 mr-3"></i>
+                        <div>
+                            <p class="text-sm font-medium text-green-800 dark:text-green-200">Message Sent Successfully!</p>
+                            <p class="text-sm text-green-700 dark:text-green-300">Thank you for contacting us. We'll get back to you within 24 hours.</p>
+                        </div>
+                    </div>
+                `;
+
+                        // Insert success message before the form
+                        contactForm.parentNode.insertBefore(successMessage, contactForm);
+
+                        // Reset form
+                        contactForm.reset();
+
+                        // Reset button
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+
+                        // Scroll to success message
+                        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+{% endblock %}

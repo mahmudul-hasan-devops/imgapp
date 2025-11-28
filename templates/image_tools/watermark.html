@@ -1,0 +1,1665 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Image Watermark Tool - Add Text & Logo Watermarks Online{% endblock %}
+
+{% block meta_description %}Add custom text and logo watermarks to your images with real-time positioning. Free online watermark tool with drag & drop interface.{% endblock %}
+
+{% block content %}
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header Section -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent mb-4">
+                Image Watermark Tool
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                Add professional watermarks to your images with real-time positioning. Drag text and logos anywhere on your image.
+            </p>
+        </div>
+
+        <!-- Main Tool Interface -->
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Panel - Controls -->
+                <div class="lg:col-span-1 space-y-6">
+                    <!-- File Upload -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4 flex items-center">
+                            <i class="fas fa-upload text-primary-500 mr-2"></i>
+                            Upload Image
+                        </h3>
+
+                        <div id="dropzone" class="dropzone p-8 text-center cursor-pointer">
+                            <div class="mb-4">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-600 dark:text-gray-400">Drop your image here or click to browse</p>
+                                <p class="text-sm text-gray-500 mt-2">PNG, JPG, WEBP up to 20MB</p>
+                            </div>
+                            <input type="file" id="imageInput" accept="image/*" class="hidden">
+                        </div>
+                    </div>
+
+                    <!-- Watermark Type -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4 flex items-center">
+                            <i class="fas fa-layer-group text-primary-500 mr-2"></i>
+                            Watermark Type
+                        </h3>
+
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <button id="textWatermarkBtn" class="btn-primary active-tab text-sm py-2 px-4">
+                                <i class="fas fa-font mr-2"></i>Text
+                            </button>
+                            <button id="logoWatermarkBtn" class="btn-secondary text-sm py-2 px-4">
+                                <i class="fas fa-image mr-2"></i>Logo
+                            </button>
+                        </div>
+
+                        <!-- Text Watermark Controls -->
+                        <div id="textControls" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Text Content</label>
+                                <input type="text" id="watermarkText" value="Watermark"
+                                       class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 dark:bg-gray-700 dark:text-white">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Font Size</label>
+                                    <input type="range" id="fontSize" min="12" max="120" value="36"
+                                           class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                    <span id="fontSizeValue" class="text-sm text-gray-500">36px</span>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Opacity</label>
+                                    <input type="range" id="textOpacity" min="0.1" max="1" step="0.1" value="0.8"
+                                           class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                    <span id="textOpacityValue" class="text-sm text-gray-500">80%</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Color</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="color" id="textColor" value="#ffffff" class="w-8 h-8 rounded border">
+                                        <input type="text" id="textColorHex" value="#ffffff"
+                                               class="flex-1 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700 dark:text-white">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Rotation</label>
+                                    <input type="range" id="textRotation" min="-45" max="45" value="0"
+                                           class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                    <span id="textRotationValue" class="text-sm text-gray-500">0°</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Font Weight</label>
+                                    <select id="fontWeight" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white">
+                                        <option value="normal">Normal</option>
+                                        <option value="bold">Bold</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Font Style</label>
+                                    <select id="fontStyle" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white">
+                                        <option value="normal">Normal</option>
+                                        <option value="italic">Italic</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4">
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="hasShadow" checked class="mr-2">
+                                    <span class="text-sm text-gray-700 dark:text-gray-300">Text Shadow</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="tiledText" class="mr-2">
+                                    <span class="text-sm text-gray-700 dark:text-gray-300">Tiled Pattern</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Logo Watermark Controls -->
+                        <div id="logoControls" class="space-y-4 hidden">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Upload Logo</label>
+                                <div class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-4 text-center">
+                                    <input type="file" id="logoInput" accept="image/*" class="hidden">
+                                    <button type="button" onclick="document.getElementById('logoInput').click()"
+                                            class="text-primary-500 hover:text-primary-600">
+                                        <i class="fas fa-upload mr-2"></i>Choose Logo File
+                                    </button>
+                                    <p class="text-xs text-gray-500 mt-1">PNG recommended for transparency</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Scale</label>
+                                    <input type="range" id="logoScale" min="0.1" max="2" step="0.1" value="1"
+                                           class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                    <span id="logoScaleValue" class="text-sm text-gray-500">100%</span>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Opacity</label>
+                                    <input type="range" id="logoOpacity" min="0.1" max="1" step="0.1" value="0.8"
+                                           class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                    <span id="logoOpacityValue" class="text-sm text-gray-500">80%</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Rotation</label>
+                                <input type="range" id="logoRotation" min="-180" max="180" value="0"
+                                       class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                <span id="logoRotationValue" class="text-sm text-gray-500">0°</span>
+                            </div>
+
+                            <label class="flex items-center">
+                                <input type="checkbox" id="tiledLogo" class="mr-2">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Tiled Pattern</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Output Settings -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4 flex items-center">
+                            <i class="fas fa-cog text-primary-500 mr-2"></i>
+                            Output Settings
+                        </h3>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Format</label>
+                            <select id="outputFormat" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white">
+                                <option value="PNG">PNG (with transparency)</option>
+                                <option value="JPEG">JPEG (smaller size)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="space-y-3">
+                        <button id="downloadBtn" disabled
+                                class="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fas fa-download mr-2"></i>
+                            Download Watermarked Image
+                        </button>
+
+                        <button id="resetBtn" class="w-full btn-secondary">
+                            <i class="fas fa-undo mr-2"></i>
+                            Reset All Settings
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Preview -->
+                <div class="lg:col-span-2">
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4 flex items-center">
+                            <i class="fas fa-eye text-primary-500 mr-2"></i>
+                            Live Preview
+                            <span id="previewStatus" class="ml-auto text-sm text-gray-500"></span>
+                        </h3>
+
+                        <!-- Preview Container -->
+                        <div id="previewContainer" class="relative border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg overflow-hidden bg-gray-50 dark:bg-gray-800 min-h-[500px] max-h-[700px]">
+                            <!-- Empty State -->
+                            <div id="emptyState" class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <i class="fas fa-image text-6xl text-gray-300 mb-4"></i>
+                                    <p class="text-gray-500 dark:text-gray-400">Upload an image to see preview</p>
+                                </div>
+                            </div>
+
+                            <!-- Image Preview -->
+                            <img id="previewImage" class="max-w-full max-h-full object-contain mx-auto hidden" style="user-select: none; pointer-events: none;">
+
+                            <!-- Draggable Watermark Overlay -->
+                            <div id="watermarkOverlay" class="absolute inset-0 hidden" style="z-index: 20;">
+                                <div id="watermarkPreview" class="absolute cursor-move select-none" style="z-index: 25; min-width: 20px; min-height: 20px;">
+                                    <div id="watermarkContent" class="pointer-events-none relative">
+                                        <!-- Watermark content will be inserted here -->
+                                    </div>
+                                    <!-- Drag indicator -->
+                                    <div class="absolute inset-0 border-2 border-dashed border-primary-400 opacity-0 hover:opacity-100 transition-opacity duration-200"></div>
+                                </div>
+                            </div>
+
+                            <!-- Position Guidelines -->
+                            <div id="guidelines" class="absolute inset-0 pointer-events-none hidden" style="z-index: 15;">
+                                <div class="absolute top-1/2 left-0 right-0 border-t border-primary-300 opacity-50"></div>
+                                <div class="absolute left-1/2 top-0 bottom-0 border-l border-primary-300 opacity-50"></div>
+                            </div>
+                        </div>
+
+                        <!-- Position Info and Controls -->
+                        <div class="mt-4 flex items-center justify-between text-sm text-gray-500">
+                            <div class="flex items-center space-x-4">
+                                <div>
+                                    <span class="font-medium">Position:</span>
+                                    <span id="positionInfo">Drag watermark to position</span>
+                                </div>
+                                <div>
+                                    <span class="font-medium">Size:</span>
+                                    <span id="sizeInfo">-</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button id="centerWatermark" class="px-3 py-1 text-primary-500 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900 rounded transition-colors">
+                                    <i class="fas fa-crosshairs mr-1"></i>Center
+                                </button>
+                                <button id="resetPosition" class="px-3 py-1 text-gray-500 hover:text-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
+                                    <i class="fas fa-undo mr-1"></i>Reset
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Instructions -->
+                        <div class="mt-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                            <p class="text-sm text-blue-700 dark:text-blue-300">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Drag the watermark anywhere on the image. Use arrow keys for fine positioning.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-2xl text-center max-w-sm mx-4">
+                <div class="animate-spin w-12 h-12 border-4 border-primary-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Processing Watermark</h3>
+                <p class="text-gray-600 dark:text-gray-400">Please wait while we apply your watermark...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced SEO Content Section -->
+    <section class="py-16 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <!-- Breadcrumb Navigation -->
+            <nav class="mb-8" aria-label="Breadcrumb">
+                <ol class="flex flex-wrap items-center text-sm text-gray-600 dark:text-gray-400">
+                    <li class="inline-flex items-center">
+                        <a href="https://www.convertshub.com/" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Home</a>
+                        <i class="fas fa-chevron-right mx-2 text-xs"></i>
+                    </li>
+                    <li class="inline-flex items-center">
+                        <a href="https://www.convertshub.com/tools" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Tools</a>
+                        <i class="fas fa-chevron-right mx-2 text-xs"></i>
+                    </li>
+                    <li class="inline-flex items-center text-primary-600 dark:text-primary-400" aria-current="page">
+                        <span>Image Watermark Tool</span>
+                    </li>
+                </ol>
+            </nav>
+
+            <!-- Main Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
+                <!-- Main Content Area -->
+                <div class="lg:col-span-3">
+                    <!-- Article Header -->
+                    <article class="prose prose-lg dark:prose-invert max-w-none">
+                        <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-6">Complete Guide to Image Watermarking: Protect Your Visual Content Online</h1>
+
+                        <div class="flex flex-wrap items-center gap-4 mb-8 text-sm text-gray-600 dark:text-gray-400">
+                            <div class="flex items-center">
+                                <i class="fas fa-calendar-alt mr-2 text-primary-500"></i>
+                                <span>Last Updated: {% now "F j, Y" %}</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock mr-2 text-primary-500"></i>
+                                <span>15 min read</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-eye mr-2 text-primary-500"></i>
+                                <span>Expert Guide</span>
+                            </div>
+                        </div>
+
+                        <!-- Introduction -->
+                        <div class="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-6 mb-8">
+                            <p class="text-lg text-blue-800 dark:text-blue-200 mb-0">
+                                <strong>Quick Summary:</strong> Our free online watermark tool helps photographers, designers, and content creators protect their images with professional text and logo watermarks. No registration required - start securing your visual content in seconds.
+                            </p>
+                        </div>
+
+                        <!-- Table of Contents -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 mb-8">
+                            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Table of Contents</h2>
+                            <ol class="list-decimal list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                                <li><a href="#why-watermark" class="text-primary-600 dark:text-primary-400 hover:underline">Why Image Watermarking is Essential</a></li>
+                                <li><a href="#types-watermarks" class="text-primary-600 dark:text-primary-400 hover:underline">Types of Watermarks and Their Uses</a></li>
+                                <li><a href="#best-practices" class="text-primary-600 dark:text-primary-400 hover:underline">Best Practices for Effective Watermarking</a></li>
+                                <li><a href="#tool-features" class="text-primary-600 dark:text-primary-400 hover:underline">Advanced Features of Our Watermark Tool</a></li>
+                                <li><a href="#step-by-step" class="text-primary-600 dark:text-primary-400 hover:underline">Step-by-Step Watermarking Guide</a></li>
+                                <li><a href="#faq" class="text-primary-600 dark:text-primary-400 hover:underline">Frequently Asked Questions</a></li>
+                            </ol>
+                        </div>
+
+                        <!-- Section 1: Why Watermark -->
+                        <section id="why-watermark" class="mb-12">
+                            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">1. Why Image Watermarking is Essential for Content Protection</h2>
+
+                            <p class="text-gray-700 dark:text-gray-300 mb-6">
+                                In today's digital landscape, protecting your visual content has never been more critical. Image watermarking serves as both a deterrent against unauthorized use and a powerful branding tool. According to recent studies, watermarked images are <strong>67% less likely</strong> to be stolen or used without permission.
+                            </p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-6">
+                                    <h3 class="text-xl font-semibold text-green-800 dark:text-green-200 mb-3">Benefits of Watermarking</h3>
+                                    <ul class="space-y-2 text-green-700 dark:text-green-300">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-shield-alt mt-1 mr-3 text-green-500"></i>
+                                            <span>Protects against copyright infringement</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-bullhorn mt-1 mr-3 text-green-500"></i>
+                                            <span>Enhances brand recognition and visibility</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-chart-line mt-1 mr-3 text-green-500"></i>
+                                            <span>Increases website traffic through image attribution</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-award mt-1 mr-3 text-green-500"></i>
+                                            <span>Adds professional credibility to your work</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-6">
+                                    <h3 class="text-xl font-semibold text-purple-800 dark:text-purple-200 mb-3">Who Needs Watermarking?</h3>
+                                    <ul class="space-y-2 text-purple-700 dark:text-purple-300">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-camera mt-1 mr-3 text-purple-500"></i>
+                                            <span>Professional Photographers</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-paint-brush mt-1 mr-3 text-purple-500"></i>
+                                            <span>Graphic Designers & Artists</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-shopping-bag mt-1 mr-3 text-purple-500"></i>
+                                            <span>E-commerce Product Images</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-newspaper mt-1 mr-3 text-purple-500"></i>
+                                            <span>Content Creators & Bloggers</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <p class="text-gray-700 dark:text-gray-300">
+                                While watermarking provides protection, it's important to balance visibility with aesthetics. Our <a href="https://www.convertshub.com/watermark" class="text-primary-600 dark:text-primary-400 hover:underline">watermark tool</a> offers precise control over opacity and positioning to maintain image quality while ensuring protection.
+                            </p>
+                        </section>
+
+                        <!-- Section 2: Types of Watermarks -->
+                        <section id="types-watermarks" class="mb-12">
+                            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">2. Types of Watermarks and Their Strategic Uses</h2>
+
+                            <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 mb-8">
+                                <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Text Watermarks</h3>
+                                <p class="text-gray-700 dark:text-gray-300 mb-4">
+                                    Text watermarks are ideal for adding copyright information, website URLs, or brand names directly onto images. They're particularly effective for:
+                                </p>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 mb-4">
+                                    <li>Photography portfolios and stock images</li>
+                                    <li>Social media content sharing</li>
+                                    <li>Digital art and illustrations</li>
+                                    <li>Blog post featured images</li>
+                                </ul>
+                                <p class="text-gray-700 dark:text-gray-300">
+                                    <strong>Pro Tip:</strong> Use our <a href="https://www.convertshub.com/compress" class="text-primary-600 dark:text-primary-400 hover:underline">image compressor</a> before watermarking to reduce file size while maintaining quality.
+                                </p>
+                            </div>
+
+                            <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 mb-8">
+                                <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Logo Watermarks</h3>
+                                <p class="text-gray-700 dark:text-gray-300 mb-4">
+                                    Logo watermarks provide instant brand recognition and are perfect for corporate images, product photos, and professional presentations. Key advantages include:
+                                </p>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 mb-4">
+                                    <li>Strong brand association and recall</li>
+                                    <li>Professional appearance for business materials</li>
+                                    <li>Difficult to remove without damaging the image</li>
+                                    <li>Works well with transparent PNG logos</li>
+                                </ul>
+                                <p class="text-gray-700 dark:text-gray-300">
+                                    <strong>Expert Advice:</strong> Convert your logo to the right format using our <a href="https://www.convertshub.com/convert" class="text-primary-600 dark:text-primary-400 hover:underline">image converter</a> for optimal results.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-orange-50 dark:bg-orange-900/20 rounded-lg p-6">
+                                    <h4 class="text-lg font-semibold text-orange-800 dark:text-orange-200 mb-3">Tiled Watermarks</h4>
+                                    <p class="text-orange-700 dark:text-orange-300 text-sm">
+                                        Perfect for protecting sensitive documents and premium content. Creates a repeating pattern that's challenging to remove completely.
+                                    </p>
+                                </div>
+                                <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6">
+                                    <h4 class="text-lg font-semibold text-blue-800 dark:text-blue-200 mb-3">Subtle Watermarks</h4>
+                                    <p class="text-blue-700 dark:text-blue-300 text-sm">
+                                        Ideal for aesthetic-focused content where visibility is important but shouldn't distract from the main image content.
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section 3: Best Practices -->
+                        <section id="best-practices" class="mb-12">
+                            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">3. Professional Watermarking Best Practices</h2>
+
+                            <div class="space-y-6">
+                                <div class="border-l-4 border-primary-500 pl-6">
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Optimal Placement Strategies</h3>
+                                    <p class="text-gray-700 dark:text-gray-300 mb-3">
+                                        The placement of your watermark can significantly impact both its effectiveness and the overall image aesthetics:
+                                    </p>
+                                    <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                                        <li><strong>Corner Placement:</strong> Least intrusive but easier to crop out</li>
+                                        <li><strong>Center Placement:</strong> Maximum protection but most visible</li>
+                                        <li><strong>Edge Placement:</strong> Balanced approach for social media</li>
+                                        <li><strong>Strategic Placement:</strong> Position over important image elements</li>
+                                    </ul>
+                                </div>
+
+                                <div class="border-l-4 border-green-500 pl-6">
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Opacity and Visibility Balance</h3>
+                                    <p class="text-gray-700 dark:text-gray-300">
+                                        Finding the right opacity level is crucial. We recommend:
+                                    </p>
+                                    <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                                        <li><strong>20-40% opacity:</strong> For subtle branding and aesthetic images</li>
+                                        <li><strong>40-60% opacity:</strong> Standard protection for most use cases</li>
+                                        <li><strong>60-80% opacity:</strong> Maximum protection for premium content</li>
+                                        <li><strong>Text Shadow:</strong> Add contrast for better readability</li>
+                                    </ul>
+                                </div>
+
+                                <div class="border-l-4 border-purple-500 pl-6">
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Size and Scaling Considerations</h3>
+                                    <p class="text-gray-700 dark:text-gray-300">
+                                        Proper sizing ensures your watermark is effective without being overwhelming:
+                                    </p>
+                                    <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                                        <li>Scale watermarks proportionally to image size</li>
+                                        <li>Maintain readability across different display sizes</li>
+                                        <li>Consider using our <a href="https://www.convertshub.com/resize" class="text-primary-600 dark:text-primary-400 hover:underline">image resizer</a> before watermarking</li>
+                                        <li>Test visibility on both mobile and desktop displays</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="bg-yellow-50 dark:bg-yellow-900/20 rounded-xl p-6 mt-8">
+                                <h3 class="text-xl font-semibold text-yellow-800 dark:text-yellow-200 mb-3">Common Mistakes to Avoid</h3>
+                                <ul class="list-disc list-inside space-y-2 text-yellow-700 dark:text-yellow-300">
+                                    <li>Using watermarks that are too small to be effective</li>
+                                    <li>Placing watermarks in easily croppable locations</li>
+                                    <li>Using colors that blend with the background image</li>
+                                    <li>Overcomplicating watermark design</li>
+                                    <li>Forgetting to update watermark information regularly</li>
+                                </ul>
+                            </div>
+                        </section>
+
+                        <!-- Section 4: Tool Features -->
+                        <section id="tool-features" class="mb-12">
+                            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">4. Advanced Features of Our Free Watermark Tool</h2>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-sliders-h text-primary-600 dark:text-primary-400 text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Real-time Preview</h3>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                                        See exactly how your watermark will look before applying it
+                                    </p>
+                                </div>
+
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-mouse-pointer text-green-600 dark:text-green-400 text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Drag & Drop Positioning</h3>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                                        Precisely position your watermark with pixel-perfect accuracy
+                                    </p>
+                                </div>
+
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-palette text-purple-600 dark:text-purple-400 text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Custom Styling</h3>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                                        Full control over colors, fonts, opacity, and effects
+                                    </p>
+                                </div>
+
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-expand-arrows-alt text-blue-600 dark:text-blue-400 text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Multiple Format Support</h3>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                                        Works with PNG, JPG, WEBP, and all major image formats
+                                    </p>
+                                </div>
+
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-orange-100 dark:bg-orange-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-shield-alt text-orange-600 dark:text-orange-400 text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Privacy Focused</h3>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                                        All processing happens in your browser - no server uploads
+                                    </p>
+                                </div>
+
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-bolt text-red-600 dark:text-red-400 text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Instant Processing</h3>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                                        Apply watermarks in seconds with our optimized engine
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-gradient-to-r from-primary-500 to-primary-600 rounded-xl p-8 text-white">
+                                <h3 class="text-2xl font-bold mb-4">Why Choose Our Watermark Tool?</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle mt-1 mr-3 text-white"></i>
+                                        <span>Completely free with no hidden costs</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle mt-1 mr-3 text-white"></i>
+                                        <span>No registration or account required</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle mt-1 mr-3 text-white"></i>
+                                        <span>High-quality output preservation</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle mt-1 mr-3 text-white"></i>
+                                        <span>Regular updates with new features</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section 5: Step-by-Step Guide -->
+                        <section id="step-by-step" class="mb-12">
+                            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">5. Step-by-Step Guide to Perfect Watermarking</h2>
+
+                            <div class="space-y-8">
+                                <div class="flex flex-col md:flex-row gap-6 items-start">
+                                    <div class="flex-shrink-0 w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold text-lg">1</div>
+                                    <div>
+                                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Upload Your Image</h3>
+                                        <p class="text-gray-700 dark:text-gray-300 mb-3">
+                                            Start by uploading your image through our secure drag-and-drop interface. We support all common image formats including JPG, PNG, WEBP, and more. For best results, consider optimizing your image first with our <a href="https://www.convertshub.com/compress" class="text-primary-600 dark:text-primary-400 hover:underline">image compression tool</a>.
+                                        </p>
+                                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 text-sm text-gray-600 dark:text-gray-400">
+                                            <strong>Pro Tip:</strong> Use high-resolution images (at least 1500px on the longest side) for the best watermark quality.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col md:flex-row gap-6 items-start">
+                                    <div class="flex-shrink-0 w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold text-lg">2</div>
+                                    <div>
+                                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Choose Watermark Type</h3>
+                                        <p class="text-gray-700 dark:text-gray-300 mb-3">
+                                            Select between text or logo watermarks based on your needs. Text watermarks are perfect for copyright information, while logo watermarks provide strong brand recognition. Need to convert your logo format? Use our <a href="https://www.convertshub.com/convert" class="text-primary-600 dark:text-primary-400 hover:underline">image format converter</a>.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col md:flex-row gap-6 items-start">
+                                    <div class="flex-shrink-0 w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold text-lg">3</div>
+                                    <div>
+                                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Customize Your Watermark</h3>
+                                        <p class="text-gray-700 dark:text-gray-300 mb-3">
+                                            Use our advanced controls to perfect your watermark:
+                                        </p>
+                                        <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 mb-3">
+                                            <li>Adjust opacity for the perfect balance of visibility and subtlety</li>
+                                            <li>Choose colors that contrast well with your image background</li>
+                                            <li>Set the ideal font size and style for readability</li>
+                                            <li>Add rotation for dynamic positioning</li>
+                                            <li>Enable text shadows for better contrast</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col md:flex-row gap-6 items-start">
+                                    <div class="flex-shrink-0 w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold text-lg">4</div>
+                                    <div>
+                                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Position with Precision</h3>
+                                        <p class="text-gray-700 dark:text-gray-300 mb-3">
+                                            Drag your watermark to the perfect position using our intuitive interface. Use the guidelines for perfect alignment, or employ keyboard shortcuts for pixel-perfect positioning. Consider the strategic placement tips mentioned earlier in this guide.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col md:flex-row gap-6 items-start">
+                                    <div class="flex-shrink-0 w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold text-lg">5</div>
+                                    <div>
+                                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Download & Use</h3>
+                                        <p class="text-gray-700 dark:text-gray-300 mb-3">
+                                            Choose your preferred output format (PNG for transparency, JPG for smaller file sizes) and download your watermarked image. Your processed image is ready for immediate use on websites, social media, or print materials.
+                                        </p>
+                                        <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-4 text-sm text-green-700 dark:text-green-300">
+                                            <strong>Success:</strong> You've successfully protected your image while maintaining professional quality!
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section 6: FAQ -->
+                        <section id="faq" class="mb-12">
+                            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Frequently Asked Questions</h2>
+
+                            <div class="space-y-6">
+                                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Is the watermark tool really free to use?</h3>
+                                    <p class="text-gray-700 dark:text-gray-300">
+                                        Yes, absolutely! Our image watermark tool is completely free with no hidden costs, watermarks on your output, or registration requirements. We believe in providing professional tools accessible to everyone.
+                                    </p>
+                                </div>
+
+                                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">What image formats do you support?</h3>
+                                    <p class="text-gray-700 dark:text-gray-300">
+                                        We support all major image formats including JPG, PNG, WEBP, GIF, and BMP. For output, you can choose between PNG (recommended for transparent watermarks) and JPG (for smaller file sizes). Need to convert between formats? Try our <a href="https://www.convertshub.com/convert" class="text-primary-600 dark:text-primary-400 hover:underline">image converter tool</a>.
+                                    </p>
+                                </div>
+
+                                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">How do I ensure my watermark is effective but not distracting?</h3>
+                                    <p class="text-gray-700 dark:text-gray-300">
+                                        We recommend starting with 40-60% opacity and positioning in a corner or edge. Use contrasting colors and consider adding a subtle text shadow. Test different placements and opacities using our real-time preview feature to find the perfect balance for your specific image.
+                                    </p>
+                                </div>
+
+                                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Can I use this tool for commercial purposes?</h3>
+                                    <p class="text-gray-700 dark:text-gray-300">
+                                        Yes, you can use our watermark tool for both personal and commercial projects without any restrictions. Many professional photographers, e-commerce stores, and marketing agencies use our tool to protect their visual assets.
+                                    </p>
+                                </div>
+
+                                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">What's the maximum image size I can watermark?</h3>
+                                    <p class="text-gray-700 dark:text-gray-300">
+                                        You can watermark images up to 20MB in size. For larger images, we recommend using our <a href="https://www.convertshub.com/compress" class="text-primary-600 dark:text-primary-400 hover:underline">image compressor</a> first to reduce file size while maintaining quality.
+                                    </p>
+                                </div>
+
+                                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Do you store my images on your servers?</h3>
+                                    <p class="text-gray-700 dark:text-gray-300">
+                                        No, we take your privacy seriously. All image processing happens directly in your browser using advanced web technologies. Your images are never uploaded to our servers, ensuring complete privacy and security.
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Conclusion -->
+                        <div class="bg-gradient-to-r from-gray-900 to-gray-800 rounded-xl p-8 text-white">
+                            <h2 class="text-2xl font-bold mb-4">Start Protecting Your Images Today</h2>
+                            <p class="text-gray-200 mb-6">
+                                Don't let unauthorized use of your images undermine your hard work. Our free watermark tool provides everything you need to protect your visual content while maintaining professional quality. Join thousands of satisfied users who trust our tools for their image processing needs.
+                            </p>
+                            <div class="flex flex-wrap gap-4">
+                                <a href="#main-content" class="bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                                    Try Watermark Tool Now
+                                </a>
+                                <a href="https://www.convertshub.com/tools" class="bg-white hover:bg-gray-100 text-gray-900 px-6 py-3 rounded-lg font-semibold transition-colors">
+                                    Explore More Tools
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <!-- Related Tools -->
+                    <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 mb-8">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Related Tools</h3>
+                        <div class="space-y-3">
+                            <a href="https://www.convertshub.com/compress" class="flex items-center p-3 bg-white dark:bg-gray-700 rounded-lg hover:shadow-md transition-all group">
+                                <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-compress-alt text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">Image Compressor</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Reduce file size without quality loss</p>
+                                </div>
+                            </a>
+
+                            <a href="https://www.convertshub.com/resize" class="flex items-center p-3 bg-white dark:bg-gray-700 rounded-lg hover:shadow-md transition-all group">
+                                <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-expand-arrows-alt text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400">Image Resizer</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Change dimensions precisely</p>
+                                </div>
+                            </a>
+
+                            <a href="https://www.convertshub.com/convert" class="flex items-center p-3 bg-white dark:bg-gray-700 rounded-lg hover:shadow-md transition-all group">
+                                <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-exchange-alt text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400">Format Converter</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Convert between image formats</p>
+                                </div>
+                            </a>
+
+                            <a href="https://www.convertshub.com/remove-background" class="flex items-center p-3 bg-white dark:bg-gray-700 rounded-lg hover:shadow-md transition-all group">
+                                <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-eraser text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400">Background Remover</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Remove image backgrounds instantly</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Popular Articles -->
+                    <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 mb-8">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Popular Guides</h3>
+                        <div class="space-y-4">
+                            <a href="https://www.convertshub.com/blog/image-optimization-guide" class="block group">
+                                <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 mb-1">Image Optimization Guide</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Learn how to optimize images for web and social media</p>
+                            </a>
+
+                            <a href="https://www.convertshub.com/blog/social-media-image-sizes" class="block group">
+                                <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 mb-1">Social Media Image Sizes</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Complete guide to optimal image dimensions</p>
+                            </a>
+
+                            <a href="https://www.convertshub.com/blog/copyright-protection-tips" class="block group">
+                                <h4 class="font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 mb-1">Copyright Protection Tips</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Protect your digital content effectively</p>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Call to Action -->
+                    <div class="bg-primary-50 dark:bg-primary-900/20 rounded-xl p-6 text-center">
+                        <div class="w-16 h-16 bg-primary-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-tools text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Need More Tools?</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 text-sm">
+                            Explore our complete suite of free image processing tools
+                        </p>
+                        <a href="https://www.convertshub.com/tools" class="bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors inline-block">
+                            View All Tools
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .active-tab {
+            background: linear-gradient(135deg, #0ea5e9, #0284c7) !important;
+            color: white !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+
+        #watermarkPreview {
+            background: rgba(14, 165, 233, 0.1);
+            backdrop-filter: blur(2px);
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        #watermarkPreview:hover {
+            background: rgba(14, 165, 233, 0.2);
+            transform: scale(1.02);
+        }
+
+        #watermarkPreview.dragging {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            z-index: 30 !important;
+        }
+
+        .preview-text {
+            font-family: Arial, sans-serif;
+            user-select: none;
+            pointer-events: none;
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+
+        .preview-logo {
+            user-select: none;
+            pointer-events: none;
+            max-width: none;
+            max-height: none;
+        }
+
+        #previewContainer {
+            background-image:
+                    linear-gradient(45deg, #f8f9fa 25%, transparent 25%),
+                    linear-gradient(-45deg, #f8f9fa 25%, transparent 25%),
+                    linear-gradient(45deg, transparent 75%, #f8f9fa 75%),
+                    linear-gradient(-45deg, transparent 75%, #f8f9fa 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        .dark #previewContainer {
+            background-image:
+                    linear-gradient(45deg, #374151 25%, transparent 25%),
+                    linear-gradient(-45deg, #374151 25%, transparent 25%),
+                    linear-gradient(45deg, transparent 75%, #374151 75%),
+                    linear-gradient(-45deg, transparent 75%, #374151 75%);
+        }
+
+        /* Custom scrollbar for preview container */
+        #previewContainer::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        #previewContainer::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+
+        #previewContainer::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        #previewContainer::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    class WatermarkTool {
+        constructor() {
+            // Core properties
+            this.currentImage = null;
+            this.currentLogo = null;
+            this.watermarkType = 'text';
+            this.isProcessing = false;
+            this.isDragging = false;
+            this.dragOffset = { x: 0, y: 0 };
+            this.watermarkPosition = { x: 0.5, y: 0.5 }; // Center by default
+            this.watermarkSize = { width: 0, height: 0 };
+            this.originalImageSize = { width: 0, height: 0 };
+            this.previewImageSize = { width: 0, height: 0 };
+
+            // Initialize components
+            this.initializeElements();
+            this.bindEvents();
+        }
+
+        initializeElements() {
+            // Main elements
+            this.dropzone = document.getElementById('dropzone');
+            this.imageInput = document.getElementById('imageInput');
+            this.logoInput = document.getElementById('logoInput');
+            this.previewContainer = document.getElementById('previewContainer');
+            this.previewImage = document.getElementById('previewImage');
+            this.watermarkOverlay = document.getElementById('watermarkOverlay');
+            this.watermarkPreview = document.getElementById('watermarkPreview');
+            this.watermarkContent = document.getElementById('watermarkContent');
+            this.emptyState = document.getElementById('emptyState');
+            this.guidelines = document.getElementById('guidelines');
+            this.loadingOverlay = document.getElementById('loadingOverlay');
+
+            // Control elements
+            this.textWatermarkBtn = document.getElementById('textWatermarkBtn');
+            this.logoWatermarkBtn = document.getElementById('logoWatermarkBtn');
+            this.textControls = document.getElementById('textControls');
+            this.logoControls = document.getElementById('logoControls');
+
+            // Text controls
+            this.watermarkText = document.getElementById('watermarkText');
+            this.fontSize = document.getElementById('fontSize');
+            this.fontSizeValue = document.getElementById('fontSizeValue');
+            this.textOpacity = document.getElementById('textOpacity');
+            this.textOpacityValue = document.getElementById('textOpacityValue');
+            this.textColor = document.getElementById('textColor');
+            this.textColorHex = document.getElementById('textColorHex');
+            this.textRotation = document.getElementById('textRotation');
+            this.textRotationValue = document.getElementById('textRotationValue');
+            this.fontWeight = document.getElementById('fontWeight');
+            this.fontStyle = document.getElementById('fontStyle');
+            this.hasShadow = document.getElementById('hasShadow');
+            this.tiledText = document.getElementById('tiledText');
+
+            // Logo controls
+            this.logoScale = document.getElementById('logoScale');
+            this.logoScaleValue = document.getElementById('logoScaleValue');
+            this.logoOpacity = document.getElementById('logoOpacity');
+            this.logoOpacityValue = document.getElementById('logoOpacityValue');
+            this.logoRotation = document.getElementById('logoRotation');
+            this.logoRotationValue = document.getElementById('logoRotationValue');
+            this.tiledLogo = document.getElementById('tiledLogo');
+
+            // Output controls
+            this.outputFormat = document.getElementById('outputFormat');
+            this.downloadBtn = document.getElementById('downloadBtn');
+            this.resetBtn = document.getElementById('resetBtn');
+            this.centerWatermark = document.getElementById('centerWatermark');
+            this.resetPosition = document.getElementById('resetPosition');
+            this.positionInfo = document.getElementById('positionInfo');
+            this.sizeInfo = document.getElementById('sizeInfo');
+            this.previewStatus = document.getElementById('previewStatus');
+        }
+
+        bindEvents() {
+            // File upload events
+            this.dropzone.addEventListener('click', () => this.imageInput.click());
+            this.dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                this.dropzone.classList.add('dragover');
+            });
+            this.dropzone.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                this.dropzone.classList.remove('dragover');
+            });
+            this.dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                this.dropzone.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    this.processImageFile(files[0]);
+                }
+            });
+            this.imageInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    this.processImageFile(file);
+                }
+            });
+            this.logoInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    this.processLogoFile(file);
+                }
+            });
+
+            // Watermark type toggle
+            this.textWatermarkBtn.addEventListener('click', () => this.setWatermarkType('text'));
+            this.logoWatermarkBtn.addEventListener('click', () => this.setWatermarkType('logo'));
+
+            // Text control events
+            this.watermarkText.addEventListener('input', () => this.updateWatermarkContent());
+            this.fontSize.addEventListener('input', () => {
+                this.fontSizeValue.textContent = `${this.fontSize.value}px`;
+                this.updateWatermarkContent();
+            });
+            this.textOpacity.addEventListener('input', () => {
+                this.textOpacityValue.textContent = `${Math.round(this.textOpacity.value * 100)}%`;
+                this.updateWatermarkContent();
+            });
+            this.textColor.addEventListener('input', () => {
+                this.textColorHex.value = this.textColor.value;
+                this.updateWatermarkContent();
+            });
+            this.textColorHex.addEventListener('input', () => {
+                // Validate hex color
+                const hexPattern = /^#[0-9A-Fa-f]{6}$/;
+                if (hexPattern.test(this.textColorHex.value)) {
+                    this.textColor.value = this.textColorHex.value;
+                    this.updateWatermarkContent();
+                }
+            });
+            this.textRotation.addEventListener('input', () => {
+                this.textRotationValue.textContent = `${this.textRotation.value}°`;
+                this.updateWatermarkContent();
+            });
+            this.fontWeight.addEventListener('change', () => this.updateWatermarkContent());
+            this.fontStyle.addEventListener('change', () => this.updateWatermarkContent());
+            this.hasShadow.addEventListener('change', () => this.updateWatermarkContent());
+            this.tiledText.addEventListener('change', () => {
+                if (this.tiledText.checked) {
+                    this.watermarkOverlay.classList.add('hidden');
+                } else {
+                    this.watermarkOverlay.classList.remove('hidden');
+                }
+                this.updateWatermarkContent();
+            });
+
+            // Logo control events
+            this.logoScale.addEventListener('input', () => {
+                this.logoScaleValue.textContent = `${Math.round(this.logoScale.value * 100)}%`;
+                this.updateWatermarkContent();
+            });
+            this.logoOpacity.addEventListener('input', () => {
+                this.logoOpacityValue.textContent = `${Math.round(this.logoOpacity.value * 100)}%`;
+                this.updateWatermarkContent();
+            });
+            this.logoRotation.addEventListener('input', () => {
+                this.logoRotationValue.textContent = `${this.logoRotation.value}°`;
+                this.updateWatermarkContent();
+            });
+            this.tiledLogo.addEventListener('change', () => {
+                if (this.tiledLogo.checked) {
+                    this.watermarkOverlay.classList.add('hidden');
+                } else {
+                    this.watermarkOverlay.classList.remove('hidden');
+                }
+                this.updateWatermarkContent();
+            });
+
+            // Output and action events
+            this.outputFormat.addEventListener('change', () => this.updateWatermarkContent());
+            this.downloadBtn.addEventListener('click', () => this.downloadWatermarkedImage());
+            this.resetBtn.addEventListener('click', () => this.resetSettings());
+            this.centerWatermark.addEventListener('click', () => {
+                this.watermarkPosition = { x: 0.5, y: 0.5 };
+                this.updateWatermarkPosition();
+            });
+            this.resetPosition.addEventListener('click', () => {
+                this.watermarkPosition = { x: 0.5, y: 0.5 };
+                this.updateWatermarkPosition();
+            });
+
+            // Drag and drop for watermark positioning
+            this.watermarkPreview.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                this.startDrag(e.clientX, e.clientY);
+            });
+            document.addEventListener('mousemove', (e) => {
+                if (this.isDragging) {
+                    e.preventDefault();
+                    this.updateDragPosition(e.clientX, e.clientY);
+                }
+            });
+            document.addEventListener('mouseup', () => {
+                if (this.isDragging) {
+                    this.stopDrag();
+                }
+            });
+
+            // Touch events for mobile
+            this.watermarkPreview.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                this.startDrag(touch.clientX, touch.clientY);
+            });
+            document.addEventListener('touchmove', (e) => {
+                if (this.isDragging) {
+                    e.preventDefault();
+                    const touch = e.touches[0];
+                    this.updateDragPosition(touch.clientX, touch.clientY);
+                }
+            });
+            document.addEventListener('touchend', () => {
+                if (this.isDragging) {
+                    this.stopDrag();
+                }
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => this.handleKeyboard(e));
+
+            // Window resize
+            window.addEventListener('resize', () => {
+                if (this.currentImage) {
+                    this.setupPreview();
+                    this.updateWatermarkContent();
+                    this.updateWatermarkPosition();
+                }
+            });
+        }
+
+        processImageFile(file) {
+            // Validate file
+            if (!file.type.startsWith('image/')) {
+                this.showError('Please select a valid image file');
+                return;
+            }
+
+            if (file.size > 20 * 1024 * 1024) {
+                this.showError('File size must be less than 20MB');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    this.currentImage = img;
+                    this.originalImageSize = { width: img.width, height: img.height };
+                    this.setupPreview();
+                    this.updateWatermarkContent();
+                    this.downloadBtn.disabled = false;
+                    this.previewStatus.textContent = `${img.width} × ${img.height}px`;
+
+                    // Show watermark overlay if not using tiled mode
+                    if ((this.watermarkType === 'text' && !this.tiledText.checked) ||
+                        (this.watermarkType === 'logo' && !this.tiledLogo.checked)) {
+                        this.watermarkOverlay.classList.remove('hidden');
+                    }
+                };
+                img.onerror = () => {
+                    this.showError('Error loading image');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        processLogoFile(file) {
+            // Validate file
+            if (!file.type.startsWith('image/')) {
+                this.showError('Please select a valid image file for logo');
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                this.showError('Logo file size must be less than 10MB');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    this.currentLogo = img;
+                    this.updateWatermarkContent();
+                };
+                img.onerror = () => {
+                    this.showError('Error loading logo');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        setupPreview() {
+            if (!this.currentImage) return;
+
+            // Hide empty state
+            this.emptyState.classList.add('hidden');
+
+            // Show preview image
+            this.previewImage.classList.remove('hidden');
+
+            // Calculate display dimensions
+            const containerWidth = this.previewContainer.clientWidth;
+            const containerHeight = this.previewContainer.clientHeight;
+            const imageAspect = this.currentImage.width / this.currentImage.height;
+            const containerAspect = containerWidth / containerHeight;
+
+            let displayWidth, displayHeight;
+
+            if (imageAspect > containerAspect) {
+                // Image is wider than container
+                displayWidth = containerWidth;
+                displayHeight = displayWidth / imageAspect;
+            } else {
+                // Image is taller than container
+                displayHeight = containerHeight;
+                displayWidth = displayHeight * imageAspect;
+            }
+
+            // Set image dimensions
+            this.previewImage.width = displayWidth;
+            this.previewImage.height = displayHeight;
+            this.previewImage.src = this.currentImage.src;
+
+            // Store preview image dimensions for positioning calculations
+            this.previewImageSize = { width: displayWidth, height: displayHeight };
+
+            // Center the image in container
+            this.previewImage.style.position = 'absolute';
+            this.previewImage.style.top = '50%';
+            this.previewImage.style.left = '50%';
+            this.previewImage.style.transform = 'translate(-50%, -50%)';
+
+            // Adjust watermark overlay to match image dimensions
+            this.watermarkOverlay.style.top = '50%';
+            this.watermarkOverlay.style.left = '50%';
+            this.watermarkOverlay.style.width = `${displayWidth}px`;
+            this.watermarkOverlay.style.height = `${displayHeight}px`;
+            this.watermarkOverlay.style.transform = 'translate(-50%, -50%)';
+
+            // Center watermark position by default
+            this.watermarkPosition = { x: 0.5, y: 0.5 };
+        }
+
+        updateWatermarkContent() {
+            if (!this.currentImage) return;
+
+            this.watermarkContent.innerHTML = '';
+
+            if (this.watermarkType === 'text') {
+                this.updateTextWatermark();
+            } else if (this.watermarkType === 'logo' && this.currentLogo) {
+                this.updateLogoWatermark();
+            }
+
+            this.updateWatermarkPosition();
+        }
+
+        updateTextWatermark() {
+            const text = this.watermarkText.value || 'Watermark';
+            const fontSize = parseInt(this.fontSize.value);
+            const opacity = parseFloat(this.textOpacity.value);
+            const color = this.textColor.value;
+            const rotation = parseInt(this.textRotation.value);
+            const fontWeight = this.fontWeight.value;
+            const fontStyle = this.fontStyle.value;
+            const hasShadow = this.hasShadow.checked;
+
+            // Create text element
+            const textElement = document.createElement('div');
+            textElement.className = 'preview-text';
+            textElement.textContent = text;
+
+            // Apply text styles
+            textElement.style.fontSize = `${fontSize}px`;
+            textElement.style.color = color;
+            textElement.style.opacity = opacity;
+            textElement.style.fontWeight = fontWeight;
+            textElement.style.fontStyle = fontStyle;
+            textElement.style.transform = `rotate(${rotation}deg)`;
+            textElement.style.transformOrigin = 'center center';
+            textElement.style.padding = '5px';
+
+            // Add shadow if enabled
+            if (hasShadow) {
+                textElement.style.textShadow = '2px 2px 3px rgba(0, 0, 0, 0.7)';
+            } else {
+                textElement.style.textShadow = 'none';
+            }
+
+            this.watermarkContent.appendChild(textElement);
+
+            // Update size info
+            setTimeout(() => {
+                this.watermarkSize = {
+                    width: textElement.offsetWidth,
+                    height: textElement.offsetHeight
+                };
+                this.sizeInfo.textContent = `${textElement.offsetWidth}×${textElement.offsetHeight}px`;
+            }, 0);
+        }
+
+        updateLogoWatermark() {
+            if (!this.currentLogo) return;
+
+            const scale = parseFloat(this.logoScale.value);
+            const opacity = parseFloat(this.logoOpacity.value);
+            const rotation = parseInt(this.logoRotation.value);
+
+            // Create logo element
+            const logoElement = document.createElement('img');
+            logoElement.className = 'preview-logo';
+            logoElement.src = this.currentLogo.src;
+
+            // Calculate scaled dimensions based on original logo size
+            // Use a scaling factor to make the logo appropriately sized for the preview
+            const scaleFactor = Math.min(
+                this.previewImageSize.width / this.originalImageSize.width,
+                this.previewImageSize.height / this.originalImageSize.height
+            );
+
+            const scaledWidth = this.currentLogo.width * scale * scaleFactor;
+            const scaledHeight = this.currentLogo.height * scale * scaleFactor;
+
+            // Apply logo styles
+            logoElement.style.width = `${scaledWidth}px`;
+            logoElement.style.height = `${scaledHeight}px`;
+            logoElement.style.opacity = opacity;
+            logoElement.style.transform = `rotate(${rotation}deg)`;
+            logoElement.style.transformOrigin = 'center center';
+
+            this.watermarkContent.appendChild(logoElement);
+
+            // Update size info
+            setTimeout(() => {
+                this.watermarkSize = {
+                    width: logoElement.offsetWidth,
+                    height: logoElement.offsetHeight
+                };
+                this.sizeInfo.textContent = `${Math.round(scaledWidth)}×${Math.round(scaledHeight)}px`;
+            }, 0);
+        }
+
+        updateWatermarkPosition() {
+            if (!this.currentImage || !this.watermarkOverlay.offsetWidth) return;
+
+            // Calculate position in pixels
+            const x = (this.watermarkPosition.x * this.watermarkOverlay.offsetWidth) - (this.watermarkSize.width / 2);
+            const y = (this.watermarkPosition.y * this.watermarkOverlay.offsetHeight) - (this.watermarkSize.height / 2);
+
+            // Apply position
+            this.watermarkPreview.style.left = `${Math.max(0, Math.min(x, this.watermarkOverlay.offsetWidth - this.watermarkSize.width))}px`;
+            this.watermarkPreview.style.top = `${Math.max(0, Math.min(y, this.watermarkOverlay.offsetHeight - this.watermarkSize.height))}px`;
+
+            // Update position info
+            this.positionInfo.textContent = `${Math.round(this.watermarkPosition.x * 100)}%, ${Math.round(this.watermarkPosition.y * 100)}%`;
+        }
+
+        startDrag(clientX, clientY) {
+            this.isDragging = true;
+            this.watermarkPreview.classList.add('dragging');
+            this.guidelines.classList.remove('hidden');
+
+            const rect = this.watermarkPreview.getBoundingClientRect();
+            this.dragOffset = {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        updateDragPosition(clientX, clientY) {
+            if (!this.isDragging || !this.watermarkOverlay.offsetWidth) return;
+
+            const overlayRect = this.watermarkOverlay.getBoundingClientRect();
+
+            // Calculate new position in pixels
+            const left = clientX - overlayRect.left - this.dragOffset.x;
+            const top = clientY - overlayRect.top - this.dragOffset.y;
+
+            // Convert to relative position (0-1)
+            this.watermarkPosition.x = (left + (this.watermarkSize.width / 2)) / overlayRect.width;
+            this.watermarkPosition.y = (top + (this.watermarkSize.height / 2)) / overlayRect.height;
+
+            // Clamp values
+            this.watermarkPosition.x = Math.max(0, Math.min(1, this.watermarkPosition.x));
+            this.watermarkPosition.y = Math.max(0, Math.min(1, this.watermarkPosition.y));
+
+            this.updateWatermarkPosition();
+        }
+
+        stopDrag() {
+            this.isDragging = false;
+            this.watermarkPreview.classList.remove('dragging');
+            this.guidelines.classList.add('hidden');
+        }
+
+        handleKeyboard(e) {
+            if (!this.currentImage || e.target.tagName.toLowerCase() === 'input' || e.target.tagName.toLowerCase() === 'textarea') {
+                return;
+            }
+
+            // Move with arrow keys
+            const step = e.shiftKey ? 0.01 : 0.005;
+            let moved = false;
+
+            switch (e.key) {
+                case 'ArrowLeft':
+                    this.watermarkPosition.x = Math.max(0, this.watermarkPosition.x - step);
+                    moved = true;
+                    break;
+                case 'ArrowRight':
+                    this.watermarkPosition.x = Math.min(1, this.watermarkPosition.x + step);
+                    moved = true;
+                    break;
+                case 'ArrowUp':
+                    this.watermarkPosition.y = Math.max(0, this.watermarkPosition.y - step);
+                    moved = true;
+                    break;
+                case 'ArrowDown':
+                    this.watermarkPosition.y = Math.min(1, this.watermarkPosition.y + step);
+                    moved = true;
+                    break;
+                case 'c':
+                    if (e.ctrlKey || e.metaKey) {
+                        this.watermarkPosition = { x: 0.5, y: 0.5 };
+                        moved = true;
+                    }
+                    break;
+            }
+
+            if (moved) {
+                e.preventDefault();
+                this.updateWatermarkPosition();
+            }
+        }
+
+        setWatermarkType(type) {
+            this.watermarkType = type;
+
+            if (type === 'text') {
+                this.textWatermarkBtn.classList.add('active-tab');
+                this.textWatermarkBtn.classList.remove('btn-secondary');
+                this.logoWatermarkBtn.classList.remove('active-tab');
+                this.logoWatermarkBtn.classList.add('btn-secondary');
+                this.textControls.classList.remove('hidden');
+                this.logoControls.classList.add('hidden');
+            } else {
+                this.logoWatermarkBtn.classList.add('active-tab');
+                this.logoWatermarkBtn.classList.remove('btn-secondary');
+                this.textWatermarkBtn.classList.remove('active-tab');
+                this.textWatermarkBtn.classList.add('btn-secondary');
+                this.logoControls.classList.remove('hidden');
+                this.textControls.classList.add('hidden');
+            }
+
+            if (this.currentImage) {
+                this.updateWatermarkContent();
+
+                // Show/hide watermark overlay based on tiled setting
+                if ((type === 'text' && !this.tiledText.checked) ||
+                    (type === 'logo' && !this.tiledLogo.checked)) {
+                    this.watermarkOverlay.classList.remove('hidden');
+                } else {
+                    this.watermarkOverlay.classList.add('hidden');
+                }
+            }
+        }
+
+        resetSettings() {
+            // Reset text settings
+            this.watermarkText.value = 'Watermark';
+            this.fontSize.value = 36;
+            this.fontSizeValue.textContent = '36px';
+            this.textOpacity.value = 0.8;
+            this.textOpacityValue.textContent = '80%';
+            this.textColor.value = '#ffffff';
+            this.textColorHex.value = '#ffffff';
+            this.textRotation.value = 0;
+            this.textRotationValue.textContent = '0°';
+            this.fontWeight.value = 'normal';
+            this.fontStyle.value = 'normal';
+            this.hasShadow.checked = true;
+            this.tiledText.checked = false;
+
+            // Reset logo settings
+            this.logoScale.value = 1;
+            this.logoScaleValue.textContent = '100%';
+            this.logoOpacity.value = 0.8;
+            this.logoOpacityValue.textContent = '80%';
+            this.logoRotation.value = 0;
+            this.logoRotationValue.textContent = '0°';
+            this.tiledLogo.checked = false;
+
+            // Reset position and show overlay
+            this.watermarkPosition = { x: 0.5, y: 0.5 };
+            this.watermarkOverlay.classList.remove('hidden');
+
+            // Reset to text watermark
+            this.setWatermarkType('text');
+        }
+
+        async downloadWatermarkedImage() {
+            if (!this.currentImage || this.isProcessing) return;
+
+            this.isProcessing = true;
+            this.loadingOverlay.classList.remove('hidden');
+
+            try {
+                const formData = new FormData();
+
+                // Convert current image to blob
+                const imageBlob = await this.getImageBlob(this.currentImage);
+                formData.append('image', imageBlob, 'image.png');
+
+                // Add watermark parameters
+                formData.append('type', this.watermarkType);
+                formData.append('opacity', this.watermarkType === 'text' ? this.textOpacity.value : this.logoOpacity.value);
+                formData.append('output_format', this.outputFormat.value);
+
+                if (this.watermarkType === 'text') {
+                    const isTiled = this.tiledText.checked;
+                    formData.append('text', this.watermarkText.value);
+                    formData.append('font_size', this.fontSize.value);
+                    formData.append('text_color', this.textColor.value);
+                    formData.append('font_weight', this.fontWeight.value);
+                    formData.append('font_style', this.fontStyle.value);
+                    formData.append('has_shadow', this.hasShadow.checked);
+                    formData.append('rotation', this.textRotation.value);
+                    formData.append('tiled', isTiled);
+
+                    if (!isTiled) {
+                        formData.append('position_x', this.watermarkPosition.x);
+                        formData.append('position_y', this.watermarkPosition.y);
+                    }
+                } else if (this.watermarkType === 'logo' && this.currentLogo) {
+                    const isTiled = this.tiledLogo.checked;
+                    const logoBlob = await this.getImageBlob(this.currentLogo);
+                    formData.append('logo', logoBlob, 'logo.png');
+                    formData.append('logo_scale', this.logoScale.value);
+                    formData.append('logo_rotation', this.logoRotation.value);
+                    formData.append('tiled', isTiled);
+
+                    if (!isTiled) {
+                        formData.append('position_x', this.watermarkPosition.x);
+                        formData.append('position_y', this.watermarkPosition.y);
+                    }
+                }
+
+                const response = await fetch('/watermark/', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Failed to process watermark');
+                }
+
+                const blob = await response.blob();
+                const url = URL.createObjectURL(blob);
+
+                // Create download link
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `watermarked_image.${this.outputFormat.value.toLowerCase()}`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                this.showSuccess('Watermark successfully applied!');
+
+            } catch (error) {
+                this.showError(error.message || 'Error applying watermark');
+                console.error('Watermark error:', error);
+            } finally {
+                this.isProcessing = false;
+                this.loadingOverlay.classList.add('hidden');
+            }
+        }
+
+        async getImageBlob(image) {
+            // Create canvas for image conversion
+            const canvas = document.createElement('canvas');
+            canvas.width = image.width;
+            canvas.height = image.height;
+
+            // Draw image to canvas
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(image, 0, 0);
+
+            // Get blob from canvas
+            return new Promise((resolve) => {
+                canvas.toBlob(resolve, 'image/png');
+            });
+        }
+
+        showError(message) {
+            // Create error toast
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-slide-down max-w-md';
+            toast.innerHTML = `
+            <div class="flex items-center">
+                <i class="fas fa-exclamation-circle mr-2"></i>
+                <span>${message}</span>
+                <button class="ml-3 text-white hover:text-red-200" onclick="this.parentElement.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        `;
+            document.body.appendChild(toast);
+
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (document.body.contains(toast)) {
+                    toast.remove();
+                }
+            }, 5000);
+        }
+
+        showSuccess(message) {
+            // Create success toast
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-slide-down max-w-md';
+            toast.innerHTML = `
+            <div class="flex items-center">
+                <i class="fas fa-check-circle mr-2"></i>
+                <span>${message}</span>
+                <button class="ml-3 text-white hover:text-green-200" onclick="this.parentElement.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        `;
+            document.body.appendChild(toast);
+
+            // Auto-remove after 3 seconds
+            setTimeout(() => {
+                if (document.body.contains(toast)) {
+                    toast.remove();
+                }
+            }, 3000);
+        }
+    }
+
+    // Initialize tool when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+        new WatermarkTool();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,1097 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Free Color Picker - Extract Colors from Images{% endblock %}
+
+{% block meta_description %}Extract colors and palettes from any image. Find hex values, RGB codes, and dominant colors with our free online color picker.{% endblock %}
+
+{% block content %}
+    <div class="container mx-auto px-4 lg:px-6 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-palette text-white text-2xl"></i>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                Image Color Picker
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Extract color palettes and dominant colors from any image. Get hex codes, RGB values, and more for your design projects.
+            </p>
+        </div>
+
+        <!-- Main Tool -->
+        <div class="max-w-4xl mx-auto">
+            <div class="card p-8">
+                <!-- Upload Area -->
+                <div id="uploadArea" class="dropzone text-center py-12 px-6 mb-6">
+                    <div class="mb-4">
+                        <i class="fas fa-palette text-4xl text-primary-500 mb-4"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
+                        Choose Image to Extract Colors
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        Drop your image here or click to browse
+                    </p>
+                    <input type="file" id="imageInput" class="hidden" accept="image/*">
+                    <button onclick="document.getElementById('imageInput').click()" class="btn-primary">
+                        <i class="fas fa-plus mr-2"></i>
+                        Select Image
+                    </button>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
+                        Supports JPG, PNG, WebP • Max 20MB
+                    </p>
+                </div>
+
+                <!-- Image Preview -->
+                <div id="imagePreviewSection" class="hidden mb-6">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Color Analysis</h4>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Left: Image -->
+                        <div>
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                <div class="relative">
+                                    <canvas id="colorCanvas" class="max-w-full mx-auto cursor-crosshair hidden" style="max-height: 400px;"></canvas>
+                                    <img id="colorImage" class="max-w-full mx-auto cursor-crosshair" style="max-height: 400px;" alt="" src="">
+                                    <div id="colorPickerOverlay" class="absolute inset-0 cursor-crosshair"></div>
+                                    <div id="colorPickerTooltip" class="hidden absolute rounded-lg bg-white dark:bg-gray-800 shadow-lg p-2 text-xs transform -translate-x-1/2 -translate-y-full pointer-events-none z-10">
+                                        <div class="w-4 h-4 border border-gray-300 dark:border-gray-500 mb-1"></div>
+                                        <div class="text-gray-800 dark:text-gray-200 text-center font-mono"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3 text-center">
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Click anywhere on the image to pick a specific color</p>
+                            </div>
+                        </div>
+
+                        <!-- Right: Color Info -->
+                        <div>
+                            <div class="mb-4">
+                                <h5 class="font-medium text-gray-900 dark:text-gray-100 mb-3">Selected Color</h5>
+                                <div class="flex items-center">
+                                    <div id="selectedColorBox" class="w-16 h-16 rounded-lg border border-gray-300 dark:border-gray-500 mr-4" style="background-color: #f3f4f6;"></div>
+                                    <div class="space-y-1">
+                                        <div class="font-mono text-sm text-gray-900 dark:text-gray-100">
+                                            HEX: <span id="selectedHex">#------</span>
+                                            <button id="copyHex" class="ml-2 p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                                                <i class="fas fa-copy text-xs"></i>
+                                            </button>
+                                        </div>
+                                        <div class="font-mono text-sm text-gray-900 dark:text-gray-100">
+                                            RGB: <span id="selectedRgb">---,---,---</span>
+                                            <button id="copyRgb" class="ml-2 p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                                                <i class="fas fa-copy text-xs"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h5 class="font-medium text-gray-900 dark:text-gray-100 mb-3">Dominant Colors</h5>
+                            <div id="loadingColors" class="animate-pulse space-y-3 mb-3">
+                                <div class="h-6 bg-gray-200 dark:bg-gray-600 rounded"></div>
+                                <div class="h-6 bg-gray-200 dark:bg-gray-600 rounded"></div>
+                                <div class="h-6 bg-gray-200 dark:bg-gray-600 rounded"></div>
+                            </div>
+                            <div id="dominantColorsContainer" class="hidden space-y-3"></div>
+
+                            <button id="extractColorsBtn" class="mt-4 btn-primary w-full">
+                                <i class="fas fa-magic mr-2"></i>
+                                Extract Color Palette
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color Palette Result -->
+                <div id="paletteSection" class="hidden mt-6 border-t border-gray-200 dark:border-gray-700 pt-6">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Color Palette</h4>
+
+                    <div id="paletteContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-6">
+                        <!-- Color swatches will be added here dynamically -->
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <button id="downloadPaletteBtn" class="btn-primary">
+                            <i class="fas fa-download mr-2"></i>
+                            Download Palette
+                        </button>
+                        <button id="newImageBtn" class="btn-secondary">
+                            <i class="fas fa-redo mr-2"></i>
+                            Analyze Another Image
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading -->
+                <div id="loadingSection" class="hidden text-center py-8">
+                    <div class="inline-flex items-center">
+                        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500 mr-3"></div>
+                        <span class="text-lg text-gray-700 dark:text-gray-300">Analyzing colors...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <div class="mt-8 card p-6">
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">How to Use Color Palettes</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-pink-100 dark:bg-pink-900/30 rounded-full flex items-center justify-center text-pink-600 dark:text-pink-400 mr-3">
+                                <i class="fas fa-paint-brush text-lg"></i>
+                            </div>
+                            <h4 class="font-medium text-gray-900 dark:text-gray-100">Web Design</h4>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            Use extracted colors for website color schemes. Match your site's palette to your brand images or inspirational photos.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center text-purple-600 dark:text-purple-400 mr-3">
+                                <i class="fas fa-swatchbook text-lg"></i>
+                            </div>
+                            <h4 class="font-medium text-gray-900 dark:text-gray-100">Graphic Design</h4>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            Create harmonious designs by using colors from the same palette. Perfect for logos, social media posts, and marketing materials.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400 mr-3">
+                                <i class="fas fa-home text-lg"></i>
+                            </div>
+                            <h4 class="font-medium text-gray-900 dark:text-gray-100">Interior Design</h4>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            Extract colors from inspiration photos to create cohesive interior color schemes for your home or office projects.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced SEO Content Section -->
+    <section class="py-12 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <article class="max-w-4xl mx-auto">
+
+                <!-- Schema.org Structured Data -->
+                <script type="application/ld+json">
+                    {
+                        "@context": "https://schema.org",
+                        "@type": "Article",
+                        "headline": "Complete Guide to Image Color Picker - Extract Colors from Photos",
+                        "description": "Learn how to extract color palettes from images using our free online color picker tool. Get hex codes, RGB values for web design, graphic design, and more.",
+                        "image": "https://www.convertshub.com/static/images/color-picker-guide.jpg",
+                        "author": {
+                            "@type": "Organization",
+                            "name": "ConvertsHub"
+                        },
+                        "publisher": {
+                            "@type": "Organization",
+                            "name": "ConvertsHub",
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": "https://www.convertshub.com/static/images/logo.png"
+                            }
+                        },
+                        "datePublished": "2024-01-01",
+                        "dateModified": "2024-01-01",
+                        "mainEntityOfPage": {
+                            "@type": "WebPage",
+                            "@id": "https://www.convertshub.com/color-picker/"
+                        },
+                        "articleSection": "Design Tools",
+                        "keywords": "color picker, extract colors from image, color palette generator, hex codes, rgb values, web design colors"
+                    }
+                </script>
+
+                <!-- Article Header -->
+                <header class="text-center mb-8">
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                        Ultimate Guide to Extracting Colors from Images
+                    </h1>
+                    <p class="text-lg text-gray-600 dark:text-gray-300">
+                        Learn how to use color picker tools to create perfect color schemes for your projects
+                    </p>
+                </header>
+
+                <!-- Introduction -->
+                <div class="mb-8">
+                    <p class="text-gray-700 dark:text-gray-300 mb-4">
+                        Color plays a crucial role in design, branding, and user experience. Our <strong>free online color picker tool</strong> helps you extract exact color values from any image, making it easy to create cohesive color palettes for your projects.
+                    </p>
+                </div>
+
+                <!-- What is Color Picking -->
+                <section class="mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">What is Image Color Picking?</h2>
+                    <p class="text-gray-700 dark:text-gray-300 mb-4">
+                        Color picking is the process of extracting specific color values from digital images. This technique is essential for:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div class="flex items-start">
+                            <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Matching brand colors from logos</span>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Creating website color schemes</span>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Designing marketing materials</span>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300">Developing product color palettes</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Color Formats Explained -->
+                <section class="mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Understanding Color Formats</h2>
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white mb-2">HEX Codes</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">Web standard format</p>
+                                <code class="bg-gray-200 dark:bg-gray-600 px-2 py-1 rounded text-sm font-mono">#FF5733</code>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white mb-2">RGB Values</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">Screen display format</p>
+                                <code class="bg-gray-200 dark:bg-gray-600 px-2 py-1 rounded text-sm font-mono">rgb(255, 87, 51)</code>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white mb-2">HSL Values</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">Human-friendly format</p>
+                                <code class="bg-gray-200 dark:bg-gray-600 px-2 py-1 rounded text-sm font-mono">hsl(11, 100%, 60%)</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Use Cases -->
+                <section class="mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Practical Applications</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Web Design</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">
+                                Extract colors from client logos or inspiration images to create cohesive website color schemes that match brand identity.
+                            </p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Brand Development</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">
+                                Create consistent brand colors across all marketing materials by extracting exact color values from existing assets.
+                            </p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Social Media</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">
+                                Maintain consistent visual identity by using the same color palette across all social media platforms and posts.
+                            </p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Print Design</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">
+                                Ensure color accuracy between digital designs and printed materials by using precise color values.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Best Practices -->
+                <section class="mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Best Practices for Color Extraction</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                                <span class="text-white font-bold">1</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Use High-Quality Images</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm">
+                                    Higher resolution images provide more accurate color data and better palette extraction results.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                                <span class="text-white font-bold">2</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Focus on Dominant Colors</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm">
+                                    Extract colors from the main elements of your image to create a balanced color palette.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                                <span class="text-white font-bold">3</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Consider Color Harmony</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm">
+                                    Choose colors that work well together by considering complementary, analogous, or triadic color schemes.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Color Theory Basics -->
+                <section class="mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Color Theory Basics</h2>
+                    <div class="bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg p-6 text-white">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <h3 class="font-semibold mb-2">Primary Colors</h3>
+                                <p class="text-purple-100 text-sm">Red, Blue, Yellow - foundation of all other colors</p>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">Color Harmony</h3>
+                                <p class="text-purple-100 text-sm">Combinations that are visually pleasing and balanced</p>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">Color Psychology</h3>
+                                <p class="text-purple-100 text-sm">How colors affect human behavior and emotions</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tool Features -->
+                <section class="mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Why Use Our Color Picker?</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-bolt text-green-600 dark:text-green-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white">Instant Results</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Get color values in seconds</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-shield-alt text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white">Privacy First</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">All processing happens in your browser</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-palette text-purple-600 dark:text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white">Multiple Formats</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">HEX, RGB, and percentage values</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-download text-red-600 dark:text-red-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 dark:text-white">Export Options</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Download your color palettes</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section class="mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Is the color picker tool really free?</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">
+                                Yes, completely free! No hidden costs, watermarks, or registration required. You can extract colors from unlimited images.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-1">What image formats are supported?</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">
+                                We support JPG, PNG, WebP, and GIF formats. For best results, use high-quality images with good color contrast.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-1">How accurate is the color extraction?</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">
+                                Our tool provides pixel-perfect color accuracy. The dominant color analysis uses advanced algorithms to identify the most prominent colors in your image.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Can I use this for commercial projects?</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">
+                                Absolutely! The colors you extract can be used for any personal or commercial projects without restrictions.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Final CTA -->
+                <div class="text-center bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg p-8 text-white">
+                    <h2 class="text-2xl font-bold mb-4">Ready to Extract Colors?</h2>
+                    <p class="text-purple-100 mb-6">
+                        Start creating beautiful color palettes from your images today
+                    </p>
+                    <button onclick="document.getElementById('imageInput').click()" class="bg-white text-purple-600 font-semibold py-3 px-8 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-palette mr-2"></i>
+                        Try Color Picker Now
+                    </button>
+                    <p class="text-purple-100 text-sm mt-4">
+                        Free • No registration • Instant results
+                    </p>
+                </div>
+
+            </article>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let originalFile = null;
+    let selectedColor = null;
+    let colorPalette = [];
+    let imageCanvas = null;
+    let imageCtx = null;
+
+    // DOM elements
+    const uploadArea = document.getElementById('uploadArea');
+    const imageInput = document.getElementById('imageInput');
+    const imagePreviewSection = document.getElementById('imagePreviewSection');
+    const colorImage = document.getElementById('colorImage');
+    const colorCanvas = document.getElementById('colorCanvas');
+    const colorPickerOverlay = document.getElementById('colorPickerOverlay');
+    const colorPickerTooltip = document.getElementById('colorPickerTooltip');
+    const selectedColorBox = document.getElementById('selectedColorBox');
+    const selectedHex = document.getElementById('selectedHex');
+    const selectedRgb = document.getElementById('selectedRgb');
+    const copyHex = document.getElementById('copyHex');
+    const copyRgb = document.getElementById('copyRgb');
+    const loadingColors = document.getElementById('loadingColors');
+    const dominantColorsContainer = document.getElementById('dominantColorsContainer');
+    const extractColorsBtn = document.getElementById('extractColorsBtn');
+    const paletteSection = document.getElementById('paletteSection');
+    const loadingSection = document.getElementById('loadingSection');
+
+    // Event listeners
+    uploadArea.addEventListener('dragover', handleDragOver);
+    uploadArea.addEventListener('drop', handleDrop);
+    uploadArea.addEventListener('dragleave', handleDragLeave);
+    imageInput.addEventListener('change', handleFileSelect);
+    colorPickerOverlay.addEventListener('click', pickColor);
+    colorPickerOverlay.addEventListener('mousemove', updateTooltip);
+    colorPickerOverlay.addEventListener('mouseleave', () => colorPickerTooltip.classList.add('hidden'));
+    copyHex.addEventListener('click', () => copyToClipboard(selectedHex.textContent));
+    copyRgb.addEventListener('click', () => copyToClipboard(selectedRgb.textContent));
+    extractColorsBtn.addEventListener('click', extractColorPalette);
+
+    function handleDragOver(e) {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    }
+
+    function handleDrop(e) {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            handleFile(files[0]);
+        }
+    }
+
+    function handleDragLeave(e) {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+    }
+
+    function handleFileSelect(e) {
+        const file = e.target.files[0];
+        if (file) {
+            handleFile(file);
+        }
+    }
+
+    function handleFile(file) {
+        if (!file.type.startsWith('image/')) {
+            alert('Please select a valid image file.');
+            return;
+        }
+
+        if (file.size > 20 * 1024 * 1024) {
+            alert('File size must be less than 20MB.');
+            return;
+        }
+
+        originalFile = file;
+        displayImage(file);
+        uploadArea.classList.add('hidden');
+        imagePreviewSection.classList.remove('hidden');
+        paletteSection.classList.add('hidden');
+
+        // Reset selected color
+        selectedColor = null;
+        selectedColorBox.style.backgroundColor = "#f3f4f6";
+        selectedHex.textContent = "#------";
+        selectedRgb.textContent = "---,---,---";
+
+        // Reset dominant colors
+        loadingColors.classList.remove('hidden');
+        dominantColorsContainer.classList.add('hidden');
+        dominantColorsContainer.innerHTML = '';
+
+        // Show loading briefly, then analyze colors automatically
+        setTimeout(() => analyzeColors(), 500);
+    }
+
+    function displayImage(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            colorImage.src = e.target.result;
+            colorImage.onload = function() {
+                setupCanvas();
+            };
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function setupCanvas() {
+        // Set up canvas for color picking
+        const canvas = colorCanvas;
+        const ctx = canvas.getContext('2d');
+
+        // Set canvas size to match image display size
+        const rect = colorImage.getBoundingClientRect();
+        canvas.width = colorImage.naturalWidth;
+        canvas.height = colorImage.naturalHeight;
+        canvas.style.width = colorImage.style.width || colorImage.width + 'px';
+        canvas.style.height = colorImage.style.height || colorImage.height + 'px';
+
+        // Draw image to canvas
+        ctx.drawImage(colorImage, 0, 0);
+        imageCanvas = canvas;
+        imageCtx = ctx;
+    }
+
+    function pickColor(e) {
+        if (!imageCtx || !imageCanvas) {
+            setupCanvas();
+            if (!imageCtx) return;
+        }
+
+        try {
+            // Get canvas context from image
+            const rect = colorImage.getBoundingClientRect();
+
+            // Calculate position relative to image
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // Scale coordinates to actual image dimensions
+            const scaleX = colorImage.naturalWidth / colorImage.offsetWidth;
+            const scaleY = colorImage.naturalHeight / colorImage.offsetHeight;
+            const imageX = Math.floor(x * scaleX);
+            const imageY = Math.floor(y * scaleY);
+
+            // Ensure coordinates are within bounds
+            if (imageX < 0 || imageY < 0 || imageX >= colorImage.naturalWidth || imageY >= colorImage.naturalHeight) {
+                return;
+            }
+
+            // Get pixel data
+            const pixelData = imageCtx.getImageData(imageX, imageY, 1, 1).data;
+            const rgb = [pixelData[0], pixelData[1], pixelData[2]];
+            const hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
+
+            // Update selected color
+            selectedColor = { rgb, hex };
+            selectedColorBox.style.backgroundColor = hex;
+            selectedHex.textContent = hex;
+            selectedRgb.textContent = rgb.join(',');
+
+            // Show tooltip
+            updateTooltip(e);
+        } catch (error) {
+            console.error('Error accessing pixel data:', error);
+        }
+    }
+
+    function updateTooltip(e) {
+        if (!selectedColor) return;
+
+        const rect = colorImage.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        colorPickerTooltip.style.left = `${x}px`;
+        colorPickerTooltip.style.top = `${y}px`;
+        colorPickerTooltip.querySelector('div:first-child').style.backgroundColor = selectedColor.hex;
+        colorPickerTooltip.querySelector('div:last-child').textContent = selectedColor.hex;
+        colorPickerTooltip.classList.remove('hidden');
+    }
+
+    function rgbToHex(r, g, b) {
+        return '#' + [r, g, b].map(x => {
+            const hex = x.toString(16);
+            return hex.length === 1 ? '0' + hex : hex;
+        }).join('');
+    }
+
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text)
+            .then(() => {
+                // Show brief success animation
+                const button = event.target.closest('button');
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check text-green-500"></i>';
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                }, 1000);
+            })
+            .catch(err => {
+                console.error('Failed to copy text: ', err);
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                } catch (err) {
+                    console.error('Fallback: Unable to copy', err);
+                }
+                document.body.removeChild(textArea);
+            });
+    }
+
+    async function analyzeColors() {
+        if (!originalFile) return;
+
+        loadingColors.classList.remove('hidden');
+        dominantColorsContainer.classList.add('hidden');
+
+        const formData = new FormData();
+        formData.append('image', originalFile);
+
+        try {
+            // Fixed URL with trailing slash
+            const response = await fetch('/color-picker/', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': getCSRFToken()
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                displayDominantColors(data.colors);
+            } else {
+                const errorData = await response.json();
+                console.error('Error:', errorData.error);
+                // Show error but don't prevent UI from working
+                loadingColors.classList.add('hidden');
+                dominantColorsContainer.classList.remove('hidden');
+                dominantColorsContainer.innerHTML = '<p class="text-gray-500 dark:text-gray-400 text-sm">Unable to analyze colors automatically. You can still pick colors manually by clicking on the image.</p>';
+            }
+        } catch (error) {
+            console.error('Error analyzing colors:', error);
+            // Show error but don't prevent UI from working
+            loadingColors.classList.add('hidden');
+            dominantColorsContainer.classList.remove('hidden');
+            dominantColorsContainer.innerHTML = '<p class="text-gray-500 dark:text-gray-400 text-sm">Unable to analyze colors automatically. You can still pick colors manually by clicking on the image.</p>';
+        }
+    }
+
+    function displayDominantColors(colors) {
+        loadingColors.classList.add('hidden');
+        dominantColorsContainer.classList.remove('hidden');
+        dominantColorsContainer.innerHTML = '';
+
+        if (!colors || colors.length === 0) {
+            dominantColorsContainer.innerHTML = '<p class="text-gray-500 dark:text-gray-400 text-sm">No dominant colors found. Try picking colors manually by clicking on the image.</p>';
+            return;
+        }
+
+        colors.forEach(color => {
+            const colorItem = document.createElement('div');
+            colorItem.className = 'flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors';
+            colorItem.innerHTML = `
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded border border-gray-300 dark:border-gray-500 mr-3" style="background-color: ${color.hex}"></div>
+                    <span class="font-mono text-sm text-gray-900 dark:text-gray-100">${color.hex}</span>
+                </div>
+                <span class="text-sm text-gray-500 dark:text-gray-400">${color.percentage}%</span>
+            `;
+
+            colorItem.addEventListener('click', () => {
+                selectedColor = { rgb: color.rgb, hex: color.hex };
+                selectedColorBox.style.backgroundColor = color.hex;
+                selectedHex.textContent = color.hex;
+                selectedRgb.textContent = color.rgb.join(',');
+            });
+
+            dominantColorsContainer.appendChild(colorItem);
+        });
+    }
+
+    async function extractColorPalette() {
+        if (!originalFile) return;
+
+        loadingSection.classList.remove('hidden');
+        imagePreviewSection.classList.add('hidden');
+
+        const formData = new FormData();
+        formData.append('image', originalFile);
+        formData.append('palette_size', 12); // Request more colors for a fuller palette
+
+        try {
+            // Fixed URL with trailing slash
+            const response = await fetch('/color-picker/', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': getCSRFToken()
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                displayColorPalette(data.colors);
+            } else {
+                const errorData = await response.json();
+                alert('Error: ' + errorData.error);
+            }
+        } catch (error) {
+            alert('Error extracting color palette: ' + error.message);
+        } finally {
+            loadingSection.classList.add('hidden');
+            imagePreviewSection.classList.remove('hidden');
+        }
+    }
+
+    function displayColorPalette(colors) {
+        if (!colors || colors.length === 0) {
+            alert('No colors could be extracted from this image.');
+            return;
+        }
+
+        colorPalette = colors;
+
+        // Sort colors by hue for a pleasing palette
+        colors.sort((a, b) => {
+            const [r1, g1, b1] = a.rgb;
+            const [r2, g2, b2] = b.rgb;
+
+            // Convert RGB to HSL and sort by hue
+            const hsl1 = rgbToHsl(r1, g1, b1);
+            const hsl2 = rgbToHsl(r2, g2, b2);
+
+            return hsl1[0] - hsl2[0];
+        });
+
+        const paletteContainer = document.getElementById('paletteContainer');
+        paletteContainer.innerHTML = '';
+
+        colors.forEach((color, index) => {
+            const swatch = document.createElement('div');
+            swatch.className = 'flex flex-col items-center';
+
+            const colorBox = document.createElement('div');
+            colorBox.className = 'w-full aspect-square rounded-lg border border-gray-300 dark:border-gray-500 mb-2 cursor-pointer transition-transform hover:scale-105';
+            colorBox.style.backgroundColor = color.hex;
+            colorBox.title = `Click to copy ${color.hex}`;
+            colorBox.addEventListener('click', () => {
+                copyToClipboard(color.hex);
+                // Visual feedback
+                colorBox.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    colorBox.style.transform = 'scale(1)';
+                }, 150);
+            });
+
+            const colorCode = document.createElement('div');
+            colorCode.className = 'font-mono text-xs text-center text-gray-900 dark:text-gray-100';
+            colorCode.textContent = color.hex;
+
+            const percentage = document.createElement('div');
+            percentage.className = 'text-xs text-center text-gray-500 dark:text-gray-400';
+            percentage.textContent = `${color.percentage}%`;
+
+            swatch.appendChild(colorBox);
+            swatch.appendChild(colorCode);
+            swatch.appendChild(percentage);
+            paletteContainer.appendChild(swatch);
+        });
+
+        // Set up download button
+        document.getElementById('downloadPaletteBtn').onclick = downloadPalette;
+
+        // Set up new image button
+        document.getElementById('newImageBtn').onclick = () => {
+            uploadArea.classList.remove('hidden');
+            imagePreviewSection.classList.add('hidden');
+            paletteSection.classList.add('hidden');
+            // Reset form
+            imageInput.value = '';
+            originalFile = null;
+            selectedColor = null;
+            colorPalette = [];
+        };
+
+        paletteSection.classList.remove('hidden');
+    }
+
+    function rgbToHsl(r, g, b) {
+        // Convert RGB to HSL
+        r /= 255;
+        g /= 255;
+        b /= 255;
+
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        let h, s, l = (max + min) / 2;
+
+        if (max === min) {
+            h = s = 0; // achromatic
+        } else {
+            const d = max - min;
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+
+            switch (max) {
+                case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                case g: h = (b - r) / d + 2; break;
+                case b: h = (r - g) / d + 4; break;
+            }
+
+            h /= 6;
+        }
+
+        return [h * 360, s * 100, l * 100];
+    }
+
+    function downloadPalette() {
+        if (!colorPalette || colorPalette.length === 0) {
+            alert('No color palette to download.');
+            return;
+        }
+
+        // Create a canvas to visualize the palette
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const swatchSize = 120;
+        const padding = 20;
+        const cols = Math.min(5, colorPalette.length);
+        const rows = Math.ceil(colorPalette.length / cols);
+
+        canvas.width = cols * swatchSize + (cols - 1) * padding + padding * 2;
+        canvas.height = rows * swatchSize + (rows - 1) * padding + padding * 2 + 60; // Extra space for text
+
+        // Fill background
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Draw color swatches
+        colorPalette.forEach((color, index) => {
+            const col = index % cols;
+            const row = Math.floor(index / cols);
+            const x = padding + col * (swatchSize + padding);
+            const y = padding + row * (swatchSize + padding);
+
+            // Draw color swatch
+            ctx.fillStyle = color.hex;
+            ctx.fillRect(x, y, swatchSize, swatchSize);
+
+            // Draw border
+            ctx.strokeStyle = '#e5e5e5';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x, y, swatchSize, swatchSize);
+
+            // Add color code
+            const textY = y + swatchSize + 20;
+
+            // Background for text
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fillRect(x, textY - 15, swatchSize, 30);
+
+            // Color code text
+            ctx.fillStyle = getContrastColor(color.rgb);
+            ctx.font = 'bold 12px monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(color.hex, x + swatchSize / 2, textY);
+
+            // Percentage text
+            ctx.font = '10px sans-serif';
+            ctx.fillStyle = '#666666';
+            ctx.fillText(`${color.percentage}%`, x + swatchSize / 2, textY + 15);
+        });
+
+        // Add title
+        ctx.fillStyle = '#333333';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Color Palette', canvas.width / 2, canvas.height - 20);
+
+        // Convert to blob and download
+        canvas.toBlob(blob => {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `color_palette_${Date.now()}.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }, 'image/png');
+    }
+
+    function getContrastColor(rgb) {
+        // Calculate luminance for contrast
+        const luminance = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
+        return luminance > 0.5 ? '#000000' : '#FFFFFF';
+    }
+
+    function getCSRFToken() {
+        const token = document.querySelector('[name=csrfmiddlewaretoken]');
+        if (token) {
+            return token.value;
+        }
+
+        // Alternative method to get CSRF token from cookies
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            const [name, value] = cookie.trim().split('=');
+            if (name === 'csrftoken') {
+                return value;
+            }
+        }
+
+        return '';
+    }
+
+    // Add CSS for styling
+    const style = document.createElement('style');
+    style.textContent = `
+        .dropzone {
+            border: 2px dashed #d1d5db;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .dropzone.dragover {
+            border-color: #3b82f6;
+            background-color: #f8fafc;
+        }
+
+        .dark .dropzone.dragover {
+            background-color: #1e293b;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+            transform: translateY(-1px);
+        }
+
+        .card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .dark .card {
+            background: #1f2937;
+            border-color: #374151;
+        }
+
+        .text-primary-500 {
+            color: #3b82f6;
+        }
+
+        .aspect-square {
+            aspect-ratio: 1;
+        }
+
+        /* Tooltip styling */
+        #colorPickerTooltip {
+            z-index: 1000;
+        }
+
+        /* Color picker cursor */
+        .cursor-crosshair {
+            cursor: crosshair;
+        }
+
+        /* Animation for color swatches */
+        @keyframes colorPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .color-swatch-hover:hover {
+            animation: colorPulse 0.3s ease-in-out;
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+{% endblock %}

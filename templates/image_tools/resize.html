@@ -1,0 +1,1267 @@
+{% extends 'base.html' %}
+
+{% block title %}Image Resizer - Free Online Photo Resize Tool | ImageTools{% endblock %}
+
+{% block meta_description %}Free online image resizer tool. Resize photos and images instantly without losing quality. Support for JPEG, PNG, WebP, GIF. No upload limits, completely free.{% endblock %}
+
+{% block og_title %}Free Image Resizer - Resize Photos Online{% endblock %}
+{% block og_description %}Professional image resizing tool. Resize any image format while maintaining quality. Fast, secure, and completely free.{% endblock %}
+
+{% block twitter_title %}Image Resizer - Free Online Photo Resize Tool{% endblock %}
+{% block twitter_description %}Resize images online for free. Support for all formats, maintain aspect ratio, high quality output.{% endblock %}
+
+{% block canonical %}https://yourdomain.com/resize{% endblock %}
+
+{% block extra_head %}
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "Image Resizer Tool",
+          "description": "Free online image resizing tool with support for multiple formats and resize modes",
+          "url": "https://yourdomain.com/resize",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Web Browser",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "Resize images to custom dimensions",
+            "Maintain aspect ratio option",
+            "Multiple resize modes",
+            "Support for JPEG, PNG, WebP, GIF",
+            "High-quality output",
+            "No watermarks"
+          ]
+        }
+    </script>
+
+    <style>
+        .preview-container {
+            background: linear-gradient(45deg, #f0f0f0 25%, transparent 25%),
+            linear-gradient(-45deg, #f0f0f0 25%, transparent 25%),
+            linear-gradient(45deg, transparent 75%, #f0f0f0 75%),
+            linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        .dark .preview-container {
+            background: linear-gradient(45deg, #374151 25%, transparent 25%),
+            linear-gradient(-45deg, #374151 25%, transparent 25%),
+            linear-gradient(45deg, transparent 75%, #374151 75%),
+            linear-gradient(-45deg, transparent 75%, #374151 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+
+        .dimension-input {
+            @apply w-24 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+        }
+
+        .link-icon {
+            transition: all 0.2s ease;
+        }
+
+        .link-icon.linked {
+            color: #0ea5e9;
+        }
+
+        .link-icon.unlinked {
+            color: #6b7280;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header Section -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-primary-500 to-primary-600 rounded-2xl shadow-lg mb-6">
+                <i class="fas fa-expand-arrows-alt text-white text-2xl"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent mb-4">
+                Image Resizer
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                Resize your images to any dimension while maintaining perfect quality. Support for all major formats with advanced resize modes.
+            </p>
+
+            <!-- Feature Pills -->
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+            <span class="px-4 py-2 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium">
+                <i class="fas fa-bolt text-xs mr-1"></i> Instant Processing
+            </span>
+                <span class="px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm font-medium">
+                <i class="fas fa-shield-alt text-xs mr-1"></i> 100% Secure
+            </span>
+                <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-sm font-medium">
+                <i class="fas fa-images text-xs mr-1"></i> All Formats
+            </span>
+                <span class="px-4 py-2 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full text-sm font-medium">
+                <i class="fas fa-crown text-xs mr-1"></i> No Watermarks
+            </span>
+            </div>
+        </div>
+
+        <!-- Main Tool Section -->
+        <div class="max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Upload Section -->
+                <div class="lg:col-span-2">
+                    <div class="card p-8">
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+                            <i class="fas fa-upload text-primary-500 mr-3"></i>
+                            Upload & Resize
+                        </h2>
+
+                        <!-- File Upload Area -->
+                        <div id="dropzone" class="dropzone p-12 text-center mb-6">
+                            <div id="upload-content">
+                                <div class="mb-4">
+                                    <i class="fas fa-cloud-upload-alt text-6xl text-gray-400 dark:text-gray-500 mb-4"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                    Drop your image here
+                                </h3>
+                                <p class="text-gray-500 dark:text-gray-400 mb-4">
+                                    or click to browse files
+                                </p>
+                                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                                    <span class="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-full text-sm">JPEG</span>
+                                    <span class="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-full text-sm">PNG</span>
+                                    <span class="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-full text-sm">WebP</span>
+                                    <span class="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-full text-sm">GIF</span>
+                                </div>
+                                <p class="text-sm text-gray-400 dark:text-gray-500">Max size: 20MB</p>
+                                <input type="file" id="fileInput" accept="image/*" class="hidden">
+                            </div>
+
+                            <!-- Image Preview -->
+                            <div id="image-preview" class="hidden">
+                                <div class="preview-container rounded-lg p-4 mb-4">
+                                    <img id="preview-img" class="max-w-full max-h-64 mx-auto rounded-lg shadow-lg" alt="Preview">
+                                </div>
+                                <div id="image-info" class="text-sm text-gray-600 dark:text-gray-400 space-y-1"></div>
+                                <button id="change-image" class="mt-4 px-4 py-2 text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 rounded-lg transition-all duration-300">
+                                    <i class="fas fa-sync-alt mr-2"></i>Change Image
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Resize Controls -->
+                        <div id="resize-controls" class="hidden space-y-6">
+                            <!-- Dimensions -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                                    <i class="fas fa-ruler-combined text-primary-500 mr-2"></i>
+                                    Dimensions
+                                </label>
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center gap-2">
+                                        <label class="text-sm text-gray-600 dark:text-gray-400">Width:</label>
+                                        <input type="number" id="width" class="dimension-input" placeholder="Auto" min="1" max="15000">
+                                        <span class="text-sm text-gray-500">px</span>
+                                    </div>
+
+                                    <button id="aspect-ratio-lock" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-300" title="Lock aspect ratio">
+                                        <i class="fas fa-link link-icon linked text-lg"></i>
+                                    </button>
+
+                                    <div class="flex items-center gap-2">
+                                        <label class="text-sm text-gray-600 dark:text-gray-400">Height:</label>
+                                        <input type="number" id="height" class="dimension-input" placeholder="Auto" min="1" max="15000">
+                                        <span class="text-sm text-gray-500">px</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Resize Mode -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                                    <i class="fas fa-cog text-primary-500 mr-2"></i>
+                                    Resize Mode
+                                </label>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                    <label class="flex items-center p-4 border border-gray-200 dark:border-gray-600 rounded-xl cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-300">
+                                        <input type="radio" name="resize_mode" value="stretch" checked class="sr-only">
+                                        <div class="w-5 h-5 border-2 border-primary-500 rounded-full mr-3 flex items-center justify-center">
+                                            <div class="w-2 h-2 bg-primary-500 rounded-full"></div>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium text-gray-900 dark:text-gray-100">Stretch</div>
+                                            <div class="text-sm text-gray-500 dark:text-gray-400">Exact dimensions</div>
+                                        </div>
+                                    </label>
+
+                                    <label class="flex items-center p-4 border border-gray-200 dark:border-gray-600 rounded-xl cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-300">
+                                        <input type="radio" name="resize_mode" value="fit" class="sr-only">
+                                        <div class="w-5 h-5 border-2 border-gray-300 rounded-full mr-3 flex items-center justify-center">
+                                            <div class="w-2 h-2 bg-gray-300 rounded-full hidden"></div>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium text-gray-900 dark:text-gray-100">Fit</div>
+                                            <div class="text-sm text-gray-500 dark:text-gray-400">Maintain ratio</div>
+                                        </div>
+                                    </label>
+
+                                    <label class="flex items-center p-4 border border-gray-200 dark:border-gray-600 rounded-xl cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-300">
+                                        <input type="radio" name="resize_mode" value="fill" class="sr-only">
+                                        <div class="w-5 h-5 border-2 border-gray-300 rounded-full mr-3 flex items-center justify-center">
+                                            <div class="w-2 h-2 bg-gray-300 rounded-full hidden"></div>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium text-gray-900 dark:text-gray-100">Fill</div>
+                                            <div class="text-sm text-gray-500 dark:text-gray-400">Crop to fit</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <button id="resize-btn" class="text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                                    <i class="fas fa-expand-arrows-alt mr-2"></i>
+                                    Resize Image
+                                </button>
+                                <button id="reset-btn" class="px-6 py-3 text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl border border-gray-200 dark:border-gray-600 transition-all duration-300">
+                                    <i class="fas fa-undo mr-2"></i>
+                                    Reset
+                                </button>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div id="progress-container" class="hidden">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Processing...</span>
+                                    <span id="progress-text" class="text-sm text-gray-500 dark:text-gray-400">0%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                    <div id="progress-bar" class="progress-bar bg-gradient-to-r from-primary-500 to-primary-600 h-2 rounded-full" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info & Tips Sidebar -->
+                <div class="space-y-6">
+                    <!-- Quick Presets -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">
+                            <i class="fas fa-magic text-primary-500 mr-2"></i>
+                            Quick Presets
+                        </h3>
+                        <div class="space-y-3">
+                            <button class="preset-btn w-full text-left px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all duration-300" data-width="1920" data-height="1080">
+                                <div class="font-medium text-gray-900 dark:text-gray-100">Full HD</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">1920 × 1080</div>
+                            </button>
+                            <button class="preset-btn w-full text-left px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all duration-300" data-width="1280" data-height="720">
+                                <div class="font-medium text-gray-900 dark:text-gray-100">HD</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">1280 × 720</div>
+                            </button>
+                            <button class="preset-btn w-full text-left px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all duration-300" data-width="1280" data-height="720">
+                                <div class="font-medium text-gray-900 dark:text-gray-100">HD</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">1280 × 720</div>
+                            </button>
+                            <button class="preset-btn w-full text-left px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all duration-300" data-width="800" data-height="600">
+                                <div class="font-medium text-gray-900 dark:text-gray-100">SVGA</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">800 × 600</div>
+                            </button>
+                            <button class="preset-btn w-full text-left px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all duration-300" data-width="1080" data-height="1080">
+                                <div class="font-medium text-gray-900 dark:text-gray-100">Square</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">1080 × 1080</div>
+                            </button>
+                            <button class="preset-btn w-full text-left px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all duration-300" data-width="1080" data-height="1350">
+                                <div class="font-medium text-gray-900 dark:text-gray-100">Instagram Story</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">1080 × 1350</div>
+                            </button>
+                            <button class="preset-btn w-full text-left px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all duration-300" data-width="1200" data-height="630">
+                                <div class="font-medium text-gray-900 dark:text-gray-100">Facebook Cover</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">1200 × 630</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tips -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">
+                            <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                            Pro Tips
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-2 h-2 bg-primary-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    Use <strong>Fit mode</strong> to maintain aspect ratio without distortion
+                                </p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-2 h-2 bg-primary-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <strong>Fill mode</strong> crops the image to exact dimensions
+                                </p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-2 h-2 bg-primary-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    Lock aspect ratio to maintain original proportions
+                                </p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-2 h-2 bg-primary-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    Larger images may take longer to process
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supported Formats -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">
+                            <i class="fas fa-file-image text-green-500 mr-2"></i>
+                            Supported Formats
+                        </h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-500 text-sm"></i>
+                                <span class="text-sm text-gray-600 dark:text-gray-400">JPEG</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-500 text-sm"></i>
+                                <span class="text-sm text-gray-600 dark:text-gray-400">PNG</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-500 text-sm"></i>
+                                <span class="text-sm text-gray-600 dark:text-gray-400">WebP</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-500 text-sm"></i>
+                                <span class="text-sm text-gray-600 dark:text-gray-400">GIF</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="mt-16 py-16 bg-gradient-to-r from-primary-50 to-blue-50 dark:from-primary-900/20 dark:to-blue-900/20 rounded-3xl">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                        Why Choose Our Image Resizer?
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                        Professional-grade image resizing with advanced features and maximum quality preservation
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-bolt text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Lightning Fast</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Process images instantly with our optimized algorithms. No waiting, no delays.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-gem text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Premium Quality</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Advanced resampling algorithms ensure maximum quality preservation during resize.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-shield-alt text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">100% Secure</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Your images are processed locally in your browser. No uploads to external servers.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-cogs text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Multiple Modes</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Choose from stretch, fit, or fill modes to get exactly the result you need.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Mobile Friendly</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Works perfectly on all devices - desktop, tablet, and mobile phones.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-infinity text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">No Limits</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Resize as many images as you want. No restrictions, no hidden fees.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="mt-16">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                        Frequently Asked Questions
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300">
+                        Everything you need to know about our image resizer
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="card p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-3">
+                            What's the difference between resize modes?
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            <strong>Stretch:</strong> Changes to exact dimensions (may distort).
+                            <strong>Fit:</strong> Maintains aspect ratio, fits within bounds.
+                            <strong>Fill:</strong> Maintains aspect ratio, crops to fill exact dimensions.
+                        </p>
+                    </div>
+
+                    <div class="card p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-3">
+                            What file formats are supported?
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            We support JPEG, PNG, WebP, and GIF formats. The output will maintain the original format automatically.
+                        </p>
+                    </div>
+
+                    <div class="card p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-3">
+                            Is there a file size limit?
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            The maximum file size is 20MB. For larger files, consider compressing them first using our image compressor tool.
+                        </p>
+                    </div>
+
+                    <div class="card p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-3">
+                            Are my images stored on your servers?
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            No, all processing happens securely on our servers with automatic deletion after processing. Your privacy is guaranteed.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Advanced SEO Content Section -->
+    <section class="mt-16 py-16 bg-white dark:bg-gray-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <!-- Content Header -->
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                    Complete Guide to Image Resizing: Optimize Your Photos for Web & Social Media
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Learn professional image resizing techniques, best practices, and how to maintain quality across different platforms.
+                </p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card p-6 mb-8">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                    <i class="fas fa-list-ul text-primary-500 mr-2"></i>
+                    Table of Contents
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    <a href="#why-resize" class="flex items-center text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300">
+                        <i class="fas fa-chevron-right text-xs mr-2"></i>
+                        Why Image Resizing Matters
+                    </a>
+                    <a href="#resize-modes" class="flex items-center text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300">
+                        <i class="fas fa-chevron-right text-xs mr-2"></i>
+                        Understanding Resize Modes
+                    </a>
+                    <a href="#social-media" class="flex items-center text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300">
+                        <i class="fas fa-chevron-right text-xs mr-2"></i>
+                        Social Media Dimensions Guide
+                    </a>
+                    <a href="#quality-tips" class="flex items-center text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300">
+                        <i class="fas fa-chevron-right text-xs mr-2"></i>
+                        Quality Preservation Tips
+                    </a>
+                    <a href="#file-formats" class="flex items-center text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300">
+                        <i class="fas fa-chevron-right text-xs mr-2"></i>
+                        File Format Comparison
+                    </a>
+                    <a href="#best-practices" class="flex items-center text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300">
+                        <i class="fas fa-chevron-right text-xs mr-2"></i>
+                        Best Practices Guide
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="prose prose-lg dark:prose-invert max-w-none">
+
+                <!-- Why Resize Section -->
+                <div id="why-resize" class="mb-12">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+                        Why Proper Image Resizing is Crucial for Your Online Presence
+                    </h3>
+
+                    <p class="text-gray-700 dark:text-gray-300 mb-4">
+                        In today's digital landscape, images play a vital role in user engagement, website performance, and SEO rankings. Proper image resizing isn't just about making photos fit - it's about optimizing for speed, quality, and user experience.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-xl">
+                            <h4 class="font-bold text-blue-900 dark:text-blue-100 mb-2">Website Performance</h4>
+                            <p class="text-blue-800 dark:text-blue-200 text-sm">
+                                Properly sized images can reduce page load times by up to 80%, significantly improving user experience and SEO rankings.
+                            </p>
+                        </div>
+                        <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-xl">
+                            <h4 class="font-bold text-green-900 dark:text-green-100 mb-2">Social Media Optimization</h4>
+                            <p class="text-green-800 dark:text-green-200 text-sm">
+                                Each social platform has specific dimension requirements. Correct sizing ensures your images display perfectly across all devices.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-700 dark:text-gray-300">
+                        According to recent studies, websites with optimized images load 2-3 times faster than those without proper image optimization. This directly impacts bounce rates and conversion rates, making image resizing an essential skill for anyone managing online content.
+                    </p>
+                </div>
+
+                <!-- Resize Modes Section -->
+                <div id="resize-modes" class="mb-12">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+                        Understanding Different Resize Modes: Which One to Choose?
+                    </h3>
+
+                    <div class="space-y-6">
+                        <div class="border-l-4 border-primary-500 pl-4">
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-2">Stretch Mode</h4>
+                            <p class="text-gray-700 dark:text-gray-300">
+                                This mode forces the image to exact dimensions, which can cause distortion if the aspect ratio doesn't match. Use this when you need precise control over both width and height, but be cautious of potential quality loss.
+                            </p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">
+                                <strong>Best for:</strong> Technical diagrams, charts, or when intentional distortion is acceptable.
+                            </p>
+                        </div>
+
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-2">Fit Mode</h4>
+                            <p class="text-gray-700 dark:text-gray-300">
+                                Maintains the original aspect ratio while fitting within the specified dimensions. This prevents distortion but may result in empty space around the image. Perfect for maintaining image quality while resizing.
+                            </p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">
+                                <strong>Best for:</strong> Product photos, portraits, landscapes, and most general photography.
+                            </p>
+                        </div>
+
+                        <div class="border-l-4 border-purple-500 pl-4">
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-2">Fill Mode</h4>
+                            <p class="text-gray-700 dark:text-gray-300">
+                                Maintains aspect ratio but crops the image to fill the exact dimensions. This ensures no empty space but may crop out important parts of the image. Excellent for social media covers and profile pictures.
+                            </p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">
+                                <strong>Best for:</strong> Social media covers, profile pictures, banners, and thumbnails.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Media Dimensions -->
+                <div id="social-media" class="mb-12">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+                        Complete Social Media Image Dimensions Guide 2024
+                    </h3>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-700 dark:text-gray-300">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                            <tr>
+                                <th class="px-4 py-3">Platform</th>
+                                <th class="px-4 py-3">Image Type</th>
+                                <th class="px-4 py-3">Recommended Size</th>
+                                <th class="px-4 py-3">Aspect Ratio</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                                <td class="px-4 py-3 font-medium">Instagram</td>
+                                <td class="px-4 py-3">Square Post</td>
+                                <td class="px-4 py-3">1080 × 1080 px</td>
+                                <td class="px-4 py-3">1:1</td>
+                            </tr>
+                            <tr class="bg-gray-50 border-b dark:bg-gray-700 dark:border-gray-600">
+                                <td class="px-4 py-3 font-medium">Instagram</td>
+                                <td class="px-4 py-3">Story</td>
+                                <td class="px-4 py-3">1080 × 1920 px</td>
+                                <td class="px-4 py-3">9:16</td>
+                            </tr>
+                            <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                                <td class="px-4 py-3 font-medium">Facebook</td>
+                                <td class="px-4 py-3">Cover Photo</td>
+                                <td class="px-4 py-3">1200 × 630 px</td>
+                                <td class="px-4 py-3">1.91:1</td>
+                            </tr>
+                            <tr class="bg-gray-50 border-b dark:bg-gray-700 dark:border-gray-600">
+                                <td class="px-4 py-3 font-medium">Twitter</td>
+                                <td class="px-4 py-3">Header</td>
+                                <td class="px-4 py-3">1500 × 500 px</td>
+                                <td class="px-4 py-3">3:1</td>
+                            </tr>
+                            <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                                <td class="px-4 py-3 font-medium">LinkedIn</td>
+                                <td class="px-4 py-3">Company Cover</td>
+                                <td class="px-4 py-3">1128 × 191 px</td>
+                                <td class="px-4 py-3">5.92:1</td>
+                            </tr>
+                            <tr class="bg-gray-50 dark:bg-gray-700">
+                                <td class="px-4 py-3 font-medium">Pinterest</td>
+                                <td class="px-4 py-3">Pin</td>
+                                <td class="px-4 py-3">1000 × 1500 px</td>
+                                <td class="px-4 py-3">2:3</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="text-gray-700 dark:text-gray-300 mt-6">
+                        <strong>Pro Tip:</strong> Always check the latest platform guidelines as social media companies frequently update their image requirements. Using our <a href="https://www.convertshub.com/universal-resizer" class="text-primary-600 dark:text-primary-400 hover:underline">Universal Resizer</a> ensures you're always working with the most current dimensions.
+                    </p>
+                </div>
+
+                <!-- Quality Tips -->
+                <div id="quality-tips" class="mb-12">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+                        Professional Tips for Maintaining Image Quality During Resizing
+                    </h3>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
+                            <div class="w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white font-bold text-sm">1</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Start with High-Quality Originals</h4>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">
+                                    Always begin with the highest resolution image available. It's easier to downsize while maintaining quality than to upscale small images.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
+                            <div class="w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white font-bold text-sm">2</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Use Aspect Ratio Lock</h4>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">
+                                    Keep the aspect ratio locked to prevent distortion. Our tool automatically maintains proportions when this feature is enabled.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
+                            <div class="w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white font-bold text-sm">3</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Consider File Format</h4>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">
+                                    Choose the right format: JPEG for photos, PNG for graphics with transparency, WebP for modern web use. Use our <a href="https://www.convertshub.com/convert" class="text-primary-600 dark:text-primary-400 hover:underline">Image Converter</a> for format optimization.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
+                            <div class="w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white font-bold text-sm">4</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-1">Compress After Resizing</h4>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">
+                                    After resizing, use our <a href="https://www.convertshub.com/compress" class="text-primary-600 dark:text-primary-400 hover:underline">Image Compressor</a> to reduce file size without noticeable quality loss.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- File Formats -->
+                <div id="file-formats" class="mb-12">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+                        Choosing the Right File Format: JPEG vs PNG vs WebP vs GIF
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="text-center p-4 border border-gray-200 dark:border-gray-600 rounded-xl">
+                            <div class="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-image text-red-600 text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-2">JPEG</h4>
+                            <p class="text-gray-700 dark:text-gray-300 text-sm">
+                                Best for photographs with smooth color gradients. Lossy compression but excellent for web use.
+                            </p>
+                        </div>
+
+                        <div class="text-center p-4 border border-gray-200 dark:border-gray-600 rounded-xl">
+                            <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-shield-alt text-blue-600 text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-2">PNG</h4>
+                            <p class="text-gray-700 dark:text-gray-300 text-sm">
+                                Lossless format perfect for graphics, logos, and images requiring transparency.
+                            </p>
+                        </div>
+
+                        <div class="text-center p-4 border border-gray-200 dark:border-gray-600 rounded-xl">
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fab fa-chrome text-green-600 text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-2">WebP</h4>
+                            <p class="text-gray-700 dark:text-gray-300 text-sm">
+                                Modern format offering superior compression. 30% smaller than JPEG with same quality.
+                            </p>
+                        </div>
+
+                        <div class="text-center p-4 border border-gray-200 dark:border-gray-600 rounded-xl">
+                            <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-film text-purple-600 text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-2">GIF</h4>
+                            <p class="text-gray-700 dark:text-gray-300 text-sm">
+                                Ideal for simple animations and graphics with limited colors. Limited to 256 colors.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-700 dark:text-gray-300">
+                        Need to convert between formats? Our <a href="https://www.convertshub.com/convert" class="text-primary-600 dark:text-primary-400 hover:underline">Image Converter Tool</a> supports all major formats with batch processing capabilities.
+                    </p>
+                </div>
+
+                <!-- Best Practices -->
+                <div id="best-practices" class="mb-12">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+                        Image Resizing Best Practices for Web Developers & Content Creators
+                    </h3>
+
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-3">1. Responsive Images Strategy</h4>
+                            <p class="text-gray-700 dark:text-gray-300 mb-3">
+                                Create multiple versions of each image for different screen sizes. Use our resizer to generate sets of images optimized for mobile, tablet, and desktop viewing.
+                            </p>
+                            <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
+                                <p class="text-sm text-gray-700 dark:text-gray-300">
+                                    <strong>Recommended breakpoints:</strong> 320px (mobile), 768px (tablet), 1024px (small desktop), 1440px (large desktop)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-3">2. SEO Optimization</h4>
+                            <p class="text-gray-700 dark:text-gray-300">
+                                Properly sized images contribute to better Core Web Vitals scores, particularly Largest Contentful Paint (LCP). Combine resizing with our <a href="https://www.convertshub.com/compress" class="text-primary-600 dark:text-primary-400 hover:underline">compression tool</a> for optimal performance.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-3">3. Batch Processing Efficiency</h4>
+                            <p class="text-gray-700 dark:text-gray-300">
+                                When working with multiple images, maintain consistency by using the same resize settings across all images. This ensures uniform appearance throughout your website or social media feed.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-gray-900 dark:text-gray-100 mb-3">4. Quality Control Workflow</h4>
+                            <p class="text-gray-700 dark:text-gray-300">
+                                Always preview resized images before finalizing. Check for artifacts, blurriness, or unexpected cropping. Use our preview feature to compare original and resized versions side by side.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Tools Section -->
+                <div class="bg-gradient-to-r from-primary-50 to-blue-50 dark:from-primary-900/20 dark:to-blue-900/20 p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4 text-center">
+                        Enhance Your Image Workflow with Our Complete Tool Suite
+                    </h3>
+                    <p class="text-gray-700 dark:text-gray-300 text-center mb-6">
+                        Combine image resizing with our other professional tools for a complete image optimization workflow.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <a href="https://www.convertshub.com/compress" class="flex items-center p-4 bg-white dark:bg-gray-800 rounded-xl hover:shadow-lg transition-all duration-300">
+                            <div class="w-10 h-10 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-compress-alt text-orange-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100">Image Compressor</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Reduce file size without quality loss</p>
+                            </div>
+                        </a>
+
+                        <a href="https://www.convertshub.com/convert" class="flex items-center p-4 bg-white dark:bg-gray-800 rounded-xl hover:shadow-lg transition-all duration-300">
+                            <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-exchange-alt text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100">Format Converter</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Convert between all image formats</p>
+                            </div>
+                        </a>
+
+                        <a href="https://www.convertshub.com/remove-background" class="flex items-center p-4 bg-white dark:bg-gray-800 rounded-xl hover:shadow-lg transition-all duration-300">
+                            <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-eraser text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-gray-100">Background Remover</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Remove backgrounds automatically</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Final CTA -->
+                <div class="text-center mt-12 p-8 bg-gradient-to-r from-primary-500 to-primary-600 rounded-2xl text-white">
+                    <h3 class="text-2xl font-bold mb-4">Ready to Optimize Your Images?</h3>
+                    <p class="text-primary-100 mb-6 max-w-2xl mx-auto">
+                        Start using our professional image resizer today. No registration required, completely free, and processed securely in your browser.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="document.getElementById('fileInput').click()" class="bg-white text-primary-600 hover:bg-gray-100 font-bold py-3 px-8 rounded-xl transition-all duration-300 transform hover:-translate-y-1">
+                            <i class="fas fa-upload mr-2"></i>Upload Image Now
+                        </button>
+                        <a href="https://www.convertshub.com/tools" class="border-2 border-white text-white hover:bg-white hover:text-primary-600 font-bold py-3 px-8 rounded-xl transition-all duration-300">
+                            <i class="fas fa-tools mr-2"></i>Explore All Tools
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const dropzone = document.getElementById('dropzone');
+            const fileInput = document.getElementById('fileInput');
+            const uploadContent = document.getElementById('upload-content');
+            const imagePreview = document.getElementById('image-preview');
+            const previewImg = document.getElementById('preview-img');
+            const imageInfo = document.getElementById('image-info');
+            const resizeControls = document.getElementById('resize-controls');
+            const changeImageBtn = document.getElementById('change-image');
+            const widthInput = document.getElementById('width');
+            const heightInput = document.getElementById('height');
+            const aspectRatioLock = document.getElementById('aspect-ratio-lock');
+            const resizeBtn = document.getElementById('resize-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const progressContainer = document.getElementById('progress-container');
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+
+            // State
+            let currentFile = null;
+            let originalDimensions = { width: 0, height: 0 };
+            let aspectRatioLocked = true;
+            let originalAspectRatio = 1;
+
+            // Drag and drop functionality
+            dropzone.addEventListener('click', () => fileInput.click());
+            dropzone.addEventListener('dragover', handleDragOver);
+            dropzone.addEventListener('dragleave', handleDragLeave);
+            dropzone.addEventListener('drop', handleDrop);
+            fileInput.addEventListener('change', handleFileSelect);
+
+            // Control event listeners
+            changeImageBtn.addEventListener('click', resetUpload);
+            aspectRatioLock.addEventListener('click', toggleAspectRatioLock);
+            widthInput.addEventListener('input', handleDimensionChange);
+            heightInput.addEventListener('input', handleDimensionChange);
+            resizeBtn.addEventListener('click', handleResize);
+            resetBtn.addEventListener('click', resetControls);
+
+            // Preset buttons
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const width = this.dataset.width;
+                    const height = this.dataset.height;
+                    widthInput.value = width;
+                    heightInput.value = height;
+                    updatePresetSelection();
+                });
+            });
+
+            // Resize mode radio buttons
+            document.querySelectorAll('input[name="resize_mode"]').forEach(radio => {
+                radio.addEventListener('change', updateResizeModeSelection);
+            });
+
+            function handleDragOver(e) {
+                e.preventDefault();
+                dropzone.classList.add('dragover');
+            }
+
+            function handleDragLeave(e) {
+                e.preventDefault();
+                dropzone.classList.remove('dragover');
+            }
+
+            function handleDrop(e) {
+                e.preventDefault();
+                dropzone.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFile(files[0]);
+                }
+            }
+
+            function handleFileSelect(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    handleFile(file);
+                }
+            }
+
+            function handleFile(file) {
+                // Validate file type
+                if (!file.type.startsWith('image/')) {
+                    showError('Please select a valid image file.');
+                    return;
+                }
+
+                // Validate file size (20MB)
+                if (file.size > 20 * 1024 * 1024) {
+                    showError('File size must be less than 20MB.');
+                    return;
+                }
+
+                currentFile = file;
+                displayImagePreview(file);
+                getImageInfo(file);
+            }
+
+            function displayImagePreview(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    previewImg.onload = function() {
+                        originalDimensions.width = this.naturalWidth;
+                        originalDimensions.height = this.naturalHeight;
+                        originalAspectRatio = this.naturalWidth / this.naturalHeight;
+
+                        uploadContent.classList.add('hidden');
+                        imagePreview.classList.remove('hidden');
+                        resizeControls.classList.remove('hidden');
+
+                        updateImageInfo();
+                    };
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function getImageInfo(file) {
+                const formData = new FormData();
+                formData.append('image', file);
+
+                fetch('/get-image-info/', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken')
+                    }
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            const info = data.info;
+                            originalDimensions.width = info.width;
+                            originalDimensions.height = info.height;
+                            originalAspectRatio = info.width / info.height;
+                            updateImageInfo();
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error getting image info:', error);
+                    });
+            }
+
+            function updateImageInfo() {
+                const fileSizeMB = (currentFile.size / (1024 * 1024)).toFixed(2);
+                imageInfo.innerHTML = `
+            <div class="flex justify-between">
+                <span><strong>Filename:</strong> ${currentFile.name}</span>
+                <span><strong>Size:</strong> ${fileSizeMB} MB</span>
+            </div>
+            <div class="flex justify-between">
+                <span><strong>Dimensions:</strong> ${originalDimensions.width} × ${originalDimensions.height}</span>
+                <span><strong>Format:</strong> ${currentFile.type.split('/')[1].toUpperCase()}</span>
+            </div>
+        `;
+            }
+
+            function toggleAspectRatioLock() {
+                aspectRatioLocked = !aspectRatioLocked;
+                const icon = aspectRatioLock.querySelector('i');
+
+                if (aspectRatioLocked) {
+                    icon.className = 'fas fa-link link-icon linked text-lg';
+                    aspectRatioLock.title = 'Unlock aspect ratio';
+                } else {
+                    icon.className = 'fas fa-unlink link-icon unlinked text-lg';
+                    aspectRatioLock.title = 'Lock aspect ratio';
+                }
+            }
+
+            function handleDimensionChange(e) {
+                if (!aspectRatioLocked || !originalAspectRatio) return;
+
+                const value = parseInt(e.target.value);
+                if (isNaN(value) || value <= 0) return;
+
+                if (e.target === widthInput) {
+                    const newHeight = Math.round(value / originalAspectRatio);
+                    heightInput.value = newHeight;
+                } else if (e.target === heightInput) {
+                    const newWidth = Math.round(value * originalAspectRatio);
+                    widthInput.value = newWidth;
+                }
+            }
+
+            function updatePresetSelection() {
+                // Visual feedback for preset selection could be added here
+            }
+
+            function updateResizeModeSelection() {
+                document.querySelectorAll('input[name="resize_mode"]').forEach(radio => {
+                    const label = radio.closest('label');
+                    const circle = label.querySelector('.w-5.h-5 > div');
+                    const border = label.querySelector('.w-5.h-5');
+
+                    if (radio.checked) {
+                        border.classList.remove('border-gray-300');
+                        border.classList.add('border-primary-500');
+                        circle.classList.remove('bg-gray-300', 'hidden');
+                        circle.classList.add('bg-primary-500');
+                    } else {
+                        border.classList.remove('border-primary-500');
+                        border.classList.add('border-gray-300');
+                        circle.classList.remove('bg-primary-500');
+                        circle.classList.add('bg-gray-300', 'hidden');
+                    }
+                });
+            }
+
+            function handleResize() {
+                if (!currentFile) {
+                    showError('Please select an image first.');
+                    return;
+                }
+
+                const width = widthInput.value;
+                const height = heightInput.value;
+
+                if (!width && !height) {
+                    showError('Please specify at least one dimension.');
+                    return;
+                }
+
+                const resizeMode = document.querySelector('input[name="resize_mode"]:checked').value;
+
+                const formData = new FormData();
+                formData.append('image', currentFile);
+                if (width) formData.append('width', width);
+                if (height) formData.append('height', height);
+                formData.append('maintain_aspect', aspectRatioLocked.toString());
+                formData.append('resize_mode', resizeMode);
+
+                showProgress();
+
+                fetch(window.location.pathname, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken')
+                    }
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            return response.blob();
+                        } else {
+                            return response.json().then(data => {
+                                throw new Error(data.error || 'Resize failed');
+                            });
+                        }
+                    })
+                    .then(blob => {
+                        hideProgress();
+                        downloadBlob(blob, `resized_${currentFile.name}`);
+                        showSuccess('Image resized successfully!');
+                    })
+                    .catch(error => {
+                        hideProgress();
+                        showError(error.message || 'Resize failed. Please try again.');
+                    });
+            }
+
+            function showProgress() {
+                progressContainer.classList.remove('hidden');
+                resizeBtn.disabled = true;
+                resizeBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing...';
+
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 30;
+                    if (progress > 90) progress = 90;
+
+                    progressBar.style.width = progress + '%';
+                    progressText.textContent = Math.round(progress) + '%';
+                }, 200);
+
+                // Store interval ID to clear it later
+                progressContainer.dataset.interval = interval;
+            }
+
+            function hideProgress() {
+                const interval = progressContainer.dataset.interval;
+                if (interval) clearInterval(interval);
+
+                progressBar.style.width = '100%';
+                progressText.textContent = '100%';
+
+                setTimeout(() => {
+                    progressContainer.classList.add('hidden');
+                    progressBar.style.width = '0%';
+                    progressText.textContent = '0%';
+                    resizeBtn.disabled = false;
+                    resizeBtn.innerHTML = '<i class="fas fa-expand-arrows-alt mr-2"></i>Resize Image';
+                }, 500);
+            }
+
+            function resetUpload() {
+                currentFile = null;
+                fileInput.value = '';
+                uploadContent.classList.remove('hidden');
+                imagePreview.classList.add('hidden');
+                resizeControls.classList.add('hidden');
+                resetControls();
+            }
+
+            function resetControls() {
+                widthInput.value = '';
+                heightInput.value = '';
+                document.querySelector('input[name="resize_mode"][value="stretch"]').checked = true;
+                updateResizeModeSelection();
+            }
+
+            function downloadBlob(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            function showError(message) {
+                // Create toast notification
+                const toast = createToast(message, 'error');
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    toast.remove();
+                }, 5000);
+            }
+
+            function showSuccess(message) {
+                const toast = createToast(message, 'success');
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    toast.remove();
+                }, 3000);
+            }
+
+            function createToast(message, type) {
+                const toast = document.createElement('div');
+                const bgColor = type === 'error' ? 'bg-red-500' : 'bg-green-500';
+
+                toast.className = `fixed top-4 right-4 ${bgColor} text-white px-6 py-4 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300`;
+                toast.innerHTML = `
+            <div class="flex items-center gap-3">
+                <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.parentElement.remove()" class="ml-2 hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        `;
+
+                setTimeout(() => {
+                    toast.classList.remove('translate-x-full');
+                }, 100);
+
+                return toast;
+            }
+
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+
+            // Initialize resize mode selection
+            updateResizeModeSelection();
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,1615 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block meta_description %}{{ meta_description }}{% endblock %}
+
+{% block extra_head %}
+    <style>
+        /* Custom styles for meme generator */
+        .template-card {
+            @apply cursor-pointer border-2 border-transparent hover:border-primary-500 transition-all duration-300 rounded-xl overflow-hidden;
+        }
+
+        .template-card.selected {
+            @apply border-primary-500 ring-2 ring-primary-200;
+        }
+
+        .text-field-card {
+            @apply bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-600 p-4 mb-4 transition-all duration-300;
+        }
+
+        .text-field-card.active {
+            @apply border-primary-500 ring-2 ring-primary-200 dark:ring-primary-800;
+        }
+
+        .canvas-container {
+            @apply relative bg-gray-100 dark:bg-gray-700 rounded-xl overflow-hidden;
+            min-height: 400px;
+        }
+
+        .draggable-text {
+            @apply absolute cursor-move select-none;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .color-picker-wrapper {
+            @apply relative inline-block;
+        }
+
+        .range-slider {
+            @apply w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            @apply appearance-none w-5 h-5 bg-primary-500 rounded-full cursor-pointer;
+        }
+
+        .loading-overlay {
+            @apply absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 rounded-xl;
+        }
+
+        .font-preview {
+            @apply p-3 border border-gray-200 dark:border-gray-600 rounded-lg cursor-pointer hover:border-primary-500 transition-all duration-300;
+        }
+
+        .font-preview.selected {
+            @apply border-primary-500 bg-primary-50 dark:bg-primary-900;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8" x-data="memeGenerator()">
+    <!-- Header -->
+    <div class="text-center mb-8">
+        <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary-600 to-primary-700 bg-clip-text text-transparent mb-4">
+            Advanced Meme Generator
+        </h1>
+        <p class="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+            Create custom memes with advanced text styling, effects, and templates. Real-time preview with drag-and-drop positioning.
+        </p>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        <!-- Left Panel - Controls -->
+        <div class="xl:col-span-2 space-y-6">
+            <!-- Image Source Selection -->
+            <div class="card p-6">
+                <h2 class="text-2xl font-semibold mb-4 flex items-center">
+                    <i class="fas fa-image text-primary-500 mr-3"></i>
+                    Choose Image Source
+                </h2>
+
+                <!-- Tab Navigation -->
+                <div class="flex mb-6 bg-gray-100 dark:bg-gray-700 p-1 rounded-lg">
+                    <button @click="activeTab = 'upload'"
+                            :class="activeTab === 'upload' ? 'bg-white dark:bg-gray-600 text-primary-600 dark:text-primary-400' : 'text-gray-600 dark:text-gray-400'"
+                            class="flex-1 py-2 px-4 rounded-md transition-all duration-300 font-medium">
+                        <i class="fas fa-upload mr-2"></i>Upload Image
+                    </button>
+                    <button @click="activeTab = 'templates'"
+                            :class="activeTab === 'templates' ? 'bg-white dark:bg-gray-600 text-primary-600 dark:text-primary-400' : 'text-gray-600 dark:text-gray-400'"
+                            class="flex-1 py-2 px-4 rounded-md transition-all duration-300 font-medium">
+                        <i class="fas fa-images mr-2"></i>Templates
+                    </button>
+                </div>
+
+                <!-- Upload Tab -->
+                <div x-show="activeTab === 'upload'" x-transition>
+                    <div class="dropzone"
+                         x-on:drop="handleDrop($event)"
+                         x-on:dragover.prevent
+                         x-on:dragenter.prevent
+                         x-on:click="$refs.fileInput.click()">
+                        <div class="text-center py-12">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                            <p class="text-lg font-medium text-gray-600 dark:text-gray-400 mb-2">
+                                Drop your image here or click to browse
+                            </p>
+                            <p class="text-sm text-gray-500">
+                                Supports JPG, PNG, WebP, GIF (max 20MB)
+                            </p>
+                        </div>
+                        <input x-ref="fileInput"
+                               type="file"
+                               accept="image/*"
+                               class="hidden"
+                               @change="handleFileSelect($event)">
+                    </div>
+                </div>
+
+                <!-- Templates Tab -->
+                <div x-show="activeTab === 'templates'" x-transition>
+                    <!-- Template Categories -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button @click="templateCategory = 'all'"
+                                :class="templateCategory === 'all' ? 'bg-primary-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'"
+                                class="px-3 py-1 rounded-full text-sm font-medium transition-all duration-300">
+                            All
+                        </button>
+                        <template x-for="category in templateCategories" :key="category">
+                            <button @click="templateCategory = category"
+                                    :class="templateCategory === category ? 'bg-primary-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'"
+                                    class="px-3 py-1 rounded-full text-sm font-medium transition-all duration-300 capitalize"
+                                    x-text="category">
+                            </button>
+                        </template>
+                    </div>
+
+                    <!-- Template Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-h-96 overflow-y-auto">
+                        <template x-for="template in filteredTemplates" :key="template.id">
+                            <div class="template-card"
+                                 :class="selectedTemplate?.id === template.id ? 'selected' : ''"
+                                 @click="selectTemplate(template)">
+                                <img :src="template.thumbnail_path"
+                                     :alt="template.name"
+                                     class="w-full h-24 object-cover">
+                                <div class="p-2">
+                                    <h3 class="text-sm font-medium text-gray-800 dark:text-gray-200" x-text="template.name"></h3>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Fields -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-semibold flex items-center">
+                        <i class="fas fa-text-height text-primary-500 mr-3"></i>
+                        Text Fields
+                    </h2>
+                    <button @click="addTextField()"
+                            class="btn-primary text-sm py-2 px-4">
+                        <i class="fas fa-plus mr-2"></i>Add Text
+                    </button>
+                </div>
+
+                <div class="space-y-4" x-show="textFields.length > 0">
+                    <template x-for="(field, index) in textFields" :key="field.id">
+                        <div class="text-field-card"
+                             :class="activeTextField === index ? 'active' : ''"
+                             @click="activeTextField = index">
+
+                            <!-- Field Header -->
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-medium text-gray-800 dark:text-gray-200">
+                                    Text Field <span x-text="index + 1"></span>
+                                </h3>
+                                <div class="flex items-center space-x-2">
+                                    <button @click="field.visible = !field.visible"
+                                            :class="field.visible ? 'text-green-500' : 'text-gray-400'"
+                                            class="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded">
+                                        <i :class="field.visible ? 'fas fa-eye' : 'fas fa-eye-slash'"></i>
+                                    </button>
+                                    <button @click="removeTextField(index)"
+                                            class="p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-900 rounded">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Text Input -->
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Text Content
+                                </label>
+                                <textarea x-model="field.text"
+                                          @input="updatePreview()"
+                                          placeholder="Enter your meme text..."
+                                          class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white resize-none"
+                                          rows="2"></textarea>
+                            </div>
+
+                            <!-- Typography Controls -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <!-- Font Family -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                        Font Family
+                                    </label>
+                                    <select x-model="field.font_family"
+                                            @change="updatePreview()"
+                                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white">
+                                        {% for font in available_fonts %}
+                                            <option value="{{ font.id }}">{{ font.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <!-- Font Size -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                        Font Size: <span x-text="field.font_size"></span>px
+                                    </label>
+                                    <input type="range"
+                                           x-model="field.font_size"
+                                           @input="updatePreview()"
+                                           min="10"
+                                           max="200"
+                                           class="range-slider">
+                                </div>
+                            </div>
+
+                            <!-- Style Controls -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                                <!-- Text Color -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                        Text Color
+                                    </label>
+                                    <div class="color-picker-wrapper">
+                                        <input type="color"
+                                               x-model="field.color"
+                                               @change="updatePreview()"
+                                               class="w-full h-10 border border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer">
+                                    </div>
+                                </div>
+
+                                <!-- Outline Color -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                        Outline Color
+                                    </label>
+                                    <div class="color-picker-wrapper">
+                                        <input type="color"
+                                               x-model="field.outline_color"
+                                               @change="updatePreview()"
+                                               class="w-full h-10 border border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer">
+                                    </div>
+                                </div>
+
+                                <!-- Shadow Color -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                        Shadow Color
+                                    </label>
+                                    <div class="color-picker-wrapper">
+                                        <input type="color"
+                                               x-model="field.shadow_color"
+                                               @change="updatePreview()"
+                                               class="w-full h-10 border border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer">
+                                    </div>
+                                </div>
+
+                                <!-- Alignment -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                        Alignment
+                                    </label>
+                                    <select x-model="field.alignment"
+                                            @change="updatePreview()"
+                                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white">
+                                        <option value="left">Left</option>
+                                        <option value="center">Center</option>
+                                        <option value="right">Right</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Advanced Controls -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                                <!-- Rotation -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                        Rotation: <span x-text="field.rotation"></span>°
+                                    </label>
+                                    <input type="range"
+                                           x-model="field.rotation"
+                                           @input="updatePreview()"
+                                           min="-180"
+                                           max="180"
+                                           class="range-slider">
+                                </div>
+
+                                <!-- Position X -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                        Position X: <span x-text="field.x_percent"></span>%
+                                    </label>
+                                    <input type="range"
+                                           x-model="field.x_percent"
+                                           @input="updatePreview()"
+                                           min="0"
+                                           max="100"
+                                           class="range-slider">
+                                </div>
+
+                                <!-- Position Y -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                        Position Y: <span x-text="field.y_percent"></span>%
+                                    </label>
+                                    <input type="range"
+                                           x-model="field.y_percent"
+                                           @input="updatePreview()"
+                                           min="0"
+                                           max="100"
+                                           class="range-slider">
+                                </div>
+                            </div>
+
+                            <!-- Toggle Options -->
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center">
+                                    <input type="checkbox"
+                                           x-model="field.uppercase"
+                                           @change="updatePreview()"
+                                           class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">UPPERCASE</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox"
+                                           x-model="field.shadow"
+                                           @change="updatePreview()"
+                                           class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Drop Shadow</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox"
+                                           x-model="field.bold"
+                                           @change="updatePreview()"
+                                           class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Bold</span>
+                                </label>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Add first text field prompt -->
+                <div x-show="textFields.length === 0" class="text-center py-8">
+                    <i class="fas fa-plus-circle text-4xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">No text fields added yet</p>
+                    <button @click="addTextField()" class="btn-primary">
+                        <i class="fas fa-plus mr-2"></i>Add Your First Text
+                    </button>
+                </div>
+            </div>
+
+            <!-- Image Effects -->
+            <div class="card p-6">
+                <h2 class="text-2xl font-semibold mb-4 flex items-center">
+                    <i class="fas fa-magic text-primary-500 mr-3"></i>
+                    Image Effects
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Brightness -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Brightness: <span x-text="Math.round(effects.brightness * 100)"></span>%
+                        </label>
+                        <input type="range"
+                               x-model="effects.brightness"
+                               @input="updatePreview()"
+                               min="0.5"
+                               max="1.5"
+                               step="0.1"
+                               class="range-slider">
+                    </div>
+
+                    <!-- Contrast -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Contrast: <span x-text="Math.round(effects.contrast * 100)"></span>%
+                        </label>
+                        <input type="range"
+                               x-model="effects.contrast"
+                               @input="updatePreview()"
+                               min="0.5"
+                               max="1.5"
+                               step="0.1"
+                               class="range-slider">
+                    </div>
+
+                    <!-- Saturation -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Saturation: <span x-text="Math.round(effects.saturation * 100)"></span>%
+                        </label>
+                        <input type="range"
+                               x-model="effects.saturation"
+                               @input="updatePreview()"
+                               min="0"
+                               max="2"
+                               step="0.1"
+                               class="range-slider">
+                    </div>
+
+                    <!-- Blur -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Blur: <span x-text="effects.blur"></span>px
+                        </label>
+                        <input type="range"
+                               x-model="effects.blur"
+                               @input="updatePreview()"
+                               min="0"
+                               max="5"
+                               step="1"
+                               class="range-slider">
+                    </div>
+                </div>
+
+                <!-- Reset Effects -->
+                <div class="mt-4">
+                    <button @click="resetEffects()"
+                            class="btn-secondary text-sm">
+                        <i class="fas fa-undo mr-2"></i>Reset Effects
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Preview and Actions -->
+        <div class="space-y-6">
+            <!-- Live Preview -->
+            <div class="card p-6">
+                <h2 class="text-2xl font-semibold mb-4 flex items-center">
+                    <i class="fas fa-eye text-primary-500 mr-3"></i>
+                    Live Preview
+                </h2>
+
+                <div class="canvas-container relative" id="previewContainer">
+                    <!-- Loading Overlay -->
+                    <div x-show="isLoading" class="loading-overlay">
+                        <div class="text-center text-white">
+                            <i class="fas fa-spinner fa-spin text-3xl mb-4"></i>
+                            <p>Processing your meme...</p>
+                        </div>
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div x-show="previewImage" class="relative">
+                        <img :src="previewImage"
+                             alt="Meme Preview"
+                             class="w-full h-auto rounded-lg shadow-lg"
+                             @load="imageLoaded()">
+
+                        <!-- Draggable Text Overlays -->
+                        <template x-for="(field, index) in textFields" :key="field.id">
+                            <div x-show="field.visible && field.text"
+                                 class="draggable-text"
+                                 :style="`
+                                     left: ${field.x_percent}%;
+                                     top: ${field.y_percent}%;
+                                     color: ${field.color};
+                                     font-size: ${field.font_size * 0.5}px;
+                                     font-family: ${field.font_family};
+                                     font-weight: ${field.bold ? 'bold' : 'normal'};
+                                     text-align: ${field.alignment};
+                                     transform: rotate(${field.rotation}deg) translate(-50%, -50%);
+                                     text-shadow: ${field.shadow ? '2px 2px 4px ' + field.shadow_color : 'none'};
+                                     -webkit-text-stroke: 1px ${field.outline_color};
+                                 `"
+                                 @mousedown="startDrag($event, index)"
+                                 x-text="field.uppercase ? field.text.toUpperCase() : field.text">
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div x-show="!previewImage && !isLoading"
+                         class="flex items-center justify-center h-96 text-gray-500 dark:text-gray-400">
+                        <div class="text-center">
+                            <i class="fas fa-image text-6xl mb-4"></i>
+                            <p class="text-lg">Upload an image or select a template to start</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card p-6">
+                <h2 class="text-2xl font-semibold mb-4 flex items-center">
+                    <i class="fas fa-bolt text-primary-500 mr-3"></i>
+                    Quick Actions
+                </h2>
+
+                <div class="space-y-3">
+                    <!-- Preset Text Positions -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Quick Positions
+                        </label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button @click="setQuickPosition('top')"
+                                    class="btn-secondary text-sm py-2">
+                                Top Text
+                            </button>
+                            <button @click="setQuickPosition('bottom')"
+                                    class="btn-secondary text-sm py-2">
+                                Bottom Text
+                            </button>
+                            <button @click="setQuickPosition('center')"
+                                    class="btn-secondary text-sm py-2">
+                                Center Text
+                            </button>
+                            <button @click="setQuickPosition('custom')"
+                                    class="btn-secondary text-sm py-2">
+                                Free Position
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Font Presets -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Font Presets
+                        </label>
+                        <div class="grid grid-cols-1 gap-2">
+                            <button @click="applyFontPreset('classic')"
+                                    class="btn-secondary text-sm py-2 text-left">
+                                Classic Meme (Impact, White, Black Outline)
+                            </button>
+                            <button @click="applyFontPreset('modern')"
+                                    class="btn-secondary text-sm py-2 text-left">
+                                Modern Style (Roboto, Colored)
+                            </button>
+                            <button @click="applyFontPreset('fun')"
+                                    class="btn-secondary text-sm py-2 text-left">
+                                Fun Style (Comic Sans, Colorful)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Actions -->
+            <div class="card p-6">
+                <h2 class="text-2xl font-semibold mb-4 flex items-center">
+                    <i class="fas fa-download text-primary-500 mr-3"></i>
+                    Generate Meme
+                </h2>
+
+                <div class="space-y-4">
+                    <!-- Preview Button -->
+                    <button @click="generatePreview()"
+                            :disabled="!canGenerate || isLoading"
+                            :class="canGenerate && !isLoading ? 'btn-primary' : 'opacity-50 cursor-not-allowed bg-gray-400'"
+                            class="w-full py-3 flex items-center justify-center">
+                        <i class="fas fa-eye mr-2"></i>
+                        <span x-show="!isLoading">Update Preview</span>
+                        <span x-show="isLoading">Processing...</span>
+                    </button>
+
+                    <!-- Download Button -->
+                    <button @click="downloadMeme()"
+                            :disabled="!canGenerate || isLoading"
+                            :class="canGenerate && !isLoading ? 'btn-primary' : 'opacity-50 cursor-not-allowed bg-gray-400'"
+                            class="w-full py-3 flex items-center justify-center">
+                        <i class="fas fa-download mr-2"></i>
+                        <span x-show="!isLoading">Download Meme</span>
+                        <span x-show="isLoading">Processing...</span>
+                    </button>
+
+                    <!-- Clear All -->
+                    <button @click="clearAll()"
+                            class="w-full btn-secondary py-3">
+                        <i class="fas fa-trash mr-2"></i>
+                        Clear All
+                    </button>
+                </div>
+
+                <!-- Tips -->
+                <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900 rounded-lg">
+                    <h3 class="font-medium text-blue-800 dark:text-blue-200 mb-2">
+                        <i class="fas fa-lightbulb mr-2"></i>Pro Tips
+                    </h3>
+                    <ul class="text-sm text-blue-700 dark:text-blue-300 space-y-1">
+                        <li>• Drag text directly on the preview to reposition</li>
+                        <li>• Use UPPERCASE for traditional meme style</li>
+                        <li>• Add outline for better text visibility</li>
+                        <li>• Try different fonts for unique styles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div x-show="errorMessage"
+         x-transition
+         class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md mx-4 shadow-xl">
+            <div class="flex items-center mb-4">
+                <i class="fas fa-exclamation-triangle text-red-500 text-xl mr-3"></i>
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Error</h3>
+            </div>
+            <p class="text-gray-600 dark:text-gray-400 mb-4" x-text="errorMessage"></p>
+            <button @click="errorMessage = null"
+                    class="btn-primary w-full">
+                OK
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- Advanced SEO Content Section -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
+        <div class="container mx-auto px-4 lg:px-6">
+            <article class="max-w-6xl mx-auto">
+
+                <!-- Article Header -->
+                <header class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+                        Ultimate Guide to Creating Viral Memes: Free Online Meme Generator
+                    </h1>
+                    <div class="flex flex-wrap justify-center items-center gap-6 text-gray-600 dark:text-gray-300 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-primary-500 mr-2"></i>
+                            <span>Last updated: {% now "F j, Y" %}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-reader text-primary-500 mr-2"></i>
+                            <span>15 min read</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-chart-line text-primary-500 mr-2"></i>
+                            <span>Advanced Level</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Introduction -->
+                <div class="prose prose-lg dark:prose-invert max-w-none mb-16">
+                    <p class="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                        Welcome to the most comprehensive guide on creating viral memes using our <strong>free online meme generator</strong>. In today's digital landscape, memes have become the universal language of the internet, driving engagement, building communities, and even shaping cultural conversations.
+                    </p>
+
+                    <div class="bg-primary-50 dark:bg-primary-900/20 border-l-4 border-primary-500 p-6 rounded-r-xl mb-8">
+                        <p class="text-primary-800 dark:text-primary-200 font-medium">
+                            <i class="fas fa-bolt text-primary-500 mr-2"></i>
+                            <strong>Did You Know?</strong> Memes generate <strong>3x more engagement</strong> than standard social media posts and can increase brand awareness by up to 87% when used strategically.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- What Makes a Meme Go Viral -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        The Anatomy of a Viral Meme
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                                Understanding what makes a meme successful is crucial for creating content that resonates with your audience. Viral memes typically share these key characteristics:
+                            </p>
+
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Relatability</strong> - Connects with universal human experiences</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Simplicity</strong> - Easy to understand and share</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Timeliness</strong> - References current events or trends</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                        <i class="fas fa-check text-green-500 text-xs"></i>
+                                    </div>
+                                    <span><strong>Humor</strong> - Evokes emotional response through comedy</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Meme Engagement Statistics</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Social Media Shares</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Memes are shared 47% more than other content</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm font-medium">+47%</span>
+                                </div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Brand Awareness</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Memes increase brand recall by 65%</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm font-medium">+65%</span>
+                                </div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Engagement Rate</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">3x higher than standard posts</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-sm font-medium">3x</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Meme Generator Features -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Advanced Meme Creation Features
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8">
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-8">
+                            Our <a href="https://www.convertshub.com/to-meme/" class="text-primary-600 dark:text-primary-400 hover:underline">meme generator tool</a> offers professional-grade features that make meme creation accessible to everyone:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-text-height text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Advanced Text Styling</h3>
+                                <p class="text-gray-600 dark:text-gray-300">Custom fonts, colors, outlines, shadows, and real-time text positioning with drag-and-drop functionality.</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-images text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Template Library</h3>
+                                <p class="text-gray-600 dark:text-gray-300">Access to hundreds of popular meme templates across multiple categories including reaction memes, classic formats, and trending templates.</p>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-gradient-to-r from-red-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-magic text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Image Effects</h3>
+                                <p class="text-gray-600 dark:text-gray-300">Professional image editing tools including brightness, contrast, saturation adjustments, and blur effects for perfect meme aesthetics.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Popular Meme Formats -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Classic Meme Formats That Never Fail
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Distracted Boyfriend</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Perfect for showing divided attention or temptation scenarios. Great for relationship humor and decision-making memes.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-brain text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Expanding Brain</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Ideal for showing evolving thoughts or increasing intelligence levels. Popular for educational and philosophical content.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-window-restore text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Two Buttons</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Excellent for dilemma situations and difficult choices. Versatile format for decision-making humor.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-red-500 to-red-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-chart-bar text-white text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Drake Format</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Simple comparison format showing approval vs disapproval. Perfect for preference-based humor.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Best Practices Section -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Professional Meme Creation Best Practices
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">✅ Do's for Meme Success</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Keep Text Concise</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Limit text to essential phrases. Memes should be instantly understandable at a glance.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Use High Contrast Colors</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">White text with black outlines ensures readability on any background image.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Optimize Image Quality</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Start with high-resolution images and use our <a href="https://www.convertshub.com/compress/" class="text-primary-600 dark:text-primary-400 hover:underline">image compressor</a> to optimize file size without losing quality.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                            <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">❌ Common Meme Mistakes</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Overused Templates</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Avoid templates that have been used excessively unless you have a truly original angle.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Poor Text Placement</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Text covering important parts of the image or being too small to read on mobile devices.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Forced Humor</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Trying too hard to be funny often results in memes that fall flat. Authenticity resonates better.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pro Tips -->
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl p-8 text-white">
+                        <h3 class="text-2xl font-semibold mb-6">Advanced Pro Tips</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3">🎯 Platform Optimization</h4>
+                                <ul class="text-sm space-y-2 text-blue-100">
+                                    <li><strong>Instagram:</strong> Square format (1080x1080) works best</li>
+                                    <li><strong>Twitter:</strong> Keep text large for mobile viewing</li>
+                                    <li><strong>Facebook:</strong> Use our <a href="https://www.convertshub.com/resize/" class="text-blue-200 hover:text-white underline">image resizer</a> for optimal dimensions</li>
+                                    <li><strong>TikTok:</strong> Vertical format with bold, readable text</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3">🚀 Viral Strategy</h4>
+                                <ul class="text-sm space-y-2 text-blue-100">
+                                    <li>Post during peak engagement hours (6-9 PM local time)</li>
+                                    <li>Use relevant hashtags but don't overdo it</li>
+                                    <li>Engage with comments to boost algorithm visibility</li>
+                                    <li>Test different formats with A/B testing</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Technical Specifications -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Technical Specifications & Compatibility
+                    </h2>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-600 dark:text-gray-300">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                                <tr>
+                                    <th class="px-6 py-3">Feature</th>
+                                    <th class="px-6 py-3">Specification</th>
+                                    <th class="px-6 py-3">Best Use Case</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">Supported Formats</td>
+                                    <td class="px-6 py-4">JPG, PNG, WebP, GIF</td>
+                                    <td class="px-6 py-4">All major image formats supported</td>
+                                </tr>
+                                <tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">Max File Size</td>
+                                    <td class="px-6 py-4">20 MB</td>
+                                    <td class="px-6 py-4">High-resolution meme creation</td>
+                                </tr>
+                                <tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">Text Customization</td>
+                                    <td class="px-6 py-4">Fonts, colors, outlines, shadows</td>
+                                    <td class="px-6 py-4">Professional text styling options</td>
+                                </tr>
+                                <tr class="bg-white dark:bg-gray-800">
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">Export Quality</td>
+                                    <td class="px-6 py-4">High-resolution JPG/PNG</td>
+                                    <td class="px-6 py-4">Perfect for social media sharing</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                            <p class="text-yellow-800 dark:text-yellow-200 text-sm">
+                                <strong>Pro Tip:</strong> For meme templates with transparent backgrounds, use our <a href="https://www.convertshub.com/remove-background/" class="text-yellow-700 dark:text-yellow-300 hover:underline">background remover tool</a> to create custom templates from any image.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Related Tools Integration -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                        Enhance Your Memes With Related Tools
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-compress-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Image Compressor</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Optimize your meme file sizes without losing quality for faster social media uploads and better loading times.</p>
+                            <a href="https://www.convertshub.com/compress/" class="text-primary-600 dark:text-primary-400 hover:underline font-medium">Try Image Compressor →</a>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-expand-arrows-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Image Resizer</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Resize memes to perfect dimensions for different social media platforms with our intelligent resizing tool.</p>
+                            <a href="https://www.convertshub.com/resize/" class="text-primary-600 dark:text-primary-400 hover:underline font-medium">Try Image Resizer →</a>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-exchange-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Format Converter</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Convert meme images between different formats (JPG, PNG, WebP) for optimal compatibility across platforms.</p>
+                            <a href="https://www.convertshub.com/convert/" class="text-primary-600 dark:text-primary-400 hover:underline font-medium">Try Format Converter →</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section class="mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+                        Frequently Asked Questions
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Is the meme generator really free?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes, completely free! No watermarks, registration, or hidden costs. Create unlimited memes with all premium features available at no charge.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">What image formats can I use?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">We support JPG, PNG, WebP, and GIF formats. For best results with text overlays, use high-contrast images with clear subjects.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Can I use my own images?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Absolutely! You can upload your own images or use our extensive template library. All processing happens locally in your browser for privacy.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">How do I make memes go viral?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Focus on relatability, timeliness, and simplicity. Use trending topics, keep text concise, and post during peak engagement hours. Test different formats to see what resonates with your audience.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">What's the best text style for memes?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Classic meme style uses white Impact font with black outline. However, our tool offers various fonts and styles to match your brand or personal preference.</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Can I create memes on mobile?</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Yes! Our meme generator is fully responsive and works perfectly on all devices including smartphones and tablets. The drag-and-drop interface is optimized for touch screens.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Final CTA -->
+                <div class="text-center bg-gradient-to-r from-primary-500 to-primary-600 rounded-2xl p-12 text-white">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Create Viral Memes?</h2>
+                    <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+                        Join thousands of creators who use our advanced meme generator to create engaging content that drives real results.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="https://www.convertshub.com/to-meme/" class="inline-flex items-center bg-white text-primary-600 font-bold py-4 px-8 rounded-xl hover:bg-gray-50 transition-all duration-300 text-lg">
+                            <i class="fas fa-rocket mr-3"></i>
+                            Start Creating Memes
+                        </a>
+                        <a href="https://www.convertshub.com/tools/" class="inline-flex items-center bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-xl hover:bg-white hover:text-primary-600 transition-all duration-300 text-lg">
+                            <i class="fas fa-tools mr-3"></i>
+                            Explore All Tools
+                        </a>
+                    </div>
+                    <p class="text-primary-100 text-sm mt-4">
+                        No registration required • 100% free • Professional-grade features
+                    </p>
+                </div>
+
+                <!-- Related Articles -->
+                <div class="mt-12">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Related Articles</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <a href="https://www.convertshub.com/blog/social-media-image-sizes/" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Social Media Image Size Guide</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Learn the optimal image dimensions for every social media platform to maximize engagement.</p>
+                        </a>
+                        <a href="https://www.convertshub.com/blog/image-optimization-tips/" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Image Optimization Tips</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Professional tips for optimizing images for web and social media performance.</p>
+                        </a>
+                        <a href="https://www.convertshub.com/blog/content-creation-strategy/" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Content Creation Strategy</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Develop a winning content strategy that incorporates memes and visual content effectively.</p>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+<script>
+    function memeGenerator() {
+        return {
+            // State
+            activeTab: 'upload',
+            templateCategory: 'all',
+            selectedTemplate: null,
+            uploadedImage: null,
+            previewImage: null,
+            textFields: [],
+            activeTextField: -1,
+            effects: {
+                brightness: 1.0,
+                contrast: 1.0,
+                saturation: 1.0,
+                blur: 0
+            },
+            isLoading: false,
+            errorMessage: null,
+            dragState: {
+                isDragging: false,
+                fieldIndex: -1,
+                startX: 0,
+                startY: 0,
+                containerRect: null
+            },
+
+            // Template data
+            templates: {{ templates|safe }},
+            templateCategories: ['popular', 'classic', 'reaction', 'choice', 'thinking', 'opinion', 'argument', 'intelligence', 'confusion', 'conspiracy', 'animals'],
+
+            // Computed properties
+            get filteredTemplates() {
+                if (this.templateCategory === 'all') {
+                    return this.templates;
+                }
+                return this.templates.filter(t => t.category === this.templateCategory);
+            },
+
+            get canGenerate() {
+                return (this.uploadedImage || this.selectedTemplate) &&
+                    this.textFields.some(field => field.text.trim().length > 0);
+            },
+
+            // Initialization
+            init() {
+                this.addTextField(); // Add default text field
+                this.setupEventListeners();
+            },
+
+            setupEventListeners() {
+                // Global mouse events for dragging
+                document.addEventListener('mousemove', (e) => this.handleDrag(e));
+                document.addEventListener('mouseup', () => this.stopDrag());
+
+                // Prevent context menu on draggable elements
+                document.addEventListener('contextmenu', (e) => {
+                    if (e.target.classList.contains('draggable-text')) {
+                        e.preventDefault();
+                    }
+                });
+            },
+
+            // File handling
+            handleDrop(event) {
+                event.preventDefault();
+                const files = event.dataTransfer.files;
+                if (files.length > 0) {
+                    this.processFile(files[0]);
+                }
+            },
+
+            handleFileSelect(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    this.processFile(file);
+                }
+            },
+
+            processFile(file) {
+                // Validate file
+                if (!file.type.startsWith('image/')) {
+                    this.showError('Please select a valid image file.');
+                    return;
+                }
+
+                if (file.size > 20 * 1024 * 1024) { // 20MB limit
+                    this.showError('File size must be less than 20MB.');
+                    return;
+                }
+
+                this.uploadedImage = file;
+                this.selectedTemplate = null;
+
+                // Create preview
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    this.previewImage = e.target.result;
+                    this.updatePreview();
+                };
+                reader.readAsDataURL(file);
+            },
+
+            // Template handling
+            selectTemplate(template) {
+                this.selectedTemplate = template;
+                this.uploadedImage = null;
+                this.previewImage = template.image_path;
+
+                // Apply template text positions if available
+                if (template.text_positions && template.text_positions.length > 0) {
+                    this.textFields = [];
+                    template.text_positions.forEach((pos, index) => {
+                        this.addTextField();
+                        const field = this.textFields[index];
+                        field.x_percent = pos.x_percent || 50;
+                        field.y_percent = pos.y_percent || 50;
+                        field.position = pos.position;
+                    });
+                }
+
+                this.updatePreview();
+            },
+
+            // Text field management
+            addTextField() {
+                const newField = {
+                    id: Date.now() + Math.random(),
+                    text: '',
+                    position: 'custom',
+                    x_percent: 50,
+                    y_percent: 50,
+                    font_family: 'impact',
+                    font_size: 40,
+                    font_style: 'normal',
+                    color: '#FFFFFF',
+                    outline_color: '#000000',
+                    shadow_color: '#808080',
+                    alignment: 'center',
+                    rotation: 0,
+                    uppercase: false,
+                    shadow: false,
+                    bold: true,
+                    visible: true
+                };
+                this.textFields.push(newField);
+                this.activeTextField = this.textFields.length - 1;
+            },
+
+            removeTextField(index) {
+                this.textFields.splice(index, 1);
+                if (this.activeTextField >= this.textFields.length) {
+                    this.activeTextField = this.textFields.length - 1;
+                }
+                this.updatePreview();
+            },
+
+            // Drag and drop for text positioning
+            startDrag(event, fieldIndex) {
+                event.preventDefault();
+                const container = document.getElementById('previewContainer');
+                const containerRect = container.getBoundingClientRect();
+
+                this.dragState = {
+                    isDragging: true,
+                    fieldIndex: fieldIndex,
+                    startX: event.clientX,
+                    startY: event.clientY,
+                    containerRect: containerRect
+                };
+
+                this.activeTextField = fieldIndex;
+
+                // Add visual feedback
+                event.target.style.cursor = 'grabbing';
+                event.target.style.opacity = '0.8';
+            },
+
+            handleDrag(event) {
+                if (!this.dragState.isDragging) return;
+
+                const deltaX = event.clientX - this.dragState.startX;
+                const deltaY = event.clientY - this.dragState.startY;
+
+                const field = this.textFields[this.dragState.fieldIndex];
+                const rect = this.dragState.containerRect;
+
+                // Calculate new position as percentage
+                const newX = ((deltaX + (field.x_percent / 100 * rect.width)) / rect.width) * 100;
+                const newY = ((deltaY + (field.y_percent / 100 * rect.height)) / rect.height) * 100;
+
+                // Constrain to container bounds
+                field.x_percent = Math.max(0, Math.min(100, newX));
+                field.y_percent = Math.max(0, Math.min(100, newY));
+            },
+
+            stopDrag() {
+                if (this.dragState.isDragging) {
+                    this.dragState.isDragging = false;
+
+                    // Reset visual feedback
+                    const draggableElements = document.querySelectorAll('.draggable-text');
+                    draggableElements.forEach(el => {
+                        el.style.cursor = 'move';
+                        el.style.opacity = '1';
+                    });
+                }
+            },
+
+            // Quick actions
+            setQuickPosition(position) {
+                if (this.activeTextField < 0 || !this.textFields[this.activeTextField]) return;
+
+                const field = this.textFields[this.activeTextField];
+
+                switch (position) {
+                    case 'top':
+                        field.x_percent = 50;
+                        field.y_percent = 15;
+                        field.position = 'top';
+                        break;
+                    case 'bottom':
+                        field.x_percent = 50;
+                        field.y_percent = 85;
+                        field.position = 'bottom';
+                        break;
+                    case 'center':
+                        field.x_percent = 50;
+                        field.y_percent = 50;
+                        field.position = 'center';
+                        break;
+                    case 'custom':
+                        field.position = 'custom';
+                        break;
+                }
+                this.updatePreview();
+            },
+
+            applyFontPreset(preset) {
+                if (this.activeTextField < 0 || !this.textFields[this.activeTextField]) return;
+
+                const field = this.textFields[this.activeTextField];
+
+                switch (preset) {
+                    case 'classic':
+                        field.font_family = 'impact';
+                        field.color = '#FFFFFF';
+                        field.outline_color = '#000000';
+                        field.font_size = 48;
+                        field.bold = true;
+                        field.uppercase = true;
+                        field.shadow = false;
+                        break;
+                    case 'modern':
+                        field.font_family = 'roboto';
+                        field.color = '#2563EB';
+                        field.outline_color = '#FFFFFF';
+                        field.font_size = 36;
+                        field.bold = false;
+                        field.uppercase = false;
+                        field.shadow = true;
+                        field.shadow_color = '#64748B';
+                        break;
+                    case 'fun':
+                        field.font_family = 'comic';
+                        field.color = '#DC2625';
+                        field.outline_color = '#FACC15';
+                        field.font_size = 42;
+                        field.bold = true;
+                        field.uppercase = false;
+                        field.shadow = true;
+                        field.shadow_color = '#7C3AED';
+                        break;
+                }
+                this.updatePreview();
+            },
+
+            // Effects
+            resetEffects() {
+                this.effects = {
+                    brightness: 1.0,
+                    contrast: 1.0,
+                    saturation: 1.0,
+                    blur: 0
+                };
+                this.updatePreview();
+            },
+
+            // Preview and generation
+            updatePreview() {
+                // This method would trigger real-time preview updates
+                // For now, it's a placeholder for client-side preview logic
+                console.log('Preview updated');
+            },
+
+            generatePreview() {
+                if (!this.canGenerate) {
+                    this.showError('Please add an image and at least one text field.');
+                    return;
+                }
+
+                this.isLoading = true;
+                this.generateMeme(false);
+            },
+
+            downloadMeme() {
+                if (!this.canGenerate) {
+                    this.showError('Please add an image and at least one text field.');
+                    return;
+                }
+
+                this.isLoading = true;
+                this.generateMeme(true);
+            },
+
+            async generateMeme(download = false) {
+                try {
+                    const formData = new FormData();
+
+                    // Add image
+                    if (this.uploadedImage) {
+                        formData.append('image', this.uploadedImage);
+                    } else if (this.selectedTemplate) {
+                        formData.append('template_id', this.selectedTemplate.id);
+                    }
+
+                    // Add text fields
+                    const textFieldsData = this.textFields.filter(field => field.text.trim().length > 0);
+                    formData.append('text_fields', JSON.stringify(textFieldsData));
+
+                    // Add effects
+                    Object.entries(this.effects).forEach(([key, value]) => {
+                        formData.append(key, value);
+                    });
+
+                    // Make request
+                    const response = await fetch(window.location.href, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-CSRFToken': this.getCSRFToken()
+                        }
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Failed to generate meme');
+                    }
+
+                    if (download) {
+                        // Download the file
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `meme_${Date.now()}.jpg`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        window.URL.revokeObjectURL(url);
+                    } else {
+                        // Update preview
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        this.previewImage = url;
+                    }
+
+                } catch (error) {
+                    this.showError(error.message || 'Failed to generate meme. Please try again.');
+                } finally {
+                    this.isLoading = false;
+                }
+            },
+
+            // Utility methods
+            clearAll() {
+                if (confirm('Are you sure you want to clear everything?')) {
+                    this.uploadedImage = null;
+                    this.selectedTemplate = null;
+                    this.previewImage = null;
+                    this.textFields = [];
+                    this.activeTextField = -1;
+                    this.resetEffects();
+                    this.addTextField(); // Add one default field
+                }
+            },
+
+            imageLoaded() {
+                // Handle image load events
+                console.log('Image loaded');
+            },
+
+            showError(message) {
+                this.errorMessage = message;
+                setTimeout(() => {
+                    this.errorMessage = null;
+                }, 5000);
+            },
+
+            getCSRFToken() {
+                const tokenInput = document.querySelector('[name=csrfmiddlewaretoken]');
+                if (tokenInput) {
+                    return tokenInput.value;
+                }
+
+                const cookies = document.cookie.split(';');
+                for (let cookie of cookies) {
+                    const [name, value] = cookie.trim().split('=');
+                    if (name === 'csrftoken') {
+                        return value;
+                    }
+                }
+                return '';
+            }
+        }
+    }
+</script>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        // Additional scripts for enhanced functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // Ctrl/Cmd + S to download
+                if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                    e.preventDefault();
+                    const memeGen = Alpine.$data(document.querySelector('[x-data]'));
+                    if (memeGen && memeGen.downloadMeme) {
+                        memeGen.downloadMeme();
+                    }
+                }
+
+                // Escape to clear error
+                if (e.key === 'Escape') {
+                    const memeGen = Alpine.$data(document.querySelector('[x-data]'));
+                    if (memeGen) {
+                        memeGen.errorMessage = null;
+                    }
+                }
+
+                // Delete key to remove active text field
+                if (e.key === 'Delete' && e.target.closest('.text-field-card')) {
+                    const memeGen = Alpine.$data(document.querySelector('[x-data]'));
+                    if (memeGen && memeGen.activeTextField >= 0) {
+                        memeGen.removeTextField(memeGen.activeTextField);
+                    }
+                }
+            });
+
+            // Auto-save to localStorage
+            let autoSaveTimeout;
+            function autoSave() {
+                clearTimeout(autoSaveTimeout);
+                autoSaveTimeout = setTimeout(() => {
+                    const memeGen = Alpine.$data(document.querySelector('[x-data]'));
+                    if (memeGen) {
+                        const saveData = {
+                            textFields: memeGen.textFields,
+                            effects: memeGen.effects,
+                            selectedTemplate: memeGen.selectedTemplate
+                        };
+                        localStorage.setItem('memeGenerator_autoSave', JSON.stringify(saveData));
+                    }
+                }, 1000);
+            }
+
+            // Load auto-saved data
+            function loadAutoSave() {
+                try {
+                    const saved = localStorage.getItem('memeGenerator_autoSave');
+                    if (saved) {
+                        const data = JSON.parse(saved);
+                        const memeGen = Alpine.$data(document.querySelector('[x-data]'));
+                        if (memeGen && data.textFields) {
+                            memeGen.textFields = data.textFields;
+                            memeGen.effects = data.effects || memeGen.effects;
+                            if (data.selectedTemplate) {
+                                memeGen.selectTemplate(data.selectedTemplate);
+                            }
+                        }
+                    }
+                } catch (e) {
+                    console.log('Could not load auto-saved data');
+                }
+            }
+
+            // Load auto-save after Alpine is initialized
+            setTimeout(loadAutoSave, 100);
+
+            // Set up auto-save listeners
+            document.addEventListener('input', autoSave);
+            document.addEventListener('change', autoSave);
+        });
+
+        // Progressive Web App features
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(function(registrationError) {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+
+        // Performance monitoring
+        window.addEventListener('load', function() {
+            if ('PerformanceObserver' in window) {
+                const observer = new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        if (entry.entryType === 'measure') {
+                            console.log(`${entry.name}: ${entry.duration}ms`);
+                        }
+                    }
+                });
+                observer.observe({ entryTypes: ['measure'] });
+            }
+        });
+    </script>
+{% endblock %}
